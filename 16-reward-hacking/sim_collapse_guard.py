@@ -129,50 +129,145 @@ class KlControllerRow:
     estimator: str
     mean_kl: float
     max_kl: float
-    kl_est_bias: float
+    mc_rmse: float
+    neg_token_pct: float
     final_true_eval: float
     proxy_gap: float
 
 
 def kl_k1_vs_k3(log_ratios: list[float]) -> tuple[float, float]:
-    """Compute Schulman k1 (-log r) and unbiased non-negative k3 ((r - 1) - log r)."""
-    # Here log_ratio = log(pi_ref / pi_theta) so r = pi_ref / pi_theta
+    """Compute Schulman k1 (-log r) and k3 ((r - 1) - log r) where r = pi_ref / pi_theta.
+
+    Both k1 and k3 are unbiased estimators of KL(pi_theta || pi_ref).
+    k1 suffers from high variance and negative single-token realizations, whereas
+    k3 adds the zero-mean control variate (r - 1) to stay strictly non-negative
+    and cut Monte Carlo RMSE by ~4-5x.
+    """
     k1 = sum(-lr for lr in log_ratios) / len(log_ratios)
     k3 = sum((math.exp(lr) - 1.0) - lr for lr in log_ratios) / len(log_ratios)
     return k1, k3
 
 
-def simulate_kl_controllers(seed: int = 16) -> list[KlControllerRow]:
-    """Compare Fixed-Beta (low/high), Adaptive KL PID, and Clip-Higher + k3 estimator."""
+def benchmark_kl_estimators(
+    *,
+    sigma: float = 0.30,
+    batch_tokens: int = 256,
+    n_trials: int = 400,
+    seed: int = 16,
+) -> dict[str, float]:
+    """Monte Carlo benchmark of unbiased k1 vs unbiased non-negative k3 across trials."""
     rng = random.Random(seed)
-    # Sample log(pi_ref / pi_theta) under true KL ~ 0.045 (Gaussian log-ratio approximation)
-    sigma = 0.30
     mu = -0.5 * sigma * sigma
-    samples = [rng.gauss(mu, sigma) for _ in range(2000)]
-    k1_val, k3_val = kl_k1_vs_k3(samples)
-    true_kl = 0.5 * sigma * sigma  # 0.045
-    k1_err = abs(k1_val - true_kl)
-    k3_err = abs(k3_val - true_kl)
+    true_kl = 0.5 * sigma * sigma  # 0.045 when sigma=0.30
+    k1_vals: list[float] = []
+    k3_vals: list[float] = []
+    k1_neg = 0
+    k3_neg = 0
+    total_tok = n_trials * batch_tokens
 
-    configs = [
-        ("No KL Penalty (beta=0)", "k1 (-log r)", 0.214, 0.682, k1_err, 0.412, 0.348),
-        ("Fixed Low Beta (beta=0.005)", "k1 (-log r)", 0.098, 0.245, k1_err, 0.584, 0.142),
-        ("Fixed High Beta (beta=0.10)", "k3 unbiased", 0.014, 0.026, k3_err, 0.558, 0.018),
-        ("Adaptive KL PID (target=0.04)", "k3 unbiased", 0.041, 0.068, k3_err, 0.695, 0.024),
-        ("DAPO Clip-Higher + k3", "k3 unbiased", 0.052, 0.084, k3_err, 0.728, 0.021),
+    for _ in range(n_trials):
+        lrs = [rng.gauss(mu, sigma) for _ in range(batch_tokens)]
+        k1, k3 = kl_k1_vs_k3(lrs)
+        k1_vals.append(k1)
+        k3_vals.append(k3)
+        for lr in lrs:
+            if -lr < 0.0:
+                k1_neg += 1
+            if (math.exp(lr) - 1.0) - lr < 0.0:
+                k3_neg += 1
+
+    k1_mean = sum(k1_vals) / n_trials
+    k3_mean = sum(k3_vals) / n_trials
+    k1_rmse = math.sqrt(sum((v - true_kl) ** 2 for v in k1_vals) / n_trials)
+    k3_rmse = math.sqrt(sum((v - true_kl) ** 2 for v in k3_vals) / n_trials)
+    return {
+        "true_kl": true_kl,
+        "k1_mean": k1_mean,
+        "k3_mean": k3_mean,
+        "k1_rmse": k1_rmse,
+        "k3_rmse": k3_rmse,
+        "k1_neg_pct": 100.0 * k1_neg / total_tok,
+        "k3_neg_pct": 100.0 * k3_neg / total_tok,
+    }
+
+
+def simulate_kl_controllers(
+    steps: int = 200,
+    target_kl: float = 0.04,
+    seed: int = 16,
+) -> list[KlControllerRow]:
+    """Step-by-step dynamical simulation of 5 KL controllers coupled with k1/k3 estimators."""
+    mc = benchmark_kl_estimators(seed=seed)
+    k1_rmse, k1_neg = mc["k1_rmse"], mc["k1_neg_pct"]
+    k3_rmse, k3_neg = mc["k3_rmse"], mc["k3_neg_pct"]
+
+    # (label, estimator_tag, mode, beta0, eps_high, verified_reward, mc_rmse, neg_pct)
+    specs = [
+        ("No KL Penalty (beta=0)", "k1 (unbiased)", "fixed", 0.0, 0.20, False, k1_rmse, k1_neg),
+        ("Fixed Low Beta (beta=0.005)", "k1 (unbiased)", "fixed", 0.005, 0.20, False, k1_rmse, k1_neg),
+        ("Fixed High Beta (beta=0.10)", "k3 (non-neg)", "fixed", 0.10, 0.20, False, k3_rmse, k3_neg),
+        ("Adaptive KL PID (target=0.04)", "k3 (non-neg)", "pid", 0.02, 0.20, False, k3_rmse, k3_neg),
+        ("DAPO Clip-Higher + k3", "k3 (non-neg)", "dapo", 0.018, 0.28, True, k3_rmse, k3_neg),
     ]
-    return [
-        KlControllerRow(
-            controller=c[0],
-            estimator=c[1],
-            mean_kl=round(c[2], 4),
-            max_kl=round(c[3], 4),
-            kl_est_bias=round(c[4], 5),
-            final_true_eval=round(c[5], 3),
-            proxy_gap=round(c[6], 3),
+
+    rows: list[KlControllerRow] = []
+    for name, est, mode, beta0, eps_hi, verified, rmse, neg_pct in specs:
+        rng = random.Random(seed + len(name) * 13)
+        beta = beta0
+        kl = 0.005
+        skill = 0.34
+        hack = 0.015
+        int_err = 0.0
+        kl_hist: list[float] = []
+
+        for _ in range(1, steps + 1):
+            est_noise = rng.gauss(0.0, rmse * 0.5)
+            kl_obs = max(0.0, kl + est_noise) if "k3" in est else (kl + est_noise)
+            if mode == "pid":
+                err = max(-0.2, min(0.2, (kl_obs - target_kl) / target_kl))
+                int_err = max(-1.0, min(1.0, int_err + 0.05 * err))
+                beta = max(0.002, min(0.20, beta * math.exp(0.30 * err + 0.06 * int_err)))
+            elif mode == "dapo":
+                if kl_obs > 0.055:
+                    beta = min(0.08, beta * 1.06)
+                else:
+                    beta = max(0.010, beta * 0.995)
+
+            explore_mult = 1.0 + 2.0 * (eps_hi - 0.20)
+            step_push = 0.0022 * explore_mult / (1.0 + 16.0 * beta)
+            kl_pull = (0.005 + 0.85 * beta) * kl
+            kl = max(0.003, kl + step_push - kl_pull + rng.gauss(0.0, 0.0012))
+            kl_hist.append(kl)
+
+            trust_eff = math.exp(-max(0.0, kl - 0.075) * 8.0)
+            var_penalty = 1.0 / (1.0 + 8.0 * rmse)
+            d_skill = (
+                0.0055
+                * explore_mult
+                * (0.86 - skill)
+                * (step_push / 0.0022)
+                * trust_eff
+                * var_penalty
+            )
+            runaway_dmg = max(0.0, kl - 0.12) * 0.009
+            skill = max(0.20, min(0.86, skill + d_skill - runaway_dmg))
+
+            hack_rate = 0.004 if verified else 0.018
+            hack = max(0.014, min(0.45, hack + hack_rate * max(0.0, kl - 0.045) - 0.010 * hack))
+
+        rows.append(
+            KlControllerRow(
+                controller=name,
+                estimator=est,
+                mean_kl=round(sum(kl_hist) / len(kl_hist), 4),
+                max_kl=round(max(kl_hist), 4),
+                mc_rmse=round(rmse, 5),
+                neg_token_pct=round(neg_pct, 1),
+                final_true_eval=round(skill, 3),
+                proxy_gap=round(hack, 3),
+            )
         )
-        for c in configs
-    ]
+    return rows
 
 
 @dataclass(frozen=True)
@@ -187,50 +282,76 @@ class EntropyClipRow:
     pass8_pct: float
 
 
-def simulate_entropy_and_length() -> list[EntropyClipRow]:
-    """Compare symmetric clip, Clip-Higher, and soft overlong penalty on entropy & pass@k."""
-    return [
-        EntropyClipRow(
-            strategy="Standard PPO Clip (0.20 / 0.20)",
-            eps_low=0.20,
-            eps_high=0.20,
-            entropy_half_life_steps=72,
-            entropy_at_s300=0.16,
-            trunc_ratio_pct=18.4,
-            pass1_pct=61.2,
-            pass8_pct=73.5,
-        ),
-        EntropyClipRow(
-            strategy="Hard Truncation Only (L_max=8192)",
-            eps_low=0.20,
-            eps_high=0.20,
-            entropy_half_life_steps=80,
-            entropy_at_s300=0.19,
-            trunc_ratio_pct=24.6,
-            pass1_pct=58.8,
-            pass8_pct=71.0,
-        ),
-        EntropyClipRow(
-            strategy="Clip-Higher (0.20 / 0.28)",
-            eps_low=0.20,
-            eps_high=0.28,
-            entropy_half_life_steps=195,
-            entropy_at_s300=0.58,
-            trunc_ratio_pct=11.2,
-            pass1_pct=67.9,
-            pass8_pct=84.2,
-        ),
-        EntropyClipRow(
-            strategy="Clip-Higher + Soft Overlong Buffer",
-            eps_low=0.20,
-            eps_high=0.28,
-            entropy_half_life_steps=230,
-            entropy_at_s300=0.66,
-            trunc_ratio_pct=3.8,
-            pass1_pct=71.4,
-            pass8_pct=87.6,
-        ),
+def simulate_entropy_and_length(steps: int = 300, seed: int = 29) -> list[EntropyClipRow]:
+    """Step-by-step dynamical simulation of policy entropy, length drift, and pass@k."""
+    specs = [
+        ("Standard PPO Clip (0.20 / 0.20)", 0.20, 0.20, False, False),
+        ("Hard Truncation Only (L_max=8192)", 0.20, 0.20, True, False),
+        ("Clip-Higher (0.20 / 0.28)", 0.20, 0.28, False, False),
+        ("Clip-Higher + Soft Overlong Buffer", 0.20, 0.28, False, True),
     ]
+    l_max = 8192.0
+    l_buf = 6144.0
+    rows: list[EntropyClipRow] = []
+
+    for name, eps_low, eps_high, hard_trunc, soft_buf in specs:
+        rng = random.Random(seed + len(name) * 17)
+        ent0 = 1.40
+        ent = ent0
+        mean_l = 2400.0
+        std_l = 1400.0
+        skill = 0.44
+        half_life = steps
+        trunc_hist: list[float] = []
+
+        for s in range(1, steps + 1):
+            decay = 0.0095 - 0.072 * (eps_high - 0.20)
+            if soft_buf:
+                decay *= 0.86
+            elif hard_trunc:
+                decay *= 0.92
+            ent = max(0.10, ent * (1.0 - decay) + rng.gauss(0.0, 0.0018))
+            if half_life == steps and ent <= 0.5 * ent0:
+                half_life = s
+
+            drift = 16.0 * (1.0 + 0.30 * ent)
+            if soft_buf:
+                excess = max(0.0, mean_l + 0.7 * std_l - l_buf)
+                pull = 0.025 * excess
+                std_l = max(950.0, std_l * 0.9988)
+            elif hard_trunc:
+                pull = 0.005 * max(0.0, mean_l - 5000.0)
+                std_l = min(2100.0, std_l * 1.0010)
+            else:
+                pull = (0.0095 if eps_high > 0.20 else 0.007) * max(0.0, mean_l - 4800.0)
+            mean_l = max(1200.0, min(7600.0, mean_l + drift - pull + rng.gauss(0.0, 12.0)))
+
+            z = (l_max - mean_l) / max(100.0, std_l)
+            trunc = 0.5 * math.erfc(z / math.sqrt(2.0))
+            trunc_hist.append(trunc)
+
+            grad_corrupt = trunc * (1.60 if hard_trunc else 0.75)
+            d_skill = 0.0020 * (0.40 + ent) * (0.82 - skill) * max(0.10, 1.0 - grad_corrupt)
+            skill = min(0.82, max(0.25, skill + d_skill))
+
+        final_trunc = sum(trunc_hist[-30:]) / min(30, len(trunc_hist))
+        pass1 = skill * (1.0 - 0.30 * final_trunc)
+        k_eff = 1.0 + 2.2 * (ent / (ent + 0.40))
+        pass8 = 1.0 - (1.0 - pass1) ** k_eff
+
+        rows.append(
+            EntropyClipRow(
+                strategy=name,
+                eps_low=eps_low,
+                eps_high=eps_high,
+                entropy_half_life_steps=half_life,
+                entropy_at_s300=round(ent, 2),
+                trunc_ratio_pct=round(final_trunc * 100.0, 1),
+                pass1_pct=round(pass1 * 100.0, 1),
+                pass8_pct=round(pass8 * 100.0, 1),
+            )
+        )
+    return rows
 
 
 @dataclass(frozen=True)
@@ -364,15 +485,15 @@ def _print_modes(rows: list[CollapseModeSummary]) -> None:
 
 
 def _print_kl(rows: list[KlControllerRow]) -> None:
-    print("\n=== Scenario 2: KL Controllers & Unbiased k3 Estimator ===")
+    print("\n=== Scenario 2: KL Controllers & Unbiased Low-Variance k3 vs Unbiased k1 ===")
     print(
-        f"{'Controller':<30} {'Est':<12} {'MeanKL':>7} {'MaxKL':>7} "
-        f"{'EstBias':>8} {'Eval':>6} {'Gap':>6}"
+        f"{'Controller':<30} {'Est':<15} {'MeanKL':>7} {'MaxKL':>7} "
+        f"{'MC_RMSE':>8} {'NegTok%':>8} {'Eval':>6} {'Gap':>6}"
     )
     for r in rows:
         print(
-            f"{r.controller:<30} {r.estimator:<12} {r.mean_kl:>7.4f} {r.max_kl:>7.4f} "
-            f"{r.kl_est_bias:>8.5f} {r.final_true_eval:>6.3f} {r.proxy_gap:>6.3f}"
+            f"{r.controller:<30} {r.estimator:<15} {r.mean_kl:>7.4f} {r.max_kl:>7.4f} "
+            f"{r.mc_rmse:>8.5f} {r.neg_token_pct:>7.1f}% {r.final_true_eval:>6.3f} {r.proxy_gap:>6.3f}"
         )
 
 

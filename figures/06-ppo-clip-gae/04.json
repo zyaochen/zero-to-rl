@@ -1,7 +1,7 @@
 {
   "type": "line",
-  "title": "Schulman k3 保持无偏且标准差比 k1 降低六成以上",
-  "subtitle": "不同真实 KL 下三种估计器的蒙特卡洛标准差对比（N=8,000）：k1 噪声最大且可为负",
+  "title": "Schulman k3 无偏恒非负，标准差较 k1 降低 28% 至 93%",
+  "subtitle": "不同真实 KL 下三种估计器的蒙特卡洛标准差（N=8,000）：KL≤0.125 降 64%–93%，KL=0.320 降 28%",
   "source": "来源：06-ppo-clip-gae/sim_ppo.py --scenario kl-ctrl",
   "x": {
     "title": "真实 KL 散度",

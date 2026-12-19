@@ -26,6 +26,13 @@ class TestRlSpecs(unittest.TestCase):
         self.assertEqual(m.kv_bytes_per_token(2.0), 147456.0)
         self.assertAlmostEqual(m.weight_gib(2.0), 8.19e9 * 2 / GIB, places=6)
 
+    def test_deepseek_v3_mla_kv(self) -> None:
+        m = MODELS["deepseek-v3-671b"]
+        # MLA: 61 layers * (512 latent + 64 RoPE) * 2 B = 70,272 B/token = 68.625 KiB/token
+        self.assertEqual(m.kv_latent_dim, 576)
+        self.assertEqual(m.kv_bytes_per_token(2.0), 70272.0)
+        self.assertLess(m.kv_bytes_per_token(2.0), MODELS["qwen3-8b"].kv_bytes_per_token(2.0))
+
     def test_adamw_zero_stages_monotonic(self) -> None:
         s0 = adamw_state_bytes_per_param(0, 8)
         s1 = adamw_state_bytes_per_param(1, 8)

@@ -62,6 +62,13 @@ class TestHybridParallel(unittest.TestCase):
             seq_len=8192, micro_batch=1, global_batch_seqs=64,
         )
         self.assertAlmostEqual(res.pp_bubble_pct, 100.0 * 3.0 / 19.0, places=4)
+        # Interleaved 1F1B (VPP=2): (PP - 1) / (PP - 1 + V * M) = 3 / (3 + 32) = 3 / 35
+        res_vpp = analyze_train_parallel(
+            m, g, ParallelConfig("megatron", 64, tp=4, pp=4, cp=1, vpp=2, zero_stage=1),
+            seq_len=8192, micro_batch=1, global_batch_seqs=64,
+        )
+        self.assertAlmostEqual(res_vpp.pp_bubble_pct, 100.0 * 3.0 / 35.0, places=4)
+        self.assertLess(res_vpp.pp_bubble_pct, res.pp_bubble_pct)
 
     def test_pp1_has_zero_pp_bubble(self) -> None:
         m = MODELS["llama3-70b"]

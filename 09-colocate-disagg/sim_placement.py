@@ -172,8 +172,9 @@ def simulate_sleep_overhead(
     Each RL step switches twice:
       Rollout -> Train: offload rollout weights (optional if synced from FSDP) + reload FSDP states
       Train -> Rollout: offload FSDP states (16 B/p / world_size) + wake rollout weights (from GPU reshard)
-    Net H2D + D2H traffic per GPU per step ~= 2 * FSDP_shard_gib + 1 * rollout_weight_shard_gib.
-    Using CuMemAllocator virtual memory preservation avoids CUDA Graph recapture (~0.15s vs 3.5s).
+    Under Sleep L2, rollout weights are discarded on sleep and resharded from FSDP on wake,
+    so net H2D + D2H PCIe traffic per GPU per step ~= 2 * FSDP_shard_gib + 0.5 * rollout_weight_shard_gib.
+    Using CuMemAllocator virtual memory preservation avoids CUDA Graph recapture (~0.25s vs 4-12s).
     """
     configs = (
         ("qwen3-8b", 8, 1, 22.0, 74.0),

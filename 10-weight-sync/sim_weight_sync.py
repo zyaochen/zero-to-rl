@@ -79,13 +79,22 @@ def compute_payload(
         scale_pct = 2.0
         total_bytes = model.params_b * 1e9 * bpp
     elif dtype_mode == "lora":
-        # LoRA applied to attention (Q,K,V,O) + FFN (gate,up,down) per layer.
-        # Approximate trainable adapter params = layers * 7 * 2 * hidden * rank * (1 + moe_factor)
+        # Exact all-7-linear-projection LoRA parameter count aligned with RL-03:
+        # Attention (q, k, v, o) + SwiGLU FFN (gate, up, down) * num_experts.
         if lora_rank < 1:
             raise ValueError("lora_rank must be >= 1")
-        proj_count = 7
-        moe_factor = 1.0 + (0.15 * math.log2(model.num_experts) if model.is_moe else 0.0)
-        lora_params = model.layers * proj_count * 2 * model.hidden_size * lora_rank * moe_factor
+        h = model.hidden_size
+        q_dim = model.num_q_heads * model.head_dim
+        kv_dim = model.num_kv_heads * model.head_dim
+        inter = model.intermediate_size
+        attn_params = (
+            lora_rank * (h + q_dim)
+            + 2 * lora_rank * (h + kv_dim)
+            + lora_rank * (q_dim + h)
+        )
+        experts = model.num_experts if model.is_moe else 1
+        mlp_params = experts * 3 * lora_rank * (h + inter)
+        lora_params = float(model.layers * (attn_params + mlp_params))
         bpp = 2.0
         scale_pct = 0.0
         total_bytes = lora_params * bpp
@@ -208,9 +217,9 @@ def simulate_weight_sync(
         active_rails = min(tp_infer, nics_per_node)
         agg_ib_bw = active_rails * gpu.ib_bw_gb_s * IB_COLLECTIVE_EFF * GB
         fanout = max(1.0, infer_replicas / max(1, dp_train))
-        # Congestion degrades effective IB throughput by sqrt(fanout) when fanout > 1.
+        # Congestion degrades effective IB throughput when fanout > 1.
         congestion_factor = fanout * (1.0 + 0.15 * max(0.0, fanout - 1.0))
-        reshard_penalty = 1.12 if tp_mismatch else 1.0
+        reshard_penalty = 1.18 if tp_mismatch else 1.0
         t_tx = (total_bytes * reshard_penalty * congestion_factor) / agg_ib_bw + num_buckets * 1.2e-4
         t_engine = 0.06 if dtype_mode != "lora" else 0.012
         peak_buf_bytes = (total_bytes / tp_infer) / num_buckets * 1.5
@@ -301,7 +310,7 @@ def scenario_topology() -> list[SyncBreakdown]:
     model = MODELS["llama3-70b"]
     gpu = GPUS["h100-80g"]
     results: list[SyncBreakdown] = []
-    print("\n=== Scenario 2: Four Sync Paths on 64xH100 (Llama-3-70B, Train TP=4 -> Infer TP=8, 16 Buckets) ===")
+    print("\n=== Scenario 2: Four Sync Paths on 64xH100 (Llama-3-70B, Train TP=4 -> Infer TP=8, 16T+48I Disagg, 16 Buckets) ===")
     header = (
         f"{'Transport':<20} {'Dtype':<6} {'Payload':>8} {'Gather':>7} {'Cast':>6} "
         f"{'Tx(s)':>7} {'Total(s)':>9} {'PeakBuf':>8} {'EffBW':>9}"
@@ -311,10 +320,10 @@ def scenario_topology() -> list[SyncBreakdown]:
     configs = [
         ("colocate_ipc", "bf16", 64, 64, 4, 8),
         ("colocate_ipc", "fp8", 64, 64, 4, 8),
-        ("disagg_nccl_bcast", "bf16", 32, 32, 4, 8),
-        ("disagg_nccl_bcast", "fp8", 32, 32, 4, 8),
+        ("disagg_nccl_bcast", "bf16", 16, 48, 4, 8),
+        ("disagg_nccl_bcast", "fp8", 16, 48, 4, 8),
         ("disagg_p2p_reshard", "bf16", 16, 48, 4, 8),
-        ("checkpoint_disk", "bf16", 32, 32, 4, 8),
+        ("checkpoint_disk", "bf16", 16, 48, 4, 8),
     ]
     for transport, dtype, tg, ig, tpt, tpi in configs:
         res = simulate_weight_sync(
@@ -343,7 +352,7 @@ def scenario_bucket() -> list[SyncBreakdown]:
     model = MODELS["llama3-70b"]
     gpu = GPUS["h100-80g"]
     results: list[SyncBreakdown] = []
-    print("\n=== Scenario 3: Bucketed Layer-wise Streaming Sweep (Llama-3-70B BF16, 64xH100 Disagg Bcast) ===")
+    print("\n=== Scenario 3: Bucketed Layer-wise Streaming Sweep (Llama-3-70B BF16, 64xH100 16T+48I Disagg Bcast) ===")
     header = (
         f"{'Buckets':>8} {'Gather+Cast':>12} {'Transport':>10} {'Total(s)':>9} "
         f"{'Speedup':>8} {'PeakBuf(GiB)':>13}"
@@ -357,8 +366,8 @@ def scenario_bucket() -> list[SyncBreakdown]:
             gpu,
             transport="disagg_nccl_bcast",
             dtype_mode="bf16",
-            train_gpus=32,
-            infer_gpus=32,
+            train_gpus=16,
+            infer_gpus=48,
             tp_train=4,
             tp_infer=8,
             zero_stage=3,
@@ -386,9 +395,9 @@ def scenario_step_budget() -> list[dict[str, object]]:
     print("-" * len(header))
     cases = [
         ("Llama-3-70B BF16 Colocate IPC", MODELS["llama3-70b"], GPUS["h100-80g"], "colocate_ipc", "bf16", 64, 64, 4, 8),
-        ("Llama-3-70B BF16 Disagg Bcast", MODELS["llama3-70b"], GPUS["h100-80g"], "disagg_nccl_bcast", "bf16", 32, 32, 4, 8),
-        ("Llama-3-70B FP8 Disagg Bcast", MODELS["llama3-70b"], GPUS["h100-80g"], "disagg_nccl_bcast", "fp8", 32, 32, 4, 8),
-        ("Llama-3-70B BF16 Disk Ckpt", MODELS["llama3-70b"], GPUS["h100-80g"], "checkpoint_disk", "bf16", 32, 32, 4, 8),
+        ("Llama-3-70B BF16 Disagg Bcast", MODELS["llama3-70b"], GPUS["h100-80g"], "disagg_nccl_bcast", "bf16", 16, 48, 4, 8),
+        ("Llama-3-70B FP8 Disagg Bcast", MODELS["llama3-70b"], GPUS["h100-80g"], "disagg_nccl_bcast", "fp8", 16, 48, 4, 8),
+        ("Llama-3-70B BF16 Disk Ckpt", MODELS["llama3-70b"], GPUS["h100-80g"], "checkpoint_disk", "bf16", 16, 48, 4, 8),
         ("DeepSeek-V3-671B BF16 Disagg", MODELS["deepseek-v3-671b"], GPUS["h200-141g"], "disagg_nccl_bcast", "bf16", 128, 128, 8, 8),
         ("DeepSeek-V3-671B FP8 Disagg", MODELS["deepseek-v3-671b"], GPUS["h200-141g"], "disagg_nccl_bcast", "fp8", 128, 128, 8, 8),
         ("DeepSeek-V3-671B LoRA Disagg", MODELS["deepseek-v3-671b"], GPUS["h200-141g"], "disagg_nccl_bcast", "lora", 128, 128, 8, 8),

@@ -5,7 +5,7 @@
 <rect x="40" y="128" width="357.3" height="333" rx="12" fill="#F0F4FF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
 <circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="card-id"/>
 <text x="71" y="162" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">①</text>
-<text x="90" y="168.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">verl (HybridEngine)</text>
+<text x="90" y="168.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">verl 混合引擎</text>
 <rect x="90" y="181" width="72.9" height="24" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1" data-role="pill"/>
 <text x="126.4" y="197.2" font-size="12" fill="#245BDB" text-anchor="middle" data-role="pill">通用均衡</text>
 <text x="90" y="223.6" font-size="13" fill="#646A73">单控制器 + 同卡 3D 重切分</text>

@@ -44,9 +44,26 @@ class TestClusterCost(unittest.TestCase):
         rows = simulate_gpu_split_sweep()
         self.assertEqual(len(rows), 6)
         colocated = rows[0]
+        balanced_disagg = rows[1]
         extreme_high = rows[-1]
+        # Colocated accounts for FSDP offload/switch + global rollout tail barrier (>5% bubble)
+        self.assertGreater(colocated.bubble_pct, 5.0)
+        self.assertLess(colocated.bubble_pct, 20.0)
+        # Balanced disaggregated (25% rollout) overlaps phases to beat colocated wall time
+        self.assertLess(balanced_disagg.step_s, colocated.step_s)
+        # Extreme misallocated disaggregated (87% rollout) explodes bubble & wall time
         self.assertLess(colocated.step_s, extreme_high.step_s)
         self.assertLess(colocated.bubble_pct, extreme_high.bubble_pct)
+        self.assertGreater(extreme_high.bubble_pct, 75.0)
+
+    def test_mla_keeps_671b_rollout_balanced_on_512_h200(self) -> None:
+        rows = simulate_scaling_ladder()
+        frontier = rows[-1]
+        self.assertEqual(frontier.gpus, 512)
+        # MLA (68.625 KiB/tok) prevents MHA multi-wave KV explosion (>400s)
+        self.assertLess(frontier.rollout_s, 100.0)
+        # Colocated 671B sync includes both NVLink reshard and PCIe FSDP offload
+        self.assertGreater(frontier.sync_s, 7.5)
 
     def test_split_rollout_time_decreases_with_more_rollout_gpus(self) -> None:
         rows = simulate_gpu_split_sweep()[1:]

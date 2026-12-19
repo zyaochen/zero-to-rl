@@ -1,6 +1,6 @@
 {
   "type": "compare",
-  "title": "27B 单卡 H100 反直觉拐点：QLoRA 选择性重算比 BF16 LoRA 快两成",
+  "title": "27B 单卡 H100 反直觉拐点：QLoRA 选择性重算比 BF16 LoRA 快 24%",
   "subtitle": "Qwen3.8-27B @ H100 80G（r=32，微批 2，L=4096，GA=4）；QLoRA 省出显存免开全层重算",
   "source": "来源：sim_lora.py --scenario checkpoint",
   "cards": [
@@ -29,8 +29,8 @@
       "rows": [
         { "k": "总显存", "v": "55.99 GiB（余 24G）", "tone": "good" },
         { "k": "基座算力", "v": "4.5 N（9,585 ms）" },
-        { "k": "反量化次数", "v": "2 次（604.7 ms）" },
-        { "k": "单步耗时", "v": "10,473.1 ms（快 19.8%）", "tone": "good" }
+        { "k": "反量化次数", "v": "2 次（69.1 ms）" },
+        { "k": "单步耗时", "v": "9,937.4 ms（快 23.9%）", "tone": "good" }
       ]
     },
     {

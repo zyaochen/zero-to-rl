@@ -50,7 +50,7 @@ $$
 
 ![多 Epoch 复训推高裁剪比例，8 轮后超四成样本触界](assets/06-ppo-clip-gae/fig-02.svg)
 
-需要注意的是，实际工程中还存在**双裁剪保护（Dual-Clip PPO）**：当 $`\hat{A}_t < 0`$ 且 $`r_t`$ 因为多轮更新或异步延迟变得极大（例如 $`r_t = 10`$）时，未裁剪分支 $`r_t\hat{A}_t`$ 会产生极端巨大的负梯度把参数打爆。因此 verl 和 OpenRLHF 均引入下界常数 $`c > 1`$（典型值 $`c = 3.0`$），在 $`\hat{A}_t < 0`$ 时额外套一层 $`\max\big(L^{\text{CLIP}},\, c\hat{A}_t\big)`$，防止离群样本触发梯度爆炸。
+实际工程中还存在**双裁剪保护（Dual-Clip PPO）**：当 $`\hat{A}_t < 0`$ 且 $`r_t`$ 因为多轮更新或异步延迟变得极大（例如 $`r_t = 10`$）时，未裁剪分支 $`r_t\hat{A}_t`$ 会产生极端巨大的负梯度把参数打爆。因此 verl 和 OpenRLHF 均引入下界常数 $`c > 1`$（典型值 $`c = 3.0`$），在 $`\hat{A}_t < 0`$ 时额外套一层 $`\max\big(L^{\text{CLIP}},\, c\hat{A}_t\big)`$，防止离群样本触发梯度爆炸。
 
 ### 2.2 广义优势估计（GAE）与长思维链折扣陷阱
 
@@ -89,9 +89,9 @@ $$
 三者的数学性质差异非常显著：
 - **`k1`**：严格无偏（$`\mathbb{E}[k_1] = D_{\text{KL}}`$），但在单个词元上可正可负（只要 $`\pi_\theta(a_t) < \pi_{\text{ref}}(a_t)`$ 就是负值），导致单样本方差极大。若将其直接作为每步奖励里的负惩罚项，梯度噪声剧烈，甚至在极端采样点诱发数值反向激励。
 - **`k2`**：恒非负且方差极低，但它是有偏估计，仅在 $`\pi_\theta`$ 与 $`\pi_{\text{ref}}`$ 极其接近（二阶泰勒展开有效）时近似等于真实 KL；一旦策略在推理训练中走远，k2 会系统性高估真实 KL 散度。
-- **`k3`**：利用布雷格曼散度性质，构造控制变量 $`(\rho - 1)`$（注意 $`\mathbb{E}_{a \sim \pi_\theta}[\rho - 1] = \sum_a \pi_\theta(a)\frac{\pi_{\text{ref}}(a)}{\pi_\theta(a)} - 1 = 0`$）。它既保持**严格无偏**，又因 $`e^x - 1 - x \ge 0`$ 对任意实数成立而保证**逐样本恒非负**，同时把标准差较 k1 砍掉 60% 以上。
+- **`k3`**：利用布雷格曼散度性质，构造控制变量 $`(\rho - 1)`$（注意 $`\mathbb{E}_{a \sim \pi_\theta}[\rho - 1] = \sum_a \pi_\theta(a)\frac{\pi_{\text{ref}}(a)}{\pi_\theta(a)} - 1 = 0`$）。它既保持**严格无偏**，又因 $`e^x - 1 - x \ge 0`$ 对任意实数成立而保证**逐样本恒非负**，同时在中小 KL 区间（$`D_{\text{KL}} \le 0.125`$）把标准差较 k1 压低 63.9% 至 92.9%，在大偏离区间（$`D_{\text{KL}} = 0.320`$）仍可压低 27.7%。
 
-![Schulman k3 保持无偏且标准差比 k1 降低六成以上](assets/06-ppo-clip-gae/fig-04.svg)
+![Schulman k3 无偏恒非负，标准差较 k1 降低 28% 至 93%](assets/06-ppo-clip-gae/fig-04.svg)
 
 除了选对估计器，KL 惩罚的**施加位置**也有两种流派：传统 PPO-RLHF 把 $`-\beta k_1`$ 直接扣减在每个 Token 的即时奖励 $`r_t`$ 里，让它参与 GAE 反向传播，既约束 Actor 也约束 Critic 估值目标；现代框架（如 verl 的 `use_kl_loss=True` 与 DeepSeek 系列）则更偏好把 $`\beta k_3`$ 作为显式正则项直接加进 Actor 的总损失函数中（不污染奖励与 GAE 递推），因为 k3 对 $`\theta`$ 的解析梯度干净且无偏，且能方便地单独跟踪监控。
 
@@ -100,7 +100,14 @@ $$
 把策略裁剪损失、价值裁剪回归损失、显式 k3 KL 正则项以及可选的策略熵奖励合并，得到生产级大模型 PPO 的完整优化目标（其中 $`M_t \in \{0, 1\}`$ 为有效回复掩码，Prompt 区域与 Padding 区域严格置零）：
 
 $$
-\mathcal{L}_{\text{Actor}}(\theta) = -\frac{1}{\sum_t M_t}\sum_t M_t \left[ \max\!\Big(\min\big(r_t\hat{A}_t,\;\text{clip}(r_t, 1-\epsilon, 1+\epsilon)\hat{A}_t\big),\; c\hat{A}_t\Big) - \beta\,k_3(\theta; t) + \alpha_{\text{ent}}\,H(\pi_\theta(\cdot \mid s_t)) \right]
+L^{\text{Dual-CLIP}}_t(\theta) = \begin{cases}
+\min\!\big(r_t\hat{A}_t,\;\text{clip}(r_t, 1-\epsilon, 1+\epsilon)\hat{A}_t\big), & \hat{A}_t \ge 0 \\[6pt]
+\max\!\Big(\min\!\big(r_t\hat{A}_t,\;\text{clip}(r_t, 1-\epsilon, 1+\epsilon)\hat{A}_t\big),\; c\hat{A}_t\Big), & \hat{A}_t < 0
+\end{cases}
+$$
+
+$$
+\mathcal{L}_{\text{Actor}}(\theta) = -\frac{1}{\sum_t M_t}\sum_t M_t \left[ L^{\text{Dual-CLIP}}_t(\theta) - \beta\,k_3(\theta; t) + \alpha_{\text{ent}}\,H(\pi_\theta(\cdot \mid s_t)) \right]
 $$
 
 $$
@@ -266,7 +273,7 @@ Llama-3-70B       64            37.0           34.9            18.5     43.0G   
 | Clip Fraction 持续大于 30%，训练震荡 | `approx_kl > 0.03`，Actor 梯度范数尖峰频发 | 学习率过大、Mini-Batch 过小或 `ppo_epochs` 过多 | 把 `ppo_epochs` 降至 1 到 2；Actor 学习率减半至 $`5 \times 10^{-7}`$；开启 `target_kl` 早停机制（超过阈值即终止当前步剩余 Epoch） |
 | 策略 KL 纹丝不动，奖励始终在基线徘徊 | `approx_kl < 0.0005`，`clip_frac < 0.5%` | KL 惩罚系数 $`\beta`$ 过大或奖励尺度未经白化 | 把 $`\beta`$ 降至 0.01 到 0.04（RLVR 场景可降至 0.001）；开启批内优势白化；检查优势掩码是否误把回复区全置零 |
 | Critic 损失降到 0 但真实奖励无起色 | Critic EV 虚高在 0.95 以上，但生成回复趋同 | 奖励本身退化为常数（全部满分或零分），Critic 只需输出常数即可零误差 | 排查上游提示词难度分布与 Verifier 逻辑，过滤全同样本，提高采样温度恢复多样性 |
-| Actor 反传偶发 NaN 或 Loss 突增千倍 | 负优势极端离群词元出现 $`r_t > 20`$ | 缺少 Dual-Clip 下界保护或 BF16 指数溢出 | 启用 Dual-Clip（`clip_ratio_c = 3.0`）；在 `exp(log_p - old_log_p)` 前对对数比做 `clamp(-20, 20)` 保护；全链路对数概率计算保持 FP32 |
+| Actor 反传偶发 NaN 或 Loss 突增千倍 | 负优势极端离群词元出现 $`r_t > 20`$ | 缺少 Dual-Clip 下界保护或 BF16 指数溢出 | 启用 Dual-Clip（`clip_ratio_c = 3.0`）；在 `exp(log_p - old_log_p)` 前将对数比做 `clamp(-20, 20)` 保护；全链路对数概率计算保持 FP32 |
 
 针对大模型 PPO 的起步超参模板，推荐从以下保守基线出发，再按曲线反馈微调：
 

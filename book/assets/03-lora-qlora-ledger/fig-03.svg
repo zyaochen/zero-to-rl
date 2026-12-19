@@ -31,7 +31,7 @@
 <text x="1136" y="175.3" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
 <text x="975.2" y="185.1" font-size="18" fill="#1F2329" font-weight="bold">更新 LoRA</text>
 <text x="975.2" y="213.1" font-size="18" fill="#1F2329" font-weight="bold">状态</text>
-<text x="975.2" y="249.9" font-size="26" fill="#2EA121" font-weight="bold">907 ms 反量</text>
+<text x="975.2" y="249.9" font-size="26" fill="#2EA121" font-weight="bold">104 ms 反量</text>
 <text x="975.2" y="282.7" font-size="14" fill="#646A73">仅对 A、B 算梯度</text>
 <text x="975.2" y="304.7" font-size="14" fill="#646A73">AdamW 更新 3.12 GiB</text>
 <polyline points="250.8,237.8 329.1,237.8" fill="none" stroke="#8F959E" stroke-width="2"/>

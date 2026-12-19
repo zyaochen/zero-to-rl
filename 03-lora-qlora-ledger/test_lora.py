@@ -123,6 +123,21 @@ class TestLoraQloraLedger(unittest.TestCase):
         self.assertTrue(bf16_b200.fits)
         self.assertGreater(bf16_b200.usd_per_m_tok, 0.0)
 
+    def test_qlora_on_the_fly_dequant_avoids_bf16_double_read_and_70b_all7_count(self) -> None:
+        m = MODELS["qwen3.8-27b"]
+        g = GPUS["h100-80g"]
+        fused = simulate_training_step(m, g, "qlora_dq", checkpoint="full", fused_dequant=True)
+        unfused = simulate_training_step(m, g, "qlora_dq", checkpoint="full", fused_dequant=False)
+        # On-the-fly SRAM/register dequantization reads only NF4+scale (~0.516 B/param),
+        # so it is strictly lower traffic than unfused (+2.0 B/param BF16 temp write).
+        expected_ratio = (NF4_DQ_BYTES + 2.0) / NF4_DQ_BYTES
+        self.assertAlmostEqual(unfused.dequant_ms / fused.dequant_ms, expected_ratio, places=5)
+        self.assertLess(fused.dequant_ms, 150.0)
+
+        # Llama-3-70B r=64 across all 7 linear projections (q,k,v,o,gate,up,down) = 828.38M.
+        p70_r64 = lora_trainable_params(MODELS["llama3-70b"], 64, "all_linear")
+        self.assertEqual(p70_r64, 828_375_040)
+
 
 if __name__ == "__main__":
     unittest.main()

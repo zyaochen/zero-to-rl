@@ -107,11 +107,25 @@ class TestSftPackingMask(unittest.TestCase):
         rows = eval_attention_mask_costs(
             MODELS["qwen3-8b"], GPUS["h100-80g"], pack_len=8192, subseq_len=1024
         )
+        rows_no_ckpt = eval_attention_mask_costs(
+            MODELS["qwen3-8b"],
+            GPUS["h100-80g"],
+            pack_len=8192,
+            subseq_len=1024,
+            checkpointing=False,
+        )
         by_mode = {r.mode: r for r in rows}
+        by_mode_no_ckpt = {r.mode: r for r in rows_no_ckpt}
         dense_attn = by_mode["2D Block-Diag (SDPA)"].attn_gflops
         varlen_attn = by_mode["FlashAttn Varlen"].attn_gflops
         # 8 packed 1024-token subsequences -> exact 8x causal attention FLOPs saving.
         self.assertAlmostEqual(dense_attn / varlen_attn, 8.0, places=5)
+        # Checkpointing (4x fwd = 8) vs no checkpointing (3x fwd = 6) -> exact 4/3 ratio.
+        self.assertAlmostEqual(
+            dense_attn / by_mode_no_ckpt["2D Block-Diag (SDPA)"].attn_gflops,
+            4.0 / 3.0,
+            places=5,
+        )
         self.assertLess(
             by_mode["FlashAttn Varlen"].mask_mib,
             by_mode["2D Block-Diag (SDPA)"].mask_mib * 0.001,

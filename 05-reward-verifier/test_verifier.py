@@ -88,7 +88,9 @@ class TestRewardVerifier(unittest.TestCase):
         rm70 = by_name["GPU RM: Llama-3-70B (H100 TP2)"]
         math_cpu = by_name["CPU RLVR: 数学规则+SymPy (64c节点)"]
         self.assertGreater(rm70.hourly_usd, math_cpu.hourly_usd * 5.0)
-        self.assertGreater(rm70.units_needed, 2)
+        # TP2: 125 replicas x 2 GPUs/replica = 250 GPUs
+        self.assertEqual(rm70.replicas, 125)
+        self.assertEqual(rm70.units_needed, rm70.replicas * 2)
 
     def test_cli_runs_all_scenarios(self) -> None:
         self.assertEqual(sv.main(["--scenario", "all"]), 0)

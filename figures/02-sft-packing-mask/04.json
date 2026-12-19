@@ -10,24 +10,24 @@
   "y": {
     "title": "单步耗时（毫秒）",
     "min": 0,
-    "max": 16000
+    "max": 18000
   },
   "series": [
     {
       "name": "2D 掩码单步耗时（ms）",
-      "values": [1363.6, 2870.2, 6312.2, 14911.4],
+      "values": [1387.5, 2965.5, 6693.3, 16436.0],
       "tone": "risk",
       "labels": true
     },
     {
       "name": "FlashAttn Varlen 耗时（ms）",
-      "values": [1310.0, 2620.1, 5240.1, 10480.3],
+      "values": [1316.0, 2632.0, 5264.0, 10527.9],
       "tone": "good",
       "labels": true
     }
   ],
   "notes": [
     { "series": 0, "index": 3, "text": "32K 2D掩码占 4096 MiB" },
-    { "series": 1, "index": 3, "text": "Varlen 省 29.7% 步时" }
+    { "series": 1, "index": 3, "text": "Varlen 省 35.9% 步时" }
   ]
 }

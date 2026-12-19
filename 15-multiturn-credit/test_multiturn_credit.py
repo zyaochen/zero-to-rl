@@ -82,12 +82,44 @@ class TestMultiturnCredit(unittest.TestCase):
         self.assertLess(token_gae.turn1_weight_k6, 0.01)
         self.assertGreater(turn_gae.turn1_weight_k6, 0.70)
 
-    def test_gae_grpo_no_decay(self) -> None:
-        rows = simulate_gae_and_norm()
+    def test_gae_grpo_no_decay_and_consistent_length_bias_identity(self) -> None:
+        long_len, short_len = 2048, 256
+        len_ratio = long_len / short_len
+        rows = simulate_gae_and_norm(tokens_per_turn=64, long_len=long_len, short_len=short_len)
+        for r in rows:
+            # Invariant: full-trajectory gradient ratio == per-token ratio * (long_len / short_len)
+            self.assertAlmostEqual(
+                r.full_traj_grad_ratio,
+                r.per_token_weight_ratio * len_ratio,
+                places=3,
+            )
+            # Invariant: horizon attenuation is non-increasing with turn depth K=6 <= 12 <= 20
+            self.assertGreaterEqual(r.turn1_weight_k6, r.turn1_weight_k12)
+            self.assertGreaterEqual(r.turn1_weight_k12, r.turn1_weight_k20)
+
+        grpo_seq = next(r for r in rows if "GRPO Seq-Mean" in r.method)
+        self.assertAlmostEqual(grpo_seq.per_token_weight_ratio, 0.125, places=3)
+        self.assertAlmostEqual(grpo_seq.full_traj_grad_ratio, 1.0, places=3)
+
         dr_grpo = rows[-1]
         self.assertEqual(dr_grpo.turn1_weight_k6, 1.0)
         self.assertEqual(dr_grpo.turn1_weight_k20, 1.0)
-        self.assertEqual(dr_grpo.long_seq_grad_bias, 1.0)
+        self.assertAlmostEqual(dr_grpo.per_token_weight_ratio, 1.0, places=3)
+        self.assertAlmostEqual(dr_grpo.full_traj_grad_ratio, len_ratio, places=3)
+
+    def test_masking_token_conservation_and_env_noise_scaling(self) -> None:
+        small_env = simulate_loss_masking(env_tok_per_turn=100)
+        large_env = simulate_loss_masking(env_tok_per_turn=1200)
+        # Strict assistant-only mask SNR is invariant to environment token bloat,
+        # whereas unmasked SNR degrades sharply as env tokens grow.
+        self.assertAlmostEqual(small_env[2].grad_snr, large_env[2].grad_snr, places=1)
+        self.assertGreater(small_env[1].grad_snr, large_env[1].grad_snr)
+
+    def test_gae_invalid_lengths_raise(self) -> None:
+        with self.assertRaises(ValueError):
+            simulate_gae_and_norm(tokens_per_turn=0)
+        with self.assertRaises(ValueError):
+            simulate_gae_and_norm(long_len=0)
 
     def test_cli_runs_cleanly(self) -> None:
         proc = subprocess.run(

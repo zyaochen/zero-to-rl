@@ -15,14 +15,14 @@
 <text x="369.3" y="279" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">256.00 MiB</text>
 <line x1="60" y1="293" x2="377.3" y2="293" stroke="#EFF0F1" stroke-width="1"/>
 <text x="60" y="317" font-size="14" fill="#646A73">注意力算力</text>
-<text x="377.3" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">118.75 TFLOP (8x)</text>
+<text x="377.3" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">158.33 TFLOP (8x)</text>
 <line x1="60" y1="331" x2="377.3" y2="331" stroke="#EFF0F1" stroke-width="1"/>
 <text x="60" y="355" font-size="14" fill="#646A73">RoPE 位置</text>
 <rect x="239.7" y="340" width="137.6" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
 <text x="369.3" y="355" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">跨样本连续漂移</text>
 <line x1="60" y1="369" x2="377.3" y2="369" stroke="#EFF0F1" stroke-width="1"/>
 <text x="60" y="393" font-size="14" fill="#646A73">单步耗时</text>
-<text x="377.3" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2,870.21 ms</text>
+<text x="377.3" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2,965.50 ms</text>
 <rect x="421.3" y="128" width="357.3" height="295" rx="12" fill="#FFF5EB" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
 <circle cx="452.3" cy="157" r="11" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="card-id"/>
 <text x="452.3" y="162" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">②</text>
@@ -36,13 +36,13 @@
 <text x="750.7" y="279" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">256.00 MiB（32K 达 4 GiB）</text>
 <line x1="441.3" y1="293" x2="758.7" y2="293" stroke="#EFF0F1" stroke-width="1"/>
 <text x="441.3" y="317" font-size="14" fill="#646A73">注意力算力</text>
-<text x="758.7" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">118.75 TFLOP (8x)</text>
+<text x="758.7" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">158.33 TFLOP (8x)</text>
 <line x1="441.3" y1="331" x2="758.7" y2="331" stroke="#EFF0F1" stroke-width="1"/>
 <text x="441.3" y="355" font-size="14" fill="#646A73">RoPE 位置</text>
 <text x="758.7" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">手动重置 position_ids</text>
 <line x1="441.3" y1="369" x2="758.7" y2="369" stroke="#EFF0F1" stroke-width="1"/>
 <text x="441.3" y="393" font-size="14" fill="#646A73">单步耗时</text>
-<text x="758.7" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2,870.21 ms</text>
+<text x="758.7" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2,965.50 ms</text>
 <rect x="802.7" y="128" width="357.3" height="295" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
 <rect x="814.7" y="127" width="333.3" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
 <circle cx="833.7" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
@@ -58,12 +58,12 @@
 <line x1="822.7" y1="293" x2="1140" y2="293" stroke="#EFF0F1" stroke-width="1"/>
 <text x="822.7" y="317" font-size="14" fill="#646A73">注意力算力</text>
 <rect x="968.5" y="302" width="171.5" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
-<text x="1132" y="317" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">14.84 TFLOP (1x)</text>
+<text x="1132" y="317" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">19.79 TFLOP (1x)</text>
 <line x1="822.7" y1="331" x2="1140" y2="331" stroke="#EFF0F1" stroke-width="1"/>
 <text x="822.7" y="355" font-size="14" fill="#646A73">RoPE 位置</text>
 <text x="1140" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">子序列独立从 0 起算</text>
 <line x1="822.7" y1="369" x2="1140" y2="369" stroke="#EFF0F1" stroke-width="1"/>
 <text x="822.7" y="393" font-size="14" fill="#646A73">单步耗时</text>
-<text x="1140" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2,620.07 ms</text>
+<text x="1140" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2,631.98 ms</text>
 <text x="40" y="463" font-size="12" fill="#646A73" data-role="source">来源：sim_packing.py --scenario attn_cost</text>
 </svg>

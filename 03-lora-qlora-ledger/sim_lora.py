@@ -94,6 +94,13 @@ def lora_trainable_params(
     """Exact trainable LoRA parameters across all layers for the given target set.
 
     Each Linear(d_in, d_out) attaches A(r, d_in) + B(d_out, r) = r * (d_in + d_out).
+    Projection sets:
+    - attn_qv:    2 projections (q_proj, v_proj)
+    - attn_qkv_o: 4 projections (q_proj, k_proj, v_proj, o_proj)
+    - all_linear: all 7 linear projections per layer (q_proj, k_proj, v_proj, o_proj,
+                  gate_proj, up_proj, down_proj; MLP repeated across num_experts for MoE).
+                  For Llama-3-70B at r=64: 80 * 64 * (2*(8192+8192) + 2*(8192+1024)
+                  + 3*(8192+28672)) = 828,375,040 (828.38M).
     """
     if rank <= 0:
         raise ValueError("rank must be > 0")
@@ -182,6 +189,7 @@ def simulate_training_step(
     seq_len: int = 4096,
     grad_accum: int = 4,
     chunked_logits: bool = True,
+    fused_dequant: bool = True,
 ) -> StepTimingRow:
     """Model per-step HBM footprint and wall-clock time for Full-FT, BF16 LoRA, and QLoRA.
 
@@ -190,6 +198,10 @@ def simulate_training_step(
     - LoRA/QLoRA: frozen base skips dW GEMM -> 4*N (none), 4.5*N (selective), 6*N (full).
     - QLoRA NF4 dequantization runs 2 times per micro-batch (fwd + bwd dX) under
       none/selective checkpointing, and 3 times under full checkpointing (recompute fwd).
+    - With fused on-the-fly register/SRAM dequantization (default, fused_dequant=True),
+      only the compressed NF4 weights plus blockwise scales (base_bytes ~0.52-0.56 B/param)
+      are read from HBM, avoiding double-counting BF16 weight HBM reads. Legacy unfused
+      materialization (fused_dequant=False) adds 2.0 B/param BF16 temp write to HBM.
     """
     total_params = model.params_b * 1e9
     active_params = model.active_params_b * 1e9
@@ -250,12 +262,14 @@ def simulate_training_step(
         # Small low-rank kernels run at ~35% of dense MFU due to lower arithmetic intensity.
         lora_branch_ms = (lora_flops / (eff_flops_s * 0.35)) * 1e3
 
-    # 3. NF4 blockwise dequantization HBM read (NF4) + write (BF16 temp) + cuBLAS read (BF16).
+    # 3. NF4 blockwise dequantization incremental HBM traffic.
     if dequant_passes > 0:
-        # Each dequant pass reads compressed NF4 weights, materializes BF16 weights to HBM,
-        # and streams BF16 weights into Tensor Core GEMM (4.0 + base_bytes bytes/param).
-        # Unfused dequantization also adds small kernel launch / LUT overhead (~1.35x).
-        bytes_per_pass = active_params * (base_bytes + 4.0) * 1.35
+        # On-the-fly register/SRAM dequantization reads only compressed NF4 + scale bytes
+        # (base_bytes = 0.5625 B or 0.5159 B/param) from HBM, avoiding double-counting full
+        # BF16 HBM weight reads already accounted for in base_gemm_ms. Legacy unfused kernels
+        # additionally materialize a 2.0 B/param BF16 temp buffer to HBM. LUT/unpack adds ~1.35x.
+        extra_hbm_bytes = 0.0 if fused_dequant else 2.0
+        bytes_per_pass = active_params * (base_bytes + extra_hbm_bytes) * 1.35
         dequant_ms = (grad_accum * dequant_passes * bytes_per_pass / eff_bw_b_s) * 1e3
     else:
         dequant_ms = 0.0

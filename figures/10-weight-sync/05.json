@@ -7,7 +7,7 @@
   "y": {"title": "数值（秒 / GiB）", "min": 0, "max": 24},
   "series": [
     {"name": "峰值显存缓冲（GiB）", "values": [22.19, 11.10, 5.55, 2.77, 1.39, 0.69, 0.35], "tone": "contrast", "labels": true},
-    {"name": "端到端同步耗时（s）", "values": [1.40, 1.40, 1.23, 1.14, 1.10, 1.08, 1.07], "tone": "main", "labels": true}
+    {"name": "端到端同步耗时（s）", "values": [1.30, 1.26, 1.09, 1.01, 0.96, 0.95, 0.94], "tone": "main", "labels": true}
   ],
   "notes": [
     {"series": 0, "index": 4, "text": "16 桶仅占 1.39 GiB"},
