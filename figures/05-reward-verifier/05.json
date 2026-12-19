@@ -1,0 +1,39 @@
+{
+  "type": "bars",
+  "title": "代码沙箱 5% 超时尾部会把同步 GPU 气泡拉高至 80%",
+  "subtitle": "单步 4,096 条回复（GPU 生成 18 s）；冷启动叠 15 s 超时使判定耗时 72.9 s，远超生成本身",
+  "source": "来源：05-reward-verifier/sim_verifier.py --scenario sandbox",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "数学规则 + SymPy（64 核）",
+      "value": 14.2,
+      "tone": "good",
+      "note": "Makespan 2.97 s"
+    },
+    {
+      "label": "代码暖池扩容 τ=5s（512 核）",
+      "value": 32.0,
+      "tone": "main",
+      "note": "Makespan 8.48 s"
+    },
+    {
+      "label": "代码暖池 τ=5s（256 核）",
+      "value": 41.6,
+      "tone": "contrast",
+      "note": "Makespan 12.83 s"
+    },
+    {
+      "label": "代码暖池 τ=15s（256 核）",
+      "value": 61.9,
+      "tone": "risk",
+      "note": "Makespan 29.28 s"
+    },
+    {
+      "label": "代码冷启动 τ=15s（128 核）",
+      "value": 80.2,
+      "tone": "risk",
+      "note": "Makespan 72.89 s"
+    }
+  ]
+}

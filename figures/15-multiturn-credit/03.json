@@ -1,0 +1,47 @@
+{
+  "type": "graph",
+  "title": "在关键分叉轮展开分支树，靠兄弟对比消除前置噪声",
+  "subtitle": "所有分支共享首轮状态与 KV 前缀，在第二轮关键决策点展开四路探索并局部计算相对优势",
+  "source": "来源：RL-15 Tree-GRPO 分支归因示意",
+  "stages": [
+    {
+      "name": "第 1 轮共享前缀",
+      "nodes": [
+        {"id": "s1", "title": "共享状态 s1", "sub": "复现 Bug + 定位文件", "tone": "main", "emph": true}
+      ]
+    },
+    {
+      "name": "第 2 轮关键分叉",
+      "nodes": [
+        {"id": "b1", "title": "分支 A：改锁顺序", "sub": "有效方案 (+0.45)", "tone": "good", "emph": true},
+        {"id": "b2", "title": "分支 B：加重试", "sub": "治标方案 (+0.05)", "tone": "contrast"},
+        {"id": "b3", "title": "分支 C：删校验", "sub": "错误方案 (-0.40)", "tone": "risk"}
+      ]
+    },
+    {
+      "name": "第 3-4 轮续写",
+      "nodes": [
+        {"id": "l1", "title": "叶节点 A1/A2", "sub": "单测全绿 R=1.0", "tone": "good"},
+        {"id": "l2", "title": "叶节点 B1/B2", "sub": "偶发失败 R=0.5", "tone": "contrast"},
+        {"id": "l3", "title": "叶节点 C1/C2", "sub": "回归挂掉 R=0.0", "tone": "risk"}
+      ]
+    },
+    {
+      "name": "局部归因回传",
+      "nodes": [
+        {"id": "adv", "title": "兄弟相对优势", "sub": "s1 噪声精确抵消", "tone": "main"}
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "s1", "to": "b1", "tone": "good", "weight": "heavy"},
+    {"from": "s1", "to": "b2"},
+    {"from": "s1", "to": "b3", "tone": "risk"},
+    {"from": "b1", "to": "l1", "tone": "good"},
+    {"from": "b2", "to": "l2"},
+    {"from": "b3", "to": "l3", "tone": "risk"},
+    {"from": "l1", "to": "adv", "tone": "good"},
+    {"from": "l2", "to": "adv"},
+    {"from": "l3", "to": "adv", "tone": "risk"}
+  ]
+}

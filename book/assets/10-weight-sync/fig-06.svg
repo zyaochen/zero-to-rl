@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 815" width="1200" height="815">
+<rect x="0" y="0" width="1200" height="815" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">分离式权重同步需严格按版本栅栏、分桶广播与刷缓存执行</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">控制面协调训练引擎与多副本推理引擎完成无撕裂热更新的交互时序</text>
+<line x1="180" y1="186" x2="180" y2="751" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="80" y="128" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="180" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">控制协调器</text>
+<text x="180" y="172" font-size="12" fill="#646A73" text-anchor="middle">Ray Driver</text>
+<line x1="460" y1="186" x2="460" y2="751" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="360" y="128" width="200" height="58" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="actor"/>
+<text x="460" y="153" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">训练主节点</text>
+<text x="460" y="172" font-size="12" fill="#646A73" text-anchor="middle">Actor Rank 0</text>
+<line x1="740" y1="186" x2="740" y2="751" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="640" y="128" width="200" height="58" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="actor"/>
+<text x="740" y="153" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">NCCL 广播组</text>
+<text x="740" y="172" font-size="12" fill="#646A73" text-anchor="middle">IB 通信域</text>
+<line x1="1020" y1="186" x2="1020" y2="751" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="920" y="128" width="200" height="58" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="actor"/>
+<text x="1020" y="153" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">推理引擎群</text>
+<text x="1020" y="172" font-size="12" fill="#646A73" text-anchor="middle">vLLM / SGLang</text>
+<rect x="40" y="204" width="161.9" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="121" y="220.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">阶段一：排空与版本冻结</text>
+<line x1="209.9" y1="216" x2="1160" y2="216" stroke="#EFF0F1" stroke-width="1"/>
+<text x="190" y="254.6" font-size="13" fill="#1F2329">暂停接收新请求并排空当前步</text>
+<polyline points="180,263 1008,263" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1008,257 1018,263 1008,269" fill="#8F959E"/>
+<text x="1010" y="295.6" font-size="13" fill="#1F2329" text-anchor="end">确认推理队列静默</text>
+<polyline points="1020,304 192,304" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="192,298 182,304 192,310" fill="#8F959E"/>
+<text x="190" y="336.6" font-size="13" fill="#1F2329">下发版本 v+1 同步指令</text>
+<polyline points="180,345 448,345" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="448,339 458,345 448,351" fill="#8F959E"/>
+<rect x="40" y="361" width="174.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="127.3" y="377.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">阶段二：分桶聚合与树广播</text>
+<line x1="222.6" y1="373" x2="1160" y2="373" stroke="#EFF0F1" stroke-width="1"/>
+<text x="470" y="411.6" font-size="13" fill="#1F2329">逐桶聚合分片并转 BF16/FP8</text>
+<polyline points="460,420 486,420 486,438 474,438" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="474,432 464,438 474,444" fill="#8F959E"/>
+<text x="470" y="478.6" font-size="13" fill="#1F2329">发送第 k 桶参数张量与元数据</text>
+<polyline points="460,487 728,487" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="728,481 738,487 728,493" fill="#8F959E"/>
+<text x="750" y="519.5" font-size="13" fill="#1F2329">多轨 IB 树形广播至各副本</text>
+<polyline points="740,528 1008,528" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1008,522 1018,528 1008,534" fill="#8F959E"/>
+<text x="1010" y="560.5" font-size="13" fill="#1F2329" text-anchor="end">原地覆盖权重指针，零重载</text>
+<polyline points="1020,569 994,569 994,587 1006,587" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1006,581 1016,587 1006,593" fill="#8F959E"/>
+<rect x="40" y="611" width="174.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="127.3" y="627.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">阶段三：刷缓存与恢复生成</text>
+<line x1="222.6" y1="623" x2="1160" y2="623" stroke="#EFF0F1" stroke-width="1"/>
+<text x="1010" y="661.5" font-size="13" fill="#1F2329" text-anchor="end">清空旧版前缀 KV 缓存</text>
+<polyline points="1020,670 994,670 994,688 1006,688" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1006,682 1016,688 1006,694" fill="#8F959E"/>
+<text x="1010" y="728.5" font-size="13" fill="#1F2329" text-anchor="end">上报版本 v+1 就绪</text>
+<polyline points="1020,737 192,737" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="192,731 182,737 192,743" fill="#8F959E"/>
+<text x="40" y="791" font-size="12" fill="#646A73" data-role="source">来源：verl / OpenRLHF / SGLang 权重热更新协议整理</text>
+</svg>

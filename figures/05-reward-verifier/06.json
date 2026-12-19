@@ -1,0 +1,40 @@
+{
+  "type": "bars",
+  "title": "256 条每秒吞吐下 70B RM 成本是代码暖池 106 倍",
+  "subtitle": "对数坐标（单位：美元 / 百万次判定，序列 3,072，H100 $2.80/h vs 64 核 CPU $2.20/h）",
+  "source": "来源：05-reward-verifier/sim_verifier.py --scenario throughput",
+  "unit": " $",
+  "log": true,
+  "rows": [
+    {
+      "label": "CPU 数学规则 + SymPy（1 节点）",
+      "value": 2.39,
+      "tone": "good"
+    },
+    {
+      "label": "CPU 代码沙箱暖池（3 节点）",
+      "value": 7.16,
+      "tone": "good"
+    },
+    {
+      "label": "CPU 代码沙箱含 5% 超时（7 节点）",
+      "value": 16.71,
+      "tone": "main"
+    },
+    {
+      "label": "GPU Qwen3-8B RM（29 卡）",
+      "value": 88.11,
+      "tone": "contrast"
+    },
+    {
+      "label": "GPU Qwen3.8-27B RM（96 卡）",
+      "value": 291.67,
+      "tone": "risk"
+    },
+    {
+      "label": "GPU Llama-3-70B RM（250 卡）",
+      "value": 759.55,
+      "tone": "risk"
+    }
+  ]
+}

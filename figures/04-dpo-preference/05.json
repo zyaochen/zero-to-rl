@@ -1,0 +1,17 @@
+{
+  "type": "bars",
+  "title": "四种参考模型方案对照：预计算省 16% 成本，LoRA 共享基座最省显存",
+  "subtitle": "Qwen3.8-27B @ 8x H100（ZeRO-3，L=1024）；柱值为单卡总显存（GiB），虚线为 80 GiB 红线",
+  "source": "来源：sim_dpo.py --scenario ref_memory（每 100k 偏好对成本标注于右侧）",
+  "unit": " GiB",
+  "ref": {
+    "value": 80,
+    "label": "H100 80 GiB"
+  },
+  "rows": [
+    { "label": "在线 Ref 未分片", "value": 109.14, "tone": "risk", "note": "OOM · 步时 10.15s ($98.64)" },
+    { "label": "在线 Ref ZeRO-3 分片", "value": 65.14, "tone": "contrast", "note": "OK · 步时 10.15s ($98.64)" },
+    { "label": "预计算 Ref / SimPO", "value": 58.85, "tone": "main", "note": "OK · 步时 8.52s ($82.83)" },
+    { "label": "LoRA disable_adapter", "value": 15.15, "tone": "good", "note": "OK · 步时 8.02s ($77.94)" }
+  ]
+}

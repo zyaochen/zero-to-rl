@@ -1,0 +1,20 @@
+{
+  "type": "bars",
+  "title": "16k 长上下文下不切上下文并行即触发显存溢出（136.8 GiB）",
+  "subtitle": "三款模型在 16k 序列长度下的单卡静态状态与动态激活显存拆解（虚线为 H100 80G 物理上限）",
+  "source": "来源：sim_parallel.py --scenario mem_wall",
+  "unit": " GiB",
+  "ref": {"value": 80.0, "label": "H100 80 GiB 物理上限"},
+  "series": [
+    {"name": "静态显存（权重/优化器）", "tone": "main"},
+    {"name": "动态激活显存", "tone": "contrast"}
+  ],
+  "rows": [
+    {"label": "27B 8卡 FSDP2(CP1,选择重算) OOM", "values": [52.8, 70.2]},
+    {"label": "27B 8卡 FSDP2(CP2,全重算) OK", "values": [52.8, 13.3]},
+    {"label": "70B 64卡 FSDP2(TP1,CP1) OOM", "values": [18.9, 117.8]},
+    {"label": "70B 64卡 FSDP2(TP4,CP2) OK", "values": [18.9, 3.8]},
+    {"label": "70B 64卡 Meg(TP4,PP2,CP2) OK", "values": [47.7, 3.8]},
+    {"label": "671B 256卡H200 Meg(TP4,PP4,EP8)", "values": [116.2, 5.8]}
+  ]
+}

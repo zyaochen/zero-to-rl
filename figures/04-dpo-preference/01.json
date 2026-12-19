@@ -1,0 +1,51 @@
+{
+  "type": "flow",
+  "title": "DPO 每步需做参考前向，预计算与 SimPO 直接消去这条分支",
+  "subtitle": "成对偏好训练步数据流；去掉在线 Ref 前向后，Qwen3.8-27B 步时从 10.15 s 降至 8.52 s",
+  "source": "来源：sim_dpo.py --scenario ref_memory（Qwen3.8-27B @ 8x H100）",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "拼装正负对",
+      "lines": [
+        "合并 (x,yw) 与 (x,yl)",
+        "共享前缀减少补齐"
+      ],
+      "metric": "2×微批",
+      "tone": "base"
+    },
+    {
+      "title": "策略前向算对数",
+      "lines": [
+        "求 Policy logp_w/l",
+        "仅对回复区间求和或平均"
+      ],
+      "metric": "2N FLOP",
+      "tone": "main"
+    },
+    {
+      "title": "参考锚定（可选）",
+      "lines": [
+        "DPO/IPO 需 Ref 前向",
+        "预计算/SimPO 跳过此步"
+      ],
+      "metric": "省 1.63 s",
+      "tone": "contrast",
+      "emph": true
+    },
+    {
+      "title": "对比损失反向",
+      "lines": [
+        "拉大隐式奖励差值",
+        "可选叠加 NLL 防坍塌"
+      ],
+      "metric": "8.52 s 训",
+      "tone": "good"
+    }
+  ],
+  "labels": [
+    "一次拼接前向",
+    "算隐式差值",
+    "反向更新"
+  ]
+}

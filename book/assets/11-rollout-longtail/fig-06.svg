@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 556" width="1200" height="556">
+<rect x="0" y="0" width="1200" height="556" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">多副本下静态分片倾斜逾六成，单条超长轨迹锁死加速上限</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">1 至 16 个推理副本（每副本 16 条轨迹）静态分片均值、静态最慢与动态拉取最慢耗时对比（秒）</text>
+<rect x="188.6" y="130" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="206.6" y="141" font-size="13" fill="#646A73">静态副本均值</text>
+<rect x="319.3" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="337.3" y="141" font-size="13" fill="#646A73">动态拉取最慢</text>
+<rect x="450" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="468" y="141" font-size="13" fill="#646A73">静态分片最慢</text>
+<text x="174.6" y="198.9" font-size="14" fill="#1F2329" text-anchor="end">1 副本（16 条）</text>
+<rect x="188.6" y="160" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="160" width="296.2" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="492.8" y="174.5" font-size="13" fill="#646A73">72.4 s</text>
+<rect x="188.6" y="184" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="184" width="278.6" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="475.2" y="198.5" font-size="13" fill="#646A73">68.1 s</text>
+<rect x="188.6" y="208" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="208" width="296.2" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="492.8" y="222.5" font-size="13" fill="#646A73">72.4 s</text>
+<text x="174.6" y="286.9" font-size="14" fill="#1F2329" text-anchor="end">4 副本（64 条）</text>
+<rect x="188.6" y="248" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="248" width="246.3" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="442.9" y="262.5" font-size="13" fill="#646A73">60.2 s</text>
+<rect x="188.6" y="272" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="272" width="268.4" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="465" y="286.5" font-size="13" fill="#646A73">65.6 s</text>
+<rect x="188.6" y="296" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="296" width="296.2" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="492.8" y="310.5" font-size="13" fill="#646A73">72.4 s</text>
+<text x="174.6" y="374.9" font-size="14" fill="#1F2329" text-anchor="end">8 副本（128 条）</text>
+<rect x="188.6" y="336" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="336" width="336.3" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="532.9" y="350.5" font-size="13" fill="#646A73">82.2 s</text>
+<rect x="188.6" y="360" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="360" width="859.6" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1056.2" y="374.5" font-size="13" fill="#646A73">210.1 s</text>
+<rect x="188.6" y="384" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="384" width="892.3" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1088.9" y="398.5" font-size="13" fill="#646A73">218.1 s</text>
+<text x="174.6" y="462.9" font-size="14" fill="#1F2329" text-anchor="end">16 副本（256 条）</text>
+<rect x="188.6" y="424" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="424" width="352.3" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="548.9" y="438.5" font-size="13" fill="#646A73">86.1 s</text>
+<rect x="188.6" y="448" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="448" width="859.6" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1056.2" y="462.5" font-size="13" fill="#646A73">210.1 s</text>
+<rect x="188.6" y="472" width="971.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="188.6" y="472" width="892.3" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1088.9" y="486.5" font-size="13" fill="#646A73">218.1 s</text>
+<text x="40" y="532" font-size="12" fill="#646A73" data-role="source">来源：sim_rollout_tail.py --scenario replica_imbalance</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">256 条每秒吞吐下 70B RM 成本是代码暖池 106 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">对数坐标（单位：美元 / 百万次判定，序列 3,072，H100 $2.80/h vs 64 核 CPU $2.20/h）</text>
+<text x="289.3" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">CPU 数学规则 + SymPy（1 节点）</text>
+<rect x="303.3" y="128" width="856.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="303.3" y="128" width="154" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="465.3" y="146.5" font-size="13" fill="#2EA121" font-weight="bold">2.39 $</text>
+<text x="289.3" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">CPU 代码沙箱暖池（3 节点）</text>
+<rect x="303.3" y="170" width="856.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="303.3" y="170" width="270.7" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="582" y="188.5" font-size="13" fill="#2EA121" font-weight="bold">7.16 $</text>
+<text x="289.3" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">CPU 代码沙箱含 5% 超时（7 节点）</text>
+<rect x="303.3" y="212" width="856.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="303.3" y="212" width="360.8" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="672.1" y="230.5" font-size="13" fill="#245BDB" font-weight="bold">16.71 $</text>
+<text x="289.3" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">GPU Qwen3-8B RM（29 卡）</text>
+<rect x="303.3" y="254" width="856.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="303.3" y="254" width="537.6" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="848.9" y="272.5" font-size="13" fill="#D46B08" font-weight="bold">88.11 $</text>
+<text x="289.3" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">GPU Qwen3.8-27B RM（96 卡）</text>
+<rect x="303.3" y="296" width="856.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="303.3" y="296" width="664.9" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="976.2" y="314.5" font-size="13" fill="#D83931" font-weight="bold">291.67 $</text>
+<text x="289.3" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">GPU Llama-3-70B RM（250 卡）</text>
+<rect x="303.3" y="338" width="856.7" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="303.3" y="338" width="766.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1078" y="356.5" font-size="13" fill="#D83931" font-weight="bold">759.55 $</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：05-reward-verifier/sim_verifier.py --scenario throughput</text>
+</svg>

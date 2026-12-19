@@ -1,0 +1,62 @@
+{
+  "type": "compare",
+  "title": "DPO 家族四大变体对照：按噪声水平、长度分布与显存预算选型",
+  "subtitle": "对比是否需要参考模型、似然坍塌风险与零噪声下的 KL 漂移特征",
+  "source": "来源：sim_dpo.py --scenario dynamics & variants",
+  "aspect": "wide",
+  "cards": [
+    {
+      "id": "①",
+      "title": "标准 DPO",
+      "subtitle": "Logistic 损失配 Ref 锚定",
+      "tone": "base",
+      "verdict": "通用基线",
+      "rows": [
+        { "k": "参考模型", "v": "需要（可预计算）" },
+        { "k": "长度归一", "v": "默认求和（偏置）" },
+        { "k": "零噪 KL", "v": "6.85（易漂移）", "tone": "risk" },
+        { "k": "正样本对数", "v": "下降 -0.320" }
+      ]
+    },
+    {
+      "id": "②",
+      "title": "IPO 二次靶心",
+      "subtitle": "二次损失锁定有限不动点",
+      "tone": "contrast",
+      "verdict": "抗过拟合与噪声",
+      "rows": [
+        { "k": "参考模型", "v": "需要" },
+        { "k": "长度归一", "v": "需配合平均对数" },
+        { "k": "零噪 KL", "v": "1.00（严格有界）", "tone": "good" },
+        { "k": "正样本对数", "v": "下降 -0.289" }
+      ]
+    },
+    {
+      "id": "③",
+      "title": "SimPO 无参考",
+      "subtitle": "均值对数加目标间隔 gamma",
+      "tone": "main",
+      "primary": true,
+      "verdict": "零 Ref 省显存",
+      "rows": [
+        { "k": "参考模型", "v": "完全不需要", "tone": "good" },
+        { "k": "长度归一", "v": "原生按词元平均", "tone": "good" },
+        { "k": "零噪 KL", "v": "10.88（需控 lr）", "tone": "risk" },
+        { "k": "正样本对数", "v": "下降 -0.685" }
+      ]
+    },
+    {
+      "id": "④",
+      "title": "DPO + NLL",
+      "subtitle": "叠加正样本交叉熵锚定",
+      "tone": "good",
+      "verdict": "推理数学首选",
+      "rows": [
+        { "k": "参考模型", "v": "需要（可预计算）" },
+        { "k": "长度归一", "v": "可选平均或求和" },
+        { "k": "零噪 KL", "v": "受 NLL 约束更稳" },
+        { "k": "正样本对数", "v": "上升 +0.877", "tone": "good" }
+      ]
+    }
+  ]
+}

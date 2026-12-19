@@ -1,0 +1,18 @@
+{
+  "type": "bars",
+  "title": "正回复长于负回复 1.5 倍时，求和式对数概率差直接反转成负",
+  "subtitle": "优质正回复（-1.10 nat/tok）对比劣质负回复（-1.25 nat/tok，L_l=256）；SimPO 均值差恒为 +0.15",
+  "source": "来源：sim_dpo.py --scenario length_bias",
+  "unit": " nat",
+  "ref": {
+    "value": 0,
+    "label": "符号翻转线 0"
+  },
+  "rows": [
+    { "label": "长度比 0.5x（L_w=128）", "value": 179.2, "tone": "good", "note": "同号，偏袒短回复" },
+    { "label": "长度比 1.0x（L_w=256）", "value": 38.4, "tone": "main", "note": "等长时正确反映质量差" },
+    { "label": "长度比 1.5x（L_w=384）", "value": -102.4, "tone": "risk", "note": "符号翻转！误判劣于负回复" },
+    { "label": "长度比 2.0x（L_w=512）", "value": -243.2, "tone": "risk", "note": "严重负向长度偏置" },
+    { "label": "长度比 4.0x（L_w=1024）", "value": -806.4, "tone": "risk", "note": "求和偏置达 -806.4 nat" }
+  ]
+}

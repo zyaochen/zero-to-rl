@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Schulman k3 保持无偏且标准差比 k1 降低六成以上</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">不同真实 KL 下三种估计器的蒙特卡洛标准差对比（N=8,000）：k1 噪声最大且可为负</text>
+<text x="40" y="140" font-size="12" fill="#646A73">估计器样本标准差</text>
+<line x1="76.2" y1="452" x2="912.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="66.2" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="76.2" y1="392" x2="912.1" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="396" font-size="12" fill="#646A73" text-anchor="end">0.2</text>
+<line x1="76.2" y1="332" x2="912.1" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="336" font-size="12" fill="#646A73" text-anchor="end">0.4</text>
+<line x1="76.2" y1="272" x2="912.1" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="276" font-size="12" fill="#646A73" text-anchor="end">0.6</text>
+<line x1="76.2" y1="212" x2="912.1" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="216" font-size="12" fill="#646A73" text-anchor="end">0.8</text>
+<line x1="76.2" y1="152" x2="912.1" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="156" font-size="12" fill="#646A73" text-anchor="end">1</text>
+<text x="76.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.005</text>
+<text x="354.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.031</text>
+<text x="633.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.125</text>
+<text x="912.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.320</text>
+<text x="494.2" y="498" font-size="12" fill="#646A73" text-anchor="middle">真实 KL 散度</text>
+<polyline points="76.2,422 354.9,377.4 633.5,302.1 912.1,212.4" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="76.2" cy="422" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="354.9" cy="377.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="354.9" y="399.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.2485</text>
+<circle cx="633.5" cy="302.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="633.5" y="324.1" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.4998</text>
+<circle cx="912.1" cy="212.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="76.2,449.9 354.9,439.2 633.5,397.8 912.1,278.7" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="76.2" cy="449.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="84.2" y="439.9" font-size="12" fill="#2EA121" font-weight="bold">0.0071</text>
+<circle cx="354.9" cy="439.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="354.9" y="427.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.0428</text>
+<circle cx="633.5" cy="397.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="633.5" y="419.8" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.1806</text>
+<circle cx="912.1" cy="278.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="76.2,449.9 354.9,439 633.5,396.8 912.1,293.7" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="76.2" cy="449.9" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="354.9" cy="439" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="633.5" cy="396.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="912.1" cy="293.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="924.1" y="213.4" font-size="13" fill="#D83931" font-weight="bold">k1 (-log rho)</text>
+<text x="924.1" y="229.4" font-size="12" fill="#D83931">0.7988</text>
+<text x="924.1" y="279.7" font-size="13" fill="#2EA121" font-weight="bold">k3 ((rho-1)-log rho)</text>
+<text x="924.1" y="295.7" font-size="12" fill="#2EA121">0.5776</text>
+<text x="924.1" y="317.2" font-size="13" fill="#245BDB" font-weight="bold">k2 (0.5*(log rho)^2)</text>
+<text x="625.5" y="387.8" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">无偏且恒非负</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：06-ppo-clip-gae/sim_ppo.py --scenario kl-ctrl</text>
+</svg>

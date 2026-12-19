@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 496" width="1200" height="496">
+<rect x="0" y="0" width="1200" height="496" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Sleep L2 释放推理权重后 27B 八卡峰值从 107G 降至 67G</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">H100 80 GiB 共置训练态峰值显存对比：朴素共置与 L1 均在 27B/70B 溢出，L2 全部安全落袋</text>
+<rect x="261.3" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="279.3" y="141" font-size="13" fill="#646A73">朴素共置</text>
+<rect x="364.4" y="130" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="382.4" y="141" font-size="13" fill="#646A73">Sleep L1 (清 KV)</text>
+<rect x="515.3" y="130" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="533.3" y="141" font-size="13" fill="#646A73">Sleep L2 (全释放)</text>
+<text x="247.3" y="198.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-8B（8 卡, TP1）</text>
+<rect x="261.3" y="160" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="160" width="475.8" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="745.1" y="174.5" font-size="13" fill="#646A73">62.5 G</text>
+<rect x="261.3" y="184" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="184" width="354" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="623.3" y="198.5" font-size="13" fill="#646A73">46.5 G</text>
+<rect x="261.3" y="208" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="208" width="242.1" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="511.4" y="222.5" font-size="13" fill="#646A73">31.8 G</text>
+<text x="247.3" y="286.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（8 卡, TP2）</text>
+<rect x="261.3" y="248" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="248" width="817.7" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1086.9" y="262.5" font-size="13" fill="#646A73">107.4 G</text>
+<rect x="261.3" y="272" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="272" width="695.8" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="965.1" y="286.5" font-size="13" fill="#646A73">91.4 G</text>
+<rect x="261.3" y="296" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="296" width="508.6" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="777.8" y="310.5" font-size="13" fill="#646A73">66.8 G</text>
+<text x="247.3" y="374.9" font-size="14" fill="#1F2329" text-anchor="end">Llama-3-70B（32 卡, TP4）</text>
+<rect x="261.3" y="336" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="336" width="744.6" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1013.8" y="350.5" font-size="13" fill="#646A73">97.8 G</text>
+<rect x="261.3" y="360" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="360" width="622.8" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="892" y="374.5" font-size="13" fill="#646A73">81.8 G</text>
+<rect x="261.3" y="384" width="898.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="261.3" y="384" width="376.1" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="645.3" y="398.5" font-size="13" fill="#646A73">49.4 G</text>
+<line x1="870.3" y1="154" x2="870.3" y2="410" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="870.3" y="428" font-size="12" fill="#646A73" text-anchor="middle">H100 80 GiB 红线</text>
+<text x="40" y="472" font-size="12" fill="#646A73" data-role="source">来源：09-colocate-disagg/sim_placement.py --scenario mem-budget</text>
+</svg>

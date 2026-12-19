@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 460" width="1200" height="460">
+<rect x="0" y="0" width="1200" height="460" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">8k 长序列下 Sleep L2 双向切换开销被摊薄至 2.6% 以内</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">PCIe Gen5 有效 42 GB/s 测算：2k 短序列切换占 3.1% 到 8.2%，长推理步时下几乎可忽略</text>
+<rect x="307.2" y="130" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="325.2" y="141" font-size="13" fill="#646A73">2k 短序列占比</text>
+<rect x="443.1" y="130" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="461.1" y="141" font-size="13" fill="#646A73">8k 长序列占比</text>
+<text x="293.2" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-8B（8 卡, 1.22s）</text>
+<rect x="307.2" y="160" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="160" width="511.5" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="826.7" y="174.5" font-size="13" fill="#646A73">5.3%</text>
+<rect x="307.2" y="184" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="184" width="154.4" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="469.6" y="198.5" font-size="13" fill="#646A73">1.6%</text>
+<text x="293.2" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（16 卡, 1.86s）</text>
+<rect x="307.2" y="224" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="224" width="501.9" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="817" y="238.5" font-size="13" fill="#646A73">5.2%</text>
+<rect x="307.2" y="248" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="248" width="144.8" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="459.9" y="262.5" font-size="13" fill="#646A73">1.5%</text>
+<text x="293.2" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.5-35B-A3B（16 卡, 2.33s）</text>
+<rect x="307.2" y="288" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="288" width="791.4" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1106.6" y="302.5" font-size="13" fill="#646A73">8.2%</text>
+<rect x="307.2" y="312" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="312" width="250.9" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="566.1" y="326.5" font-size="13" fill="#646A73">2.6%</text>
+<text x="293.2" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">Llama-3-70B（64 卡, 1.51s）</text>
+<rect x="307.2" y="352" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="352" width="299.2" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="614.4" y="366.5" font-size="13" fill="#646A73">3.1%</text>
+<rect x="307.2" y="376" width="852.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="307.2" y="376" width="86.9" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="402" y="390.5" font-size="13" fill="#646A73">0.9%</text>
+<text x="40" y="436" font-size="12" fill="#646A73" data-role="source">来源：09-colocate-disagg/sim_placement.py --scenario sleep-overhead</text>
+</svg>

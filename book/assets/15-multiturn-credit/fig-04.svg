@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 536" width="1200" height="536">
+<rect x="0" y="0" width="1200" height="536" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">关键轮分支树省去 34% KV 显存，分叉判别率达 95.6%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">固定 8 条 4 轮轨迹（每轮 1024 词元，Qwen3-8B KV 口径），对比四种采样拓扑的显存与归因误差</text>
+<rect x="40" y="128" width="262" height="344" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">平铺采样</text>
+<text x="90" y="199.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">(8x1x1x1)</text>
+<rect x="90" y="212" width="72.9" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="126.4" y="228.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">基线方案</text>
+<line x1="60" y1="256" x2="282" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="290" font-size="14" fill="#646A73">唯一 KV 词元</text>
+<text x="282" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">32,768</text>
+<line x1="60" y1="304" x2="282" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="328" font-size="14" fill="#646A73">KV 显存占用</text>
+<text x="282" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">4.500 GiB</text>
+<line x1="60" y1="342" x2="282" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="366" font-size="14" fill="#646A73">显存节省</text>
+<text x="282" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.00%</text>
+<line x1="60" y1="380" x2="282" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="404" font-size="14" fill="#646A73">第2轮优势 MSE</text>
+<rect x="203" y="389" width="79" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="274" y="404" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">0.2031</text>
+<line x1="60" y1="418" x2="282" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="442" font-size="14" fill="#646A73">分叉判别率</text>
+<text x="282" y="442" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">86.60%</text>
+<rect x="326" y="128" width="262" height="344" rx="12" fill="#FFF5EB" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="357" cy="157" r="11" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="card-id"/>
+<text x="357" y="162" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">②</text>
+<text x="376" y="168.5" font-size="20" fill="#D46B08" font-weight="bold" data-role="card-title">均衡树</text>
+<text x="376" y="199.5" font-size="20" fill="#D46B08" font-weight="bold" data-role="card-title">(2x2x2x1)</text>
+<rect x="376" y="212" width="72.9" height="24" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1" data-role="pill"/>
+<text x="412.4" y="228.2" font-size="12" fill="#D46B08" text-anchor="middle" data-role="pill">折中过渡</text>
+<line x1="346" y1="256" x2="568" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="290" font-size="14" fill="#646A73">唯一 KV 词元</text>
+<text x="568" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">22,528</text>
+<line x1="346" y1="304" x2="568" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="328" font-size="14" fill="#646A73">KV 显存占用</text>
+<text x="568" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">3.094 GiB</text>
+<line x1="346" y1="342" x2="568" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="366" font-size="14" fill="#646A73">显存节省</text>
+<text x="568" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">31.25%</text>
+<line x1="346" y1="380" x2="568" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="404" font-size="14" fill="#646A73">第2轮优势 MSE</text>
+<text x="568" y="404" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.1967</text>
+<line x1="346" y1="418" x2="568" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="442" font-size="14" fill="#646A73">分叉判别率</text>
+<text x="568" y="442" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">82.80%</text>
+<rect x="612" y="128" width="262" height="344" rx="12" fill="#F0F4FF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="643" cy="157" r="11" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="card-id"/>
+<text x="643" y="162" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">③</text>
+<text x="662" y="168.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">深分叉树</text>
+<text x="662" y="199.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">(1x2x2x2)</text>
+<rect x="662" y="212" width="72.9" height="24" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1" data-role="pill"/>
+<text x="698.4" y="228.2" font-size="12" fill="#245BDB" text-anchor="middle" data-role="pill">显存最省</text>
+<line x1="632" y1="256" x2="854" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="290" font-size="14" fill="#646A73">唯一 KV 词元</text>
+<text x="854" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">15,360</text>
+<line x1="632" y1="304" x2="854" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="328" font-size="14" fill="#646A73">KV 显存占用</text>
+<text x="854" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2.109 GiB</text>
+<line x1="632" y1="342" x2="854" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="366" font-size="14" fill="#646A73">显存节省</text>
+<rect x="768" y="351" width="86" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="846" y="366" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">53.12%</text>
+<line x1="632" y1="380" x2="854" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="404" font-size="14" fill="#646A73">第2轮优势 MSE</text>
+<text x="854" y="404" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.0691</text>
+<line x1="632" y1="418" x2="854" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="442" font-size="14" fill="#646A73">分叉判别率</text>
+<rect x="768" y="427" width="86" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="846" y="442" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">96.20%</text>
+<rect x="898" y="128" width="262" height="344" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="910" y="127" width="238" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<circle cx="929" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="929" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">④</text>
+<text x="948" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">关键轮树</text>
+<text x="948" y="199.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">(1x4x2x1)</text>
+<rect x="948" y="212" width="72.9" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="984.4" y="228.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">方差最低</text>
+<line x1="918" y1="256" x2="1140" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="290" font-size="14" fill="#646A73">唯一 KV 词元</text>
+<text x="1140" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">21,504</text>
+<line x1="918" y1="304" x2="1140" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="328" font-size="14" fill="#646A73">KV 显存占用</text>
+<text x="1140" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2.953 GiB</text>
+<line x1="918" y1="342" x2="1140" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="366" font-size="14" fill="#646A73">显存节省</text>
+<text x="1140" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">34.38%</text>
+<line x1="918" y1="380" x2="1140" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="404" font-size="14" fill="#646A73">第2轮优势 MSE</text>
+<rect x="1061" y="389" width="79" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="404" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">0.0594</text>
+<line x1="918" y1="418" x2="1140" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="442" font-size="14" fill="#646A73">分叉判别率</text>
+<rect x="1054" y="427" width="86" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="442" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">95.60%</text>
+<text x="40" y="512" font-size="12" fill="#646A73" data-role="source">来源：15-multiturn-credit/sim_multiturn_credit.py --scenario tree</text>
+</svg>

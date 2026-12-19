@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 466" width="1200" height="466">
+<rect x="0" y="0" width="1200" height="466" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">异步超发 1.3 倍剪掉长尾，单步墙钟从 114 秒降至 53.5 秒</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">目标收集 512 条六轮轨迹时，同步栅栏被最慢单条拖死，异步超发凑满即截断尾部长尾</text>
+<rect x="40" y="129" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="62" y="141" font-size="13" fill="#646A73">有效采集窗口</text>
+<rect x="176.7" y="129" width="14" height="14" rx="3" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="198.7" y="141" font-size="13" fill="#646A73">长尾空转气泡</text>
+<rect x="313.4" y="129" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="335.4" y="141" font-size="13" fill="#646A73">剪除的无效等待</text>
+<line x1="584.7" y1="186" x2="584.7" y2="366" stroke="#34C724" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="584.7" y="180" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">1.30x 截断点</text>
+<line x1="1056.7" y1="186" x2="1056.7" y2="366" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1056.7" y="180" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">同步最慢尾</text>
+<text x="155.1" y="214" font-size="14" fill="#1F2329" text-anchor="end">同步栅栏 1.00x</text>
+<rect x="170.1" y="192" width="370.9" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="355.5" y="213.5" font-size="13" fill="#245BDB" text-anchor="middle">主体完成 48s</text>
+<rect x="543" y="192" width="512.7" height="34" rx="6" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="span"/>
+<text x="799.3" y="213.5" font-size="13" fill="#D83931" text-anchor="middle">干等最慢长尾 66.3s</text>
+<text x="155.1" y="258" font-size="14" fill="#1F2329" text-anchor="end">异步超发 1.15x</text>
+<rect x="170.1" y="236" width="476" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="408.1" y="257.5" font-size="13" fill="#D46B08" text-anchor="middle">满 512 条即截断 (1.86x)</text>
+<rect x="648.1" y="236" width="407.6" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="851.9" y="257.5" font-size="13" fill="#646A73" text-anchor="middle">取消尾部</text>
+<text x="155.1" y="302" font-size="14" fill="#1F2329" text-anchor="end">异步超发 1.30x</text>
+<rect x="170.1" y="280" width="413.6" height="34" rx="6" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="span"/>
+<text x="376.9" y="301.5" font-size="13" fill="#2EA121" text-anchor="middle">推荐拐点 53.5s (2.14x)</text>
+<rect x="585.7" y="280" width="470" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="820.7" y="301.5" font-size="13" fill="#646A73" text-anchor="middle">节省 60.8s</text>
+<text x="155.1" y="346" font-size="14" fill="#1F2329" text-anchor="end">异步超发 1.50x</text>
+<rect x="170.1" y="324" width="365.8" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="353" y="345.5" font-size="13" fill="#D46B08" text-anchor="middle">47.3s 但废工具 45.4%</text>
+<polyline points="169.1,376 1119.3,376" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,370 1129.3,376 1119.3,382" fill="#8F959E"/>
+<line x1="169.1" y1="372" x2="169.1" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="169.1" y="396" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="402.1" y1="372" x2="402.1" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="402.1" y="396" font-size="12" fill="#646A73" text-anchor="middle">30</text>
+<line x1="635.2" y1="372" x2="635.2" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="635.2" y="396" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<line x1="868.2" y1="372" x2="868.2" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="868.2" y="396" font-size="12" fill="#646A73" text-anchor="middle">90</text>
+<line x1="1101.3" y1="372" x2="1101.3" y2="376" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="396" font-size="12" fill="#646A73" text-anchor="middle">120</text>
+<text x="1137.3" y="380.5" font-size="12" fill="#646A73">s</text>
+<text x="40" y="442" font-size="12" fill="#646A73" data-role="source">来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario hetero</text>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单轮超时 20 秒落在有效吞吐峰值，300 秒跌去八成</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">G=8 六轮重尾工具调用（含 4% 死循环尾）下，不同硬超时阈值对应的每分钟有效轨迹数与误杀率</text>
+<text x="40" y="140" font-size="12" fill="#646A73">数值（轨迹/分 或 %）</text>
+<line x1="83.4" y1="452" x2="962.5" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="73.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="83.4" y1="392" x2="962.5" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="396" font-size="12" fill="#646A73" text-anchor="end">2.5</text>
+<line x1="83.4" y1="332" x2="962.5" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="336" font-size="12" fill="#646A73" text-anchor="end">5</text>
+<line x1="83.4" y1="272" x2="962.5" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="276" font-size="12" fill="#646A73" text-anchor="end">7.5</text>
+<line x1="83.4" y1="212" x2="962.5" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="216" font-size="12" fill="#646A73" text-anchor="end">10</text>
+<line x1="83.4" y1="152" x2="962.5" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="156" font-size="12" fill="#646A73" text-anchor="end">12.5</text>
+<text x="83.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">10s</text>
+<text x="259.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">20s</text>
+<text x="435.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">30s</text>
+<text x="610.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">60s</text>
+<text x="786.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">120s</text>
+<text x="962.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">300s</text>
+<text x="523" y="498" font-size="12" fill="#646A73" text-anchor="middle">单轮工具硬超时阈值（秒）</text>
+<polyline points="83.4,349.5 259.2,321.4 435.1,330.1 610.9,363.7 786.7,396.8 962.5,426.3" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="83.4" cy="349.5" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="91.4" y="369.5" font-size="12" fill="#245BDB" font-weight="bold">4.27</text>
+<circle cx="259.2" cy="321.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="259.2" y="309.4" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">5.44</text>
+<circle cx="435.1" cy="330.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="435.1" y="318.1" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">5.08</text>
+<circle cx="610.9" cy="363.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="610.9" y="351.7" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">3.68</text>
+<circle cx="786.7" cy="396.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="786.7" y="384.8" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">2.3</text>
+<circle cx="962.5" cy="426.3" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="83.4,200.2 259.2,396.1 435.1,432.8 610.9,450.6 786.7,452 962.5,452" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="83.4" cy="200.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="259.2" cy="396.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="435.1" cy="432.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="610.9" cy="450.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="786.7" cy="452" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="962.5" cy="452" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="974.5" y="427.3" font-size="13" fill="#245BDB" font-weight="bold">有效轨迹/分</text>
+<text x="974.5" y="443.3" font-size="12" fill="#245BDB">1.07</text>
+<text x="974.5" y="464.8" font-size="13" fill="#D83931" font-weight="bold">正常慢任务误杀率(%)</text>
+<text x="91.4" y="190.2" font-size="13" fill="#D83931" font-weight="bold">10s 误杀 10.49%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario timeout</text>
+</svg>

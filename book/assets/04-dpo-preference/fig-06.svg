@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">偏好对齐核心超参调优表：小学习率与 NLL 锚定决定收敛上限</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">面向 8B 至 70B 指令基座模型的离线偏好对齐生产经验区间与异常排查口径</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="172" width="1118" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="172" x2="1159" y2="172" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">超参名称</text>
+<text x="289.8" y="155" font-size="14" fill="#1F2329" font-weight="bold">推荐起步值</text>
+<text x="443.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">物理作用</text>
+<text x="686.2" y="155" font-size="14" fill="#1F2329" font-weight="bold">偏大症状</text>
+<text x="936.1" y="155" font-size="14" fill="#1F2329" font-weight="bold">偏小症状</text>
+<text x="58" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">学习率 lr</text>
+<text x="289.8" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">5e-7 至 1e-6</text>
+<text x="443.9" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">控制策略偏离 SFT 速度</text>
+<text x="686.2" y="197.9" font-size="14" fill="#D83931" font-weight="bold">正负似然同跌、乱码复读</text>
+<text x="936.1" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">Margin 爬升过慢</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">DPO beta</text>
+<text x="289.8" y="239.9" font-size="14" fill="#1F2329">0.05 至 0.1</text>
+<text x="443.9" y="239.9" font-size="14" fill="#1F2329">KL 惩罚刚度系数</text>
+<text x="686.2" y="239.9" font-size="14" fill="#1F2329">策略被锁死，对齐收益小</text>
+<text x="936.1" y="239.9" font-size="14" fill="#D83931" font-weight="bold">KL 剧烈漂移、丧失通用力</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">IPO tau</text>
+<text x="289.8" y="281.9" font-size="14" fill="#1F2329">0.1 至 0.25</text>
+<text x="443.9" y="281.9" font-size="14" fill="#1F2329">设定有限目标靶心 1/2tau</text>
+<text x="686.2" y="281.9" font-size="14" fill="#1F2329">靶心过小、表达受限</text>
+<text x="936.1" y="281.9" font-size="14" fill="#1F2329">靶心过大、退化近 DPO</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">SimPO beta / gamma</text>
+<text x="289.8" y="323.9" font-size="14" fill="#1F2329">2.0 / 0.5–1.0</text>
+<text x="443.9" y="323.9" font-size="14" fill="#1F2329">放大均值差并设硬间隔</text>
+<text x="686.2" y="323.9" font-size="14" fill="#1F2329">训练震荡、回复过度变短</text>
+<text x="936.1" y="323.9" font-size="14" fill="#1F2329">正负区分度不足</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">NLL 权重 lambda</text>
+<text x="289.8" y="365.9" font-size="14" fill="#1F2329">0.1 至 0.25</text>
+<text x="443.9" y="365.9" font-size="14" fill="#1F2329">锚定正样本似然防坍塌</text>
+<text x="686.2" y="365.9" font-size="14" fill="#1F2329">退化成纯 SFT，丧失拒答力</text>
+<text x="936.1" y="365.9" font-size="14" fill="#1F2329">代码数学题正样本概率下跌</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：RL-04 偏好对齐调参实践与 sim_dpo.py 动力学整理</text>
+</svg>

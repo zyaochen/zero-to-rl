@@ -1,0 +1,18 @@
+{
+  "type": "bars",
+  "title": "Llama-3-70B 静态显存压缩 26 倍：QLoRA 仅占 40.1 GiB",
+  "subtitle": "All-Linear 秩 r=32 静态显存对照（GiB）；虚线为单卡 H100 80 GiB HBM 红线",
+  "source": "来源：sim_lora.py --scenario rank_sweep（Llama-3-70B）",
+  "unit": " GiB",
+  "log": true,
+  "ref": {
+    "value": 80,
+    "label": "H100 80 GiB"
+  },
+  "rows": [
+    { "label": "Full-FT（16 B/参）", "value": 1052.02, "tone": "risk", "note": "需 16 卡以上分片" },
+    { "label": "BF16 LoRA（2 B + 适配器）", "value": 137.67, "tone": "contrast", "note": "压缩 7.6x，仍超单卡 H100" },
+    { "label": "QLoRA NF4（4.50 bit）", "value": 43.16, "tone": "main", "note": "压缩 24.4x，单卡可装" },
+    { "label": "QLoRA NF4+DQ（4.13 bit）", "value": 40.09, "tone": "good", "note": "压缩 26.2x，双量化再省 3.1 GiB" }
+  ]
+}

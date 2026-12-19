@@ -1,0 +1,62 @@
+{
+  "type": "compare",
+  "aspect": "wide",
+  "title": "64 卡 70B 训练：FSDP2 省显存，Megatron 重映射快三倍",
+  "subtitle": "Llama-3-70B 16k 上下文映射到 vLLM TP8 时四套主流并行方案的综合账本",
+  "source": "来源：sim_parallel.py --scenario fsdp2_vs_megatron",
+  "cards": [
+    {
+      "title": "FSDP2 (TP4, CP2)",
+      "subtitle": "DP=8 · ZeRO-3 全切",
+      "tone": "main",
+      "verdict": "最省显存",
+      "rows": [
+        ["单卡显存", "22.7 GiB"],
+        ["PP 气泡", "0.0%"],
+        ["训练步时", "83.11 s"],
+        ["重映射耗时", "0.90 s"],
+        ["单步合计", "84.01 s"]
+      ]
+    },
+    {
+      "title": "FSDP2 (TP8, CP1)",
+      "subtitle": "DP=8 · TP 对齐推理",
+      "tone": "main",
+      "verdict": "省掉 TP 重切",
+      "rows": [
+        ["单卡显存", "22.7 GiB"],
+        ["PP 气泡", "0.0%"],
+        ["训练步时", "82.80 s"],
+        ["重映射耗时", "0.43 s"],
+        ["单步合计", "83.22 s"]
+      ]
+    },
+    {
+      "title": "Megatron (TP8, PP2)",
+      "subtitle": "DP=4 · 分布式优化器",
+      "tone": "good",
+      "primary": true,
+      "verdict": "端到端最快",
+      "rows": [
+        ["单卡显存", "35.0 GiB"],
+        ["PP 气泡", "1.5%"],
+        ["训练步时", "82.72 s"],
+        ["重映射耗时", "0.27 s"],
+        ["单步合计", "82.99 s"]
+      ]
+    },
+    {
+      "title": "Megatron (TP4, PP4)",
+      "subtitle": "DP=4 · 深流水线",
+      "tone": "contrast",
+      "verdict": "气泡抬头",
+      "rows": [
+        ["单卡显存", "38.8 GiB"],
+        ["PP 气泡", "4.5%"],
+        ["训练步时", "84.66 s"],
+        ["重映射耗时", "0.40 s"],
+        ["单步合计", "85.06 s"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "bars",
+  "title": "MoE 同步必须搬运全量专家权重，体量远超激活算力",
+  "subtitle": "五款基线模型在 BF16 与 FP8 下的单次权重同步负载对比（单位 GiB）",
+  "source": "来源：sim_weight_sync.py --scenario payload",
+  "unit": " GiB",
+  "log": true,
+  "series": [
+    {"name": "BF16 全量权重", "tone": "main"},
+    {"name": "FP8 量化权重", "tone": "good"}
+  ],
+  "rows": [
+    {"label": "Qwen3-8B（稠密）", "values": [15.3, 7.8]},
+    {"label": "Qwen3.8-27B（稠密）", "values": [50.3, 25.7]},
+    {"label": "Qwen3.5-35B-A3B（MoE 11.7x）", "values": [65.2, 33.3]},
+    {"label": "Llama-3-70B（稠密）", "values": [131.5, 67.1]},
+    {"label": "DeepSeek-V3-671B（MoE 18.1x）", "values": [1249.8, 637.4]}
+  ]
+}

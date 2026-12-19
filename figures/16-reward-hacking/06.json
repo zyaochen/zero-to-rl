@@ -1,0 +1,14 @@
+{
+  "type": "bars",
+  "title": "复合三步熔断零误报提前 28 步止损，单次省 869 卡时",
+  "subtitle": "500 步压测（Step 240 作弊起势、Step 285 不可逆、128 张 H100）下四类监控策略节省的 GPU 卡时",
+  "source": "来源：16-reward-hacking/sim_collapse_guard.py --scenario guard",
+  "unit": " GPUh",
+  "rows": [
+    {"label": "人工盯盘 (Step 420 发现)", "value": 0.0, "tone": "risk", "note": "浪费 180 步，错过窗口 135 步"},
+    {"label": "单阈值真分差 > 0.15", "value": 821.3, "tone": "contrast", "note": "0 误报，提前 19 步，省 $2,300"},
+    {"label": "单阈值 KL > 0.12", "value": 848.0, "tone": "contrast", "note": "2 次误报停训，提前 24 步"},
+    {"label": "复合 3 步滞回熔断", "value": 869.3, "tone": "good", "note": "0 误报，提前 28 步，省 $2,434"}
+  ],
+  "callout": {"label": "止损账", "text": "单阈值 KL 在正常尖峰步误报停训两次，复合滞回机兼顾零误报与最快 17 步止损。", "tone": "good"}
+}

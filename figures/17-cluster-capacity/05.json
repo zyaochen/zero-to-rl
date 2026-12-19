@@ -1,0 +1,13 @@
+{
+  "type": "bars",
+  "title": "自动熔断把回滚税从 28% 压到 4%，单次战役立省 11.46 万美元",
+  "subtitle": "相同 512xH200 算力底座（基础算力 $460,800）在三种稳定性水平下的全周期成本对比",
+  "source": "来源：17-cluster-capacity/sim_cluster_cost.py --scenario tco",
+  "unit": " USD",
+  "rows": [
+    {"label": "失稳裸奔 (28% 回滚税)", "value": 644548, "tone": "risk", "note": "每 +1pt Pass@1 需 $46,039"},
+    {"label": "常规人工运维 (12% 税)", "value": 568132, "tone": "contrast", "note": "每 +1pt Pass@1 需 $40,581"},
+    {"label": "自动熔断护航 (4% 税)", "value": 529924, "tone": "good", "note": "每 +1pt Pass@1 需 $37,852"}
+  ],
+  "callout": {"label": "ROI", "text": "把稳定性工具链从人工值守升级到自动熔断，单次 512 卡活动即可净省 $114,624。", "tone": "good"}
+}

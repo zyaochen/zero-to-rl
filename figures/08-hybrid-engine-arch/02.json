@@ -1,0 +1,59 @@
+{
+  "type": "layers",
+  "title": "现代 RL 训练系统将控制面、调度层与双执行引擎解耦",
+  "subtitle": "控制流走轻量单控制器保证算法易写，数据流留在 SPMD Worker 组内走 NCCL 与显存共享",
+  "source": "来源：verl HybridFlow / OpenRLHF / slime 架构共性抽象",
+  "arrows": true,
+  "layers": [
+    {
+      "name": "算法控制面",
+      "note": "单进程描述数据流",
+      "tone": "main",
+      "items": [
+        "PPO / GRPO / DAPO 主循环",
+        "动态采样与超长过滤",
+        "KL 与优势计算编排"
+      ]
+    },
+    {
+      "name": "分布式调度层",
+      "note": "Ray 资源池与 RPC",
+      "tone": "contrast",
+      "items": [
+        "RayWorkerGroup SPMD 分发",
+        "PlacementGroup 卡池绑定",
+        "有界异步轨迹缓冲队列"
+      ]
+    },
+    {
+      "name": "异构执行引擎",
+      "note": "推训各用最优并行",
+      "tone": "good",
+      "items": [
+        "Rollout：vLLM / SGLang",
+        "Train：FSDP / Megatron",
+        "Verifier：CPU 沙箱池"
+      ]
+    },
+    {
+      "name": "硬件与通信底盘",
+      "note": "零拷贝与集合通信",
+      "tone": "base",
+      "items": [
+        "NVLink / NVSwitch 机内重切",
+        "IB / RoCE 跨机权重广播",
+        "CuMemAllocator 显存池"
+      ]
+    }
+  ],
+  "side": {
+    "title": "旁路观测面",
+    "tone": "extra",
+    "items": [
+      "步耗时拆解",
+      "策略滞后监控",
+      "ESS 与熵曲线",
+      "异常自动熔断"
+    ]
+  }
+}

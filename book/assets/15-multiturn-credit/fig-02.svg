@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 466" width="1200" height="466">
+<rect x="0" y="0" width="1200" height="466" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">漏掉环境输出掩码会让梯度信噪比从 13.32 跌到 0.03</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">6 轮共 6,032 词元轨迹（含 4,080 词元环境日志）在不同掩码策略下的梯度信噪比与评测通过率</text>
+<rect x="40" y="128" width="1120" height="46" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="callout"/>
+<rect x="40" y="128" width="4" height="46" rx="2" fill="#F54A45"/>
+<text x="60" y="155.9" font-size="14" fill="#D83931" font-weight="bold">结论：</text>
+<text x="114.4" y="155.9" font-size="14" fill="#1F2329">未屏蔽环境输出会导致模型去拟合不可控报错日志，100 步 KL 暴涨至 0.437，评测掉点 28.8 个百分点。</text>
+<rect x="243.6" y="200" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="261.6" y="211" font-size="13" fill="#646A73">评测 Pass@1 (%)</text>
+<rect x="399.5" y="200" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="417.5" y="211" font-size="13" fill="#646A73">梯度信噪比 SNR</text>
+<text x="229.6" y="256.9" font-size="14" fill="#1F2329" text-anchor="end">完全无掩码 (100% 入损)</text>
+<rect x="243.6" y="230" width="916.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="243.6" y="230" width="431.6" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="683.2" y="244.5" font-size="13" fill="#646A73">29.6</text>
+<rect x="243.6" y="254" width="916.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="243.6" y="254" width="4" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="255.6" y="268.5" font-size="13" fill="#646A73">0.03</text>
+<text x="229.6" y="320.9" font-size="14" fill="#1F2329" text-anchor="end">仅掩提示词 (91.5% 入损)</text>
+<rect x="243.6" y="294" width="916.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="243.6" y="294" width="492.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="744.4" y="308.5" font-size="13" fill="#646A73">33.8</text>
+<rect x="243.6" y="318" width="916.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="243.6" y="318" width="4" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="255.6" y="332.5" font-size="13" fill="#646A73">0.03</text>
+<text x="229.6" y="384.9" font-size="14" fill="#1F2329" text-anchor="end">严格助手掩码 (23.9% 入损)</text>
+<rect x="243.6" y="358" width="916.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="243.6" y="358" width="851.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1103.1" y="372.5" font-size="13" fill="#646A73">58.4</text>
+<rect x="243.6" y="382" width="916.4" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="243.6" y="382" width="194.2" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="445.8" y="396.5" font-size="13" fill="#646A73">13.32</text>
+<text x="40" y="442" font-size="12" fill="#646A73" data-role="source">来源：15-multiturn-credit/sim_multiturn_credit.py --scenario masking</text>
+</svg>

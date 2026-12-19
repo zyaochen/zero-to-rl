@@ -1,0 +1,17 @@
+{
+  "type": "bars",
+  "title": "微批均值累积让短样本词元权重放大 7.25 倍，两端相差 16 倍",
+  "subtitle": "GA=4 梯度累积（各微批有效监督词元 128、512、1024、2048）；虚线 1.0x 为全局词元归一化基准",
+  "source": "来源：sim_packing.py --scenario loss_bias（朴素均值得分高估 24.44%）",
+  "unit": "x",
+  "ref": {
+    "value": 1.0,
+    "label": "全局归一化 1.0x"
+  },
+  "rows": [
+    { "label": "MB-0（128 有效词元）", "value": 7.25, "tone": "risk", "note": "权重放大 7.25x" },
+    { "label": "MB-1（512 有效词元）", "value": 1.81, "tone": "contrast", "note": "权重放大 1.81x" },
+    { "label": "MB-2（1024 有效词元）", "value": 0.91, "tone": "main", "note": "略低于均衡值" },
+    { "label": "MB-3（2048 有效词元）", "value": 0.45, "tone": "base", "note": "长回复被压低至 0.45x" }
+  ]
+}

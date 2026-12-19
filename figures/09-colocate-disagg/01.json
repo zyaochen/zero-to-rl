@@ -1,0 +1,51 @@
+{
+  "type": "bars",
+  "title": "Sleep L2 释放推理权重后 27B 八卡峰值从 107G 降至 67G",
+  "subtitle": "H100 80 GiB 共置训练态峰值显存对比：朴素共置与 L1 均在 27B/70B 溢出，L2 全部安全落袋",
+  "source": "来源：09-colocate-disagg/sim_placement.py --scenario mem-budget",
+  "unit": " G",
+  "ref": {
+    "value": 80,
+    "label": "H100 80 GiB 红线"
+  },
+  "series": [
+    {
+      "name": "朴素共置",
+      "tone": "risk"
+    },
+    {
+      "name": "Sleep L1 (清 KV)",
+      "tone": "contrast"
+    },
+    {
+      "name": "Sleep L2 (全释放)",
+      "tone": "good"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Qwen3-8B（8 卡, TP1）",
+      "values": [
+        62.5,
+        46.5,
+        31.8
+      ]
+    },
+    {
+      "label": "Qwen3.8-27B（8 卡, TP2）",
+      "values": [
+        107.4,
+        91.4,
+        66.8
+      ]
+    },
+    {
+      "label": "Llama-3-70B（32 卡, TP4）",
+      "values": [
+        97.8,
+        81.8,
+        49.4
+      ]
+    }
+  ]
+}

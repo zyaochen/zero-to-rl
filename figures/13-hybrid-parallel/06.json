@@ -1,0 +1,47 @@
+{
+  "type": "matrix",
+  "title": "70B 以下优先 FSDP2 控简，百亿 MoE 与深流水交 Megatron",
+  "subtitle": "按模型参数规模与架构稀疏度划分 Actor 训练并行引擎选型象限",
+  "source": "来源：sim_parallel.py 显存墙与 5D 仿真结论整理",
+  "x": {"label": "模型参数规模", "low": "8B-32B 中小规模", "high": "70B-671B 超大规模"},
+  "y": {"label": "架构类型", "low": "稠密模型", "high": "MoE 架构"},
+  "quadrants": [
+    {
+      "title": "FSDP2 + 轻量 EP（35B MoE）",
+      "tone": "main",
+      "items": [
+        "8-32 卡机内即可容纳",
+        "接 HuggingFace 改动最小",
+        "注意全专家同步体量 11.7x"
+      ]
+    },
+    {
+      "title": "Megatron 5D 并行（671B MoE）",
+      "tone": "contrast",
+      "highlight": true,
+      "items": [
+        "必须同时启用 TP + PP + EP",
+        "推理端对齐 EP（1.76s vs 13.39s）",
+        "256 卡 H200 控制 PP=4 避 OOM"
+      ]
+    },
+    {
+      "title": "纯 FSDP2 + CP（8B-27B 稠密）",
+      "tone": "good",
+      "items": [
+        "无需 PP，零流水线气泡",
+        "长上下文 16k 加 CP=2 防 OOM",
+        "与推理引擎权重映射最直白"
+      ]
+    },
+    {
+      "title": "FSDP2(TP+CP) 或 Megatron",
+      "tone": "main",
+      "items": [
+        "64 卡 70B 步时相差不足 1%",
+        "优先对齐训练与推理 TP 降重排",
+        "超 256 卡再用 PP 压 DP 通信"
+      ]
+    }
+  ]
+}

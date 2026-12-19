@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 616" width="1200" height="616">
+<rect x="0" y="0" width="1200" height="616" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">16k 长上下文下不切上下文并行即触发显存溢出（136.8 GiB）</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">三款模型在 16k 序列长度下的单卡静态状态与动态激活显存拆解（虚线为 H100 80G 物理上限）</text>
+<rect x="311.7" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="329.7" y="141" font-size="13" fill="#646A73">静态显存（权重/优化器）</text>
+<rect x="519.3" y="130" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="537.3" y="141" font-size="13" fill="#646A73">动态激活显存</text>
+<text x="297.7" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">27B 8卡 FSDP2(CP1,选择重算) OOM</text>
+<rect x="311.7" y="160" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="160" width="336.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="656.2" y="174.5" font-size="13" fill="#646A73">52.8 GiB</text>
+<rect x="311.7" y="184" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="184" width="447.4" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="767" y="198.5" font-size="13" fill="#646A73">70.2 GiB</text>
+<text x="297.7" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">27B 8卡 FSDP2(CP2,全重算) OK</text>
+<rect x="311.7" y="224" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="224" width="336.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="656.2" y="238.5" font-size="13" fill="#646A73">52.8 GiB</text>
+<rect x="311.7" y="248" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="248" width="84.8" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="404.4" y="262.5" font-size="13" fill="#646A73">13.3 GiB</text>
+<text x="297.7" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">70B 64卡 FSDP2(TP1,CP1) OOM</text>
+<rect x="311.7" y="288" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="288" width="120.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="440.1" y="302.5" font-size="13" fill="#646A73">18.9 GiB</text>
+<rect x="311.7" y="312" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="312" width="750.7" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1070.4" y="326.5" font-size="13" fill="#646A73">117.8 GiB</text>
+<text x="297.7" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">70B 64卡 FSDP2(TP4,CP2) OK</text>
+<rect x="311.7" y="352" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="352" width="120.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="440.1" y="366.5" font-size="13" fill="#646A73">18.9 GiB</text>
+<rect x="311.7" y="376" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="376" width="24.2" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="343.9" y="390.5" font-size="13" fill="#646A73">3.8 GiB</text>
+<text x="297.7" y="442.9" font-size="14" fill="#1F2329" text-anchor="end">70B 64卡 Meg(TP4,PP2,CP2) OK</text>
+<rect x="311.7" y="416" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="416" width="304" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="623.7" y="430.5" font-size="13" fill="#646A73">47.7 GiB</text>
+<rect x="311.7" y="440" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="440" width="24.2" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="343.9" y="454.5" font-size="13" fill="#646A73">3.8 GiB</text>
+<text x="297.7" y="506.9" font-size="14" fill="#1F2329" text-anchor="end">671B 256卡H200 Meg(TP4,PP4,EP8)</text>
+<rect x="311.7" y="480" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="480" width="740.5" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="1060.2" y="494.5" font-size="13" fill="#646A73">116.2 GiB</text>
+<rect x="311.7" y="504" width="848.3" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="311.7" y="504" width="37" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="356.6" y="518.5" font-size="13" fill="#646A73">5.8 GiB</text>
+<line x1="821.5" y1="154" x2="821.5" y2="182" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="821.5" y1="206" x2="821.5" y2="530" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="821.5" y="548" font-size="12" fill="#646A73" text-anchor="middle">H100 80 GiB 物理上限</text>
+<text x="40" y="592" font-size="12" fill="#646A73" data-role="source">来源：sim_parallel.py --scenario mem_wall</text>
+</svg>

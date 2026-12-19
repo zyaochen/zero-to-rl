@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 576" width="1200" height="576">
+<rect x="0" y="0" width="1200" height="576" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">70B 以下优先 FSDP2 控简，百亿 MoE 与深流水交 Megatron</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">按模型参数规模与架构稀疏度划分 Actor 训练并行引擎选型象限</text>
+<rect x="115.1" y="152" width="516.4" height="150" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="quadrant"/>
+<text x="135.1" y="192.3" font-size="18" fill="#245BDB" font-weight="bold">FSDP2 + 轻量 EP（35B MoE）</text>
+<circle cx="139.1" cy="221" r="3" fill="#3370FF"/>
+<text x="151.1" y="225.9" font-size="14" fill="#1F2329">8-32 卡机内即可容纳</text>
+<circle cx="139.1" cy="243" r="3" fill="#3370FF"/>
+<text x="151.1" y="247.9" font-size="14" fill="#1F2329">接 HuggingFace 改动最小</text>
+<circle cx="139.1" cy="265" r="3" fill="#3370FF"/>
+<text x="151.1" y="269.9" font-size="14" fill="#1F2329">注意全专家同步体量 11.7x</text>
+<rect x="643.6" y="152" width="516.4" height="150" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="quadrant"/>
+<text x="663.6" y="192.3" font-size="18" fill="#D46B08" font-weight="bold">Megatron 5D 并行（671B MoE）</text>
+<circle cx="667.6" cy="221" r="3" fill="#FF8800"/>
+<text x="679.6" y="225.9" font-size="14" fill="#1F2329">必须同时启用 TP + PP + EP</text>
+<circle cx="667.6" cy="243" r="3" fill="#FF8800"/>
+<text x="679.6" y="247.9" font-size="14" fill="#1F2329">推理端对齐 EP（1.76s vs 13.39s）</text>
+<circle cx="667.6" cy="265" r="3" fill="#FF8800"/>
+<text x="679.6" y="269.9" font-size="14" fill="#1F2329">256 卡 H200 控制 PP=4 避 OOM</text>
+<rect x="115.1" y="314" width="516.4" height="150" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="quadrant"/>
+<text x="135.1" y="354.3" font-size="18" fill="#2EA121" font-weight="bold">纯 FSDP2 + CP（8B-27B 稠密）</text>
+<circle cx="139.1" cy="383" r="3" fill="#34C724"/>
+<text x="151.1" y="387.9" font-size="14" fill="#1F2329">无需 PP，零流水线气泡</text>
+<circle cx="139.1" cy="405" r="3" fill="#34C724"/>
+<text x="151.1" y="409.9" font-size="14" fill="#1F2329">长上下文 16k 加 CP=2 防 OOM</text>
+<circle cx="139.1" cy="427" r="3" fill="#34C724"/>
+<text x="151.1" y="431.9" font-size="14" fill="#1F2329">与推理引擎权重映射最直白</text>
+<rect x="643.6" y="314" width="516.4" height="150" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="quadrant"/>
+<text x="663.6" y="354.3" font-size="18" fill="#245BDB" font-weight="bold">FSDP2(TP+CP) 或 Megatron</text>
+<circle cx="667.6" cy="383" r="3" fill="#3370FF"/>
+<text x="679.6" y="387.9" font-size="14" fill="#1F2329">64 卡 70B 步时相差不足 1%</text>
+<circle cx="667.6" cy="405" r="3" fill="#3370FF"/>
+<text x="679.6" y="409.9" font-size="14" fill="#1F2329">优先对齐训练与推理 TP 降重排</text>
+<circle cx="667.6" cy="427" r="3" fill="#3370FF"/>
+<text x="679.6" y="431.9" font-size="14" fill="#1F2329">超 256 卡再用 PP 压 DP 通信</text>
+<polyline points="93.1,464 93.1,162" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="87.1,162 93.1,152 99.1,162" fill="#8F959E"/>
+<text x="93.1" y="142" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">架构类型</text>
+<text x="83.1" y="176" font-size="13" fill="#646A73" text-anchor="end">MoE 架构</text>
+<text x="83.1" y="456" font-size="13" fill="#646A73" text-anchor="end">稠密模型</text>
+<polyline points="115.1,484 1150,484" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1150,478 1160,484 1150,490" fill="#8F959E"/>
+<text x="115.1" y="506" font-size="13" fill="#646A73">8B-32B 中小规模</text>
+<text x="1160" y="506" font-size="13" fill="#646A73" text-anchor="end">70B-671B 超大规模</text>
+<text x="637.6" y="506" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">模型参数规模</text>
+<text x="40" y="552" font-size="12" fill="#646A73" data-role="source">来源：sim_parallel.py 显存墙与 5D 仿真结论整理</text>
+</svg>

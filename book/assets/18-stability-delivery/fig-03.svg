@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 474" width="1200" height="474">
+<rect x="0" y="0" width="1200" height="474" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">确定性归约仅增 4.8% 耗时，把续训偏差压低 52 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">四种确定性配置在 10 步 KL 差异、50 步奖励差异、断点续训 Loss 跳变与吞吐代价间的权衡</text>
+<rect x="40" y="128" width="1120" height="46" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1" data-role="callout"/>
+<rect x="40" y="128" width="4" height="46" rx="2" fill="#3370FF"/>
+<text x="60" y="155.9" font-size="14" fill="#245BDB" font-weight="bold">工程选型：</text>
+<text x="148" y="155.9" font-size="14" fill="#1F2329">日常大模型训练开「确定性归约 + 分片 RNG」（4.8% 开销），排障二分定位时再切全逐位模式。</text>
+<rect x="40" y="198" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="199" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="230" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="326" width="1118" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="242" x2="1160" y2="242" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="284" x2="1159" y2="284" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="326" x2="1159" y2="326" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="368" x2="1159" y2="368" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="326" x2="1159" y2="326" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="368" x2="1159" y2="368" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="198" width="1120" height="212" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="225" font-size="14" fill="#1F2329" font-weight="bold">确定性档位</text>
+<text x="392.4" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">10 步 KL 差</text>
+<text x="569.6" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">50 步奖励差</text>
+<text x="759.1" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">续训 Loss 跳变</text>
+<text x="935.2" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">吞吐代价</text>
+<text x="1028.2" y="225" font-size="14" fill="#1F2329" font-weight="bold">逐位复现</text>
+<text x="58" y="267.9" font-size="14" fill="#1F2329">默认异步非确定性</text>
+<text x="392.4" y="267.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.0042</text>
+<text x="569.6" y="267.9" font-size="14" fill="#1F2329" text-anchor="middle">0.038</text>
+<text x="759.1" y="267.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.0210</text>
+<text x="935.2" y="267.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0%</text>
+<text x="1028.2" y="267.9" font-size="14" fill="#1F2329">否</text>
+<text x="58" y="309.9" font-size="14" fill="#1F2329">仅固定随机种子</text>
+<text x="392.4" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0019</text>
+<text x="569.6" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">0.017</text>
+<text x="759.1" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0085</text>
+<text x="935.2" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">0.5%</text>
+<text x="1028.2" y="309.9" font-size="14" fill="#1F2329">否</text>
+<text x="58" y="351.9" font-size="14" fill="#2EA121" font-weight="bold">确定性归约 + 分片 RNG</text>
+<text x="392.4" y="351.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.0001</text>
+<text x="569.6" y="351.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.001</text>
+<text x="759.1" y="351.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.0004</text>
+<text x="935.2" y="351.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">4.8%</text>
+<text x="1028.2" y="351.9" font-size="14" fill="#2EA121" font-weight="bold">近似一致</text>
+<text x="58" y="393.9" font-size="14" fill="#1F2329">全逐位确定性模式</text>
+<text x="392.4" y="393.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0000</text>
+<text x="569.6" y="393.9" font-size="14" fill="#1F2329" text-anchor="middle">0.000</text>
+<text x="759.1" y="393.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0000</text>
+<text x="935.2" y="393.9" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">11.5%</text>
+<text x="1028.2" y="393.9" font-size="14" fill="#2EA121" font-weight="bold">是</text>
+<text x="40" y="450" font-size="12" fill="#646A73" data-role="source">来源：18-stability-delivery/sim_stability_diag.py --scenario determinism</text>
+</svg>

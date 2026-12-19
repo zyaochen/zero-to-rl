@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">从 8 卡冒烟到 512 卡放量的四阶扩容准入路线</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每跨一档卡数前先锁死前档的显存、权重同步与数值门禁，避免把配置缺陷带入 512 卡池烧钱</text>
+<line x1="40" y1="330" x2="1160" y2="330" stroke="#C9CDD4" stroke-width="2"/>
+<line x1="180" y1="322" x2="180" y2="302" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="52" y="136" width="256" height="166" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="milestone"/>
+<circle cx="180" cy="330" r="7" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<text x="68" y="164.6" font-size="13" fill="#2EA121" font-weight="bold">阶段一 · 8 卡</text>
+<text x="68" y="192.1" font-size="16" fill="#1F2329" font-weight="bold">单机语义与掩码验证</text>
+<text x="68" y="213.6" font-size="13" fill="#646A73">Qwen3-8B 单步 31.9s</text>
+<text x="68" y="233.6" font-size="13" fill="#646A73">锁死 loss_mask 与词表对齐</text>
+<text x="68" y="253.6" font-size="13" fill="#646A73">千步成本仅 $199</text>
+<line x1="460" y1="322" x2="460" y2="302" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="332" y="136" width="256" height="166" rx="12" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="milestone"/>
+<circle cx="460" cy="330" r="7" fill="#34C724" stroke="#FFFFFF" stroke-width="2"/>
+<text x="348" y="164.6" font-size="13" fill="#2EA121" font-weight="bold">阶段二 · 32 卡</text>
+<text x="348" y="192.1" font-size="16" fill="#1F2329" font-weight="bold">跨机同步与 MoE 路由</text>
+<text x="348" y="217.1" font-size="16" fill="#1F2329" font-weight="bold">压测</text>
+<text x="348" y="238.6" font-size="13" fill="#646A73">35B-A3B 达 117k tok/s</text>
+<text x="348" y="258.6" font-size="13" fill="#646A73">验证 IB 权重广播与 TIS</text>
+<text x="348" y="278.6" font-size="13" fill="#646A73">跑通自动回滚演练</text>
+<line x1="740" y1="322" x2="740" y2="302" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="612" y="136" width="256" height="166" rx="12" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="milestone"/>
+<circle cx="740" cy="330" r="13" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1"/>
+<circle cx="740" cy="330" r="7" fill="#3370FF" stroke="#FFFFFF" stroke-width="2"/>
+<text x="628" y="164.6" font-size="13" fill="#245BDB" font-weight="bold">阶段三 · 128 卡</text>
+<text x="628" y="192.1" font-size="16" fill="#1F2329" font-weight="bold">70B 长链配比与沙箱扩容</text>
+<text x="628" y="213.6" font-size="13" fill="#646A73">H200 共置步耗时 115.4s</text>
+<text x="628" y="233.6" font-size="13" fill="#646A73">沙箱池扩至 1024 并发</text>
+<text x="628" y="253.6" font-size="13" fill="#646A73">气泡率压在 5% 以内</text>
+<line x1="1020" y1="322" x2="1020" y2="302" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="892" y="136" width="256" height="166" rx="12" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="milestone"/>
+<circle cx="1020" cy="330" r="7" fill="#FF8800" stroke="#FFFFFF" stroke-width="2"/>
+<text x="908" y="164.6" font-size="13" fill="#D46B08" font-weight="bold">阶段四 · 512 卡</text>
+<text x="908" y="192.1" font-size="16" fill="#1F2329" font-weight="bold">671B 全量推理战役上线</text>
+<text x="908" y="213.6" font-size="13" fill="#646A73">Rollout 占比 92% 重点优化</text>
+<text x="908" y="233.6" font-size="13" fill="#646A73">异步评测集群 24h 盯真分</text>
+<text x="908" y="253.6" font-size="13" fill="#646A73">4% 税率内稳态收敛</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：RL-17 集群扩容工程路线</text>
+</svg>

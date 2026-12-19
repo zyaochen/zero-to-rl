@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">词元级 GAE 在六轮任务近乎归零，轮级归因守住长程信号</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">终局奖励回传到第 1 轮时的保留权重 W(K)，以及 2,048 词元长轨相对 256 词元短轨的梯度偏置</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="382" width="1118" height="41" rx="11" fill="#F0FBEF"/>
+<rect x="41" y="382" width="11" height="11" fill="#F0FBEF"/>
+<rect x="1148" y="382" width="11" height="11" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">归因与归一化方案</text>
+<text x="440.2" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">W(K=6)</text>
+<text x="624.1" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">W(K=12)</text>
+<text x="813.4" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">W(K=20)</text>
+<text x="1034" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">2k/256 长度偏置</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">词元级 GAE (0.99/0.95)</text>
+<text x="440.2" y="197.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.0000</text>
+<text x="624.1" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0000</text>
+<text x="813.4" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0000</text>
+<text x="1034" y="197.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">8.000x</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">轮级 GAE (0.95/0.90)</text>
+<text x="440.2" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.4569</text>
+<text x="624.1" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.1785</text>
+<text x="813.4" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0510</text>
+<text x="1034" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">1.000x</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">轮级 GAE (0.99/0.95)</text>
+<text x="440.2" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.7359</text>
+<text x="624.1" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.5093</text>
+<text x="813.4" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.3118</text>
+<text x="1034" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">1.000x</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">GRPO 序列均值</text>
+<text x="440.2" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">1.0000</text>
+<text x="624.1" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">1.0000</text>
+<text x="813.4" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">1.0000</text>
+<text x="1034" y="323.9" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">0.125x</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">DAPO 词元均值</text>
+<text x="440.2" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">1.0000</text>
+<text x="624.1" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">1.0000</text>
+<text x="813.4" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">1.0000</text>
+<text x="1034" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">1.000x</text>
+<text x="58" y="407.9" font-size="14" fill="#2EA121" font-weight="bold">Dr.GRPO 无偏基线</text>
+<text x="440.2" y="407.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">1.0000</text>
+<text x="624.1" y="407.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">1.0000</text>
+<text x="813.4" y="407.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">1.0000</text>
+<text x="1034" y="407.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">1.000x</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：15-multiturn-credit/sim_multiturn_credit.py --scenario gae</text>
+</svg>

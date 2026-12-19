@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">有效吞吐在滞后上限 2 步触顶（1.37x），放任至 16 步反跌</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">40R:24T 配比下原始样本吞吐与乘以 ESS 后的有效学习吞吐随滞后上限 tau_max 变化</text>
+<text x="40" y="140" font-size="12" fill="#646A73">吞吐量（seq/s）</text>
+<line x1="65.2" y1="452" x2="949.8" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="55.2" y="456" font-size="12" fill="#646A73" text-anchor="end">1</text>
+<line x1="65.2" y1="392" x2="949.8" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="396" font-size="12" fill="#646A73" text-anchor="end">2</text>
+<line x1="65.2" y1="332" x2="949.8" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="336" font-size="12" fill="#646A73" text-anchor="end">3</text>
+<line x1="65.2" y1="272" x2="949.8" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="276" font-size="12" fill="#646A73" text-anchor="end">4</text>
+<line x1="65.2" y1="212" x2="949.8" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="216" font-size="12" fill="#646A73" text-anchor="end">5</text>
+<line x1="65.2" y1="152" x2="949.8" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="55.2" y="156" font-size="12" fill="#646A73" text-anchor="end">6</text>
+<text x="65.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">0(同步)</text>
+<text x="242.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="419" y="474" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<text x="595.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<text x="772.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">8</text>
+<text x="949.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">16</text>
+<text x="507.5" y="498" font-size="12" fill="#646A73" text-anchor="middle">允许最大滞后步数（tau_max）</text>
+<polyline points="65.2,332 242.1,260 419,238.4 595.9,221.6 772.8,211.4 949.8,204.8" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="65.2" cy="332" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="73.2" y="352" font-size="12" fill="#245BDB" font-weight="bold">3</text>
+<circle cx="242.1" cy="260" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="242.1" y="248" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">4.2</text>
+<circle cx="419" cy="238.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="419" y="226.4" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">4.56</text>
+<circle cx="595.9" cy="221.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="595.9" y="209.6" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">4.84</text>
+<circle cx="772.8" cy="211.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="772.8" y="199.4" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">5.01</text>
+<circle cx="949.8" cy="204.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="65.2,332 242.1,273.2 419,266.6 595.9,278.6 772.8,317.6 949.8,383.6" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="65.2" cy="332" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="242.1" cy="273.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="242.1" y="295.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">3.98</text>
+<circle cx="419" cy="266.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="419" y="254.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">4.09</text>
+<circle cx="595.9" cy="278.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="595.9" y="266.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">3.89</text>
+<circle cx="772.8" cy="317.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="772.8" y="305.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">3.24</text>
+<circle cx="949.8" cy="383.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="961.8" y="205.8" font-size="13" fill="#245BDB" font-weight="bold">原始吞吐（seq/s）</text>
+<text x="961.8" y="221.8" font-size="12" fill="#245BDB">5.12</text>
+<text x="961.8" y="384.6" font-size="13" fill="#2EA121" font-weight="bold">有效吞吐（Raw × ESS）</text>
+<text x="961.8" y="400.6" font-size="12" fill="#2EA121">2.14</text>
+<text x="941.8" y="403.6" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">tau_max=16 跌至同步 0.71x</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_async_rl.py --scenario staleness_control</text>
+</svg>

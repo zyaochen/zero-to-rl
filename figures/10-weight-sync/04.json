@@ -1,0 +1,39 @@
+{
+  "type": "timeline",
+  "title": "16 桶流水重叠聚合与传输，峰值缓冲由 22.2G 降至 1.4G",
+  "subtitle": "Llama-3-70B 64 卡分离广播下无分桶串行与 16 桶双通道并发流水对照（秒）",
+  "source": "来源：sim_weight_sync.py --scenario bucket",
+  "axis": {"min": 0, "max": 1.5, "ticks": [0, 0.3, 0.6, 0.9, 1.2, 1.5], "unit": "s"},
+  "legend": [
+    {"label": "训练侧聚合转精度", "tone": "main"},
+    {"label": "IB 跨机广播传输", "tone": "contrast"},
+    {"label": "推理引擎切换刷新", "tone": "good"}
+  ],
+  "lanes": [
+    {
+      "label": "单桶串行（22.2G）",
+      "spans": [
+        {"start": 0.0, "end": 0.796, "text": "整模聚合 0.80s", "tone": "main"},
+        {"start": 0.796, "end": 1.345, "text": "整模广播 0.55s", "tone": "contrast"},
+        {"start": 1.345, "end": 1.404, "text": "切换", "tone": "good"}
+      ]
+    },
+    {
+      "label": "16 桶：聚合通道",
+      "spans": [
+        {"start": 0.0, "end": 0.996, "text": "桶 1 至 16 流式聚合与转精度（含网卡竞争）", "tone": "main"}
+      ]
+    },
+    {
+      "label": "16 桶：广播通道",
+      "spans": [
+        {"start": 0.06, "end": 1.039, "text": "桶 1 至 16 紧跟广播重叠（1.04s 收尾）", "tone": "contrast", "emph": true},
+        {"start": 1.039, "end": 1.099, "text": "切换", "tone": "good"}
+      ]
+    }
+  ],
+  "markers": [
+    {"at": 1.099, "label": "16 桶总计 1.10s", "tone": "good"},
+    {"at": 1.404, "label": "单桶总计 1.40s", "tone": "risk"}
+  ]
+}

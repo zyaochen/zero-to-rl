@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">极端通过率下小组采样八成全同，G 扩至 16 压回 44%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">二值 RLVR 下零梯度概率 P_zero = p^G + (1-p)^G；难题与易题对称导致大量无效梯度</text>
+<text x="40" y="140" font-size="12" fill="#646A73">全对或全错零梯度率（%）</text>
+<line x1="79.6" y1="452" x2="962.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="962.1" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="332" x2="962.1" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="272" x2="962.1" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="212" x2="962.1" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="962.1" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=4</text>
+<text x="373.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=8</text>
+<text x="667.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=16</text>
+<text x="962.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=32</text>
+<text x="520.8" y="498" font-size="12" fill="#646A73" text-anchor="middle">组采样大小 G</text>
+<polyline points="79.6,207.5 373.8,253.1 667.9,320 962.1,393.8" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="207.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="197.5" font-size="12" fill="#D83931" font-weight="bold">81.5%</text>
+<circle cx="373.8" cy="253.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="373.8" y="241.1" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">66.3%</text>
+<circle cx="667.9" cy="320" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="667.9" y="308" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">44%</text>
+<circle cx="962.1" cy="393.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,328.7 373.8,401.6 667.9,443.6 962.1,451.7" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="79.6" cy="328.7" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="318.7" font-size="12" fill="#D46B08" font-weight="bold">41.1%</text>
+<circle cx="373.8" cy="401.6" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="373.8" y="423.6" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">16.8%</text>
+<circle cx="667.9" cy="443.6" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="667.9" y="431.6" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">2.8%</text>
+<circle cx="962.1" cy="451.7" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,414.5 373.8,449.6 667.9,452 962.1,452" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="414.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="404.5" font-size="12" fill="#2EA121" font-weight="bold">12.5%</text>
+<circle cx="373.8" cy="449.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="373.8" y="437.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.8%</text>
+<circle cx="667.9" cy="452" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="962.1" cy="452" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="974.1" y="394.8" font-size="13" fill="#D83931" font-weight="bold">极端题 (p=0.05 / 0.95)</text>
+<text x="974.1" y="410.8" font-size="12" fill="#D83931">19.4%</text>
+<text x="974.1" y="452.7" font-size="13" fill="#D46B08" font-weight="bold">偏难题 (p=0.20 / 0.80)</text>
+<text x="974.1" y="468.7" font-size="12" fill="#D46B08">0.1%</text>
+<text x="974.1" y="486.7" font-size="13" fill="#2EA121" font-weight="bold">中等题 (p=0.50)</text>
+<text x="974.1" y="502.7" font-size="12" fill="#2EA121">0%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：07-grpo-dapo/sim_grpo.py --scenario group-var</text>
+</svg>

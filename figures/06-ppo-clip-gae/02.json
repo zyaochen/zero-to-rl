@@ -1,0 +1,45 @@
+{
+  "type": "line",
+  "title": "多 Epoch 复训推高裁剪比例，8 轮后超四成样本触界",
+  "subtitle": "固定裁剪阈值 eps=0.20；超过 2 轮后策略迅速偏离采样分布，有效梯度占比跌至 78.1%",
+  "source": "来源：06-ppo-clip-gae/sim_ppo.py --scenario clip",
+  "x": {
+    "title": "同批数据 PPO 复训轮数（Epochs）",
+    "labels": [
+      "1 轮",
+      "2 轮",
+      "4 轮",
+      "8 轮"
+    ]
+  },
+  "y": {
+    "title": "比例（%）",
+    "min": 0,
+    "max": 105,
+    "unit": "%"
+  },
+  "series": [
+    {
+      "name": "有效梯度样本比例",
+      "values": [
+        98.6,
+        94.7,
+        87.4,
+        78.1
+      ],
+      "tone": "good",
+      "labels": true
+    },
+    {
+      "name": "触界被裁剪比例",
+      "values": [
+        2.7,
+        11.2,
+        26.1,
+        42.8
+      ],
+      "tone": "risk",
+      "labels": true
+    }
+  ]
+}

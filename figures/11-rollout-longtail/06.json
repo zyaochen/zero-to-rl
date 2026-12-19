@@ -1,0 +1,18 @@
+{
+  "type": "bars",
+  "title": "多副本下静态分片倾斜逾六成，单条超长轨迹锁死加速上限",
+  "subtitle": "1 至 16 个推理副本（每副本 16 条轨迹）静态分片均值、静态最慢与动态拉取最慢耗时对比（秒）",
+  "source": "来源：sim_rollout_tail.py --scenario replica_imbalance",
+  "unit": " s",
+  "series": [
+    {"name": "静态副本均值", "tone": "good"},
+    {"name": "动态拉取最慢", "tone": "main"},
+    {"name": "静态分片最慢", "tone": "risk"}
+  ],
+  "rows": [
+    {"label": "1 副本（16 条）", "values": [72.4, 68.1, 72.4]},
+    {"label": "4 副本（64 条）", "values": [60.2, 65.6, 72.4]},
+    {"label": "8 副本（128 条）", "values": [82.2, 210.1, 218.1]},
+    {"label": "16 副本（256 条）", "values": [86.1, 210.1, 218.1]}
+  ]
+}

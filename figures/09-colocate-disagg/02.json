@@ -1,0 +1,125 @@
+{
+  "type": "timeline",
+  "title": "共置模式借 Sleep L2 与 FSDP 卸载在同卡分时独占显存",
+  "subtitle": "单步内 GPU 显存与 CPU 锁页内存的乒乓流转：CuMemAllocator 保虚拟地址免除 CUDA Graph 重录",
+  "source": "来源：vLLM/SGLang Sleep Mode 与 verl FSDP Offload 机制整理",
+  "axis": {
+    "min": 0,
+    "max": 10,
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "unit": "t"
+  },
+  "lanes": [
+    {
+      "label": "GPU 显存 · 推理引擎",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "text": "权重 + 满额 KV Cache",
+          "tone": "main",
+          "emph": true
+        },
+        {
+          "start": 5.5,
+          "end": 6.0,
+          "text": "Sleep L2",
+          "tone": "contrast"
+        },
+        {
+          "start": 6.0,
+          "end": 9.3,
+          "text": "物理页归还 (0.5G)",
+          "tone": "base",
+          "dashed": true
+        },
+        {
+          "start": 9.3,
+          "end": 10.0,
+          "text": "Wake+重切",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "label": "GPU 显存 · FSDP 训练",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "text": "卸载至 CPU (空闲)",
+          "tone": "base",
+          "dashed": true
+        },
+        {
+          "start": 5.5,
+          "end": 6.0,
+          "text": "加载态",
+          "tone": "contrast"
+        },
+        {
+          "start": 6.0,
+          "end": 9.3,
+          "text": "参数+梯度+AdamW+激活",
+          "tone": "good",
+          "emph": true
+        },
+        {
+          "start": 9.3,
+          "end": 10.0,
+          "text": "卸载回CPU",
+          "tone": "contrast"
+        }
+      ]
+    },
+    {
+      "label": "CPU 锁页内存",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "text": "驻留 FSDP 分片状态",
+          "tone": "extra"
+        },
+        {
+          "start": 5.5,
+          "end": 6.0,
+          "text": "PCIe 换入",
+          "tone": "contrast"
+        },
+        {
+          "start": 6.0,
+          "end": 9.3,
+          "text": "驻留备份/空闲缓冲",
+          "tone": "base",
+          "dashed": true
+        },
+        {
+          "start": 9.3,
+          "end": 10.0,
+          "text": "PCIe 换出",
+          "tone": "contrast"
+        }
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "at": 5.5,
+      "label": "推转训切点",
+      "tone": "contrast"
+    },
+    {
+      "at": 9.3,
+      "label": "训转推切点",
+      "tone": "good"
+    }
+  ]
+}

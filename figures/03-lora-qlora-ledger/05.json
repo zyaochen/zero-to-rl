@@ -1,0 +1,57 @@
+{
+  "type": "table",
+  "title": "四款加速卡单卡装配上限：QLoRA 让 70B 跑进 80G，B200 才装 BF16",
+  "subtitle": "r=32、微批 1、序列 4096、全层重算（MoE 仅挂 Attn QKV+O）；括号为每百万词元成本",
+  "source": "来源：sim_lora.py --scenario fit_matrix",
+  "columns": [
+    "模型 / 模式",
+    "显存占用",
+    "RTX PRO 6000",
+    "H100 80G",
+    "H200 141G",
+    "B200 180G"
+  ],
+  "rows": [
+    [
+      "Qwen3-8B BF16",
+      "21.79 GiB",
+      "OK ($0.094)",
+      "OK ($0.095)",
+      "OK ($0.122)",
+      "OK ($0.077)"
+    ],
+    [
+      "Qwen3.8-27B BF16",
+      "60.53 GiB",
+      "OK ($0.307)",
+      "OK ($0.310)",
+      "OK ($0.399)",
+      "OK ($0.253)"
+    ],
+    [
+      "Qwen3.5-35B-A3B QLoRA",
+      "21.99 GiB",
+      "OK ($0.039)",
+      "OK ($0.039)",
+      "OK ($0.049)",
+      { "text": "OK ($0.032)", "tone": "good" }
+    ],
+    [
+      "Llama-3-70B BF16",
+      "147.23 GiB",
+      { "text": "OOM", "tone": "risk" },
+      { "text": "OOM", "tone": "risk" },
+      { "text": "OOM", "tone": "risk" },
+      { "text": "OK ($0.658)", "tone": "good" }
+    ],
+    [
+      "Llama-3-70B QLoRA",
+      "49.64 GiB",
+      "OK ($0.903)",
+      "OK ($0.919)",
+      "OK ($1.138)",
+      "OK ($0.746)"
+    ]
+  ],
+  "highlight_row": 3
+}

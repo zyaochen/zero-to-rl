@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 576" width="1200" height="576">
+<rect x="0" y="0" width="1200" height="576" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">按集群规模与序列长度偏斜选择共置、混部或异步分离</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">部署架构选型四象限：避免在任何象限落入无流水重叠的纯同步分离陷阱</text>
+<rect x="268.5" y="152" width="439.7" height="150" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="quadrant"/>
+<text x="288.5" y="192.3" font-size="18" fill="#D46B08" font-weight="bold">小集群 + 高偏斜：共置 + 部分流式</text>
+<circle cx="292.5" cy="221" r="3" fill="#FF8800"/>
+<text x="304.5" y="225.9" font-size="14" fill="#1F2329">拆池粒度过粗，6:2 难对齐训练 TP</text>
+<circle cx="292.5" cy="243" r="3" fill="#FF8800"/>
+<text x="304.5" y="247.9" font-size="14" fill="#1F2329">优先 Sleep L2 共置 + 超长样本截断</text>
+<circle cx="292.5" cy="265" r="3" fill="#FF8800"/>
+<text x="304.5" y="269.9" font-size="14" fill="#1F2329">启用连续批与动态微批压尾延迟</text>
+<rect x="720.3" y="152" width="439.7" height="150" rx="12" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="quadrant"/>
+<text x="740.3" y="192.3" font-size="18" fill="#2EA121" font-weight="bold">大集群 + 高偏斜：异步分离首选</text>
+<circle cx="744.3" cy="221" r="3" fill="#34C724"/>
+<text x="756.3" y="225.9" font-size="14" fill="#1F2329">按 C_gen/(C_gen+C_train) 动态配池</text>
+<circle cx="744.3" cy="243" r="3" fill="#34C724"/>
+<text x="756.3" y="247.9" font-size="14" fill="#1F2329">1 步有界异步消掉 4x 尾气泡</text>
+<circle cx="744.3" cy="265" r="3" fill="#34C724"/>
+<text x="756.3" y="269.9" font-size="14" fill="#1F2329">512 卡单位 Token 成本低 33%</text>
+<rect x="268.5" y="314" width="439.7" height="150" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="quadrant"/>
+<text x="288.5" y="354.3" font-size="18" fill="#245BDB" font-weight="bold">小集群 + 低偏斜：Sleep L2 共置</text>
+<circle cx="292.5" cy="383" r="3" fill="#3370FF"/>
+<text x="304.5" y="387.9" font-size="14" fill="#1F2329">8 卡无跨机切换损耗，$0.181/M 最省</text>
+<circle cx="292.5" cy="405" r="3" fill="#3370FF"/>
+<text x="304.5" y="409.9" font-size="14" fill="#1F2329">严格 0 步滞后，算法调参最稳</text>
+<circle cx="292.5" cy="427" r="3" fill="#3370FF"/>
+<text x="304.5" y="431.9" font-size="14" fill="#1F2329">verl HybridEngine 开箱即用</text>
+<rect x="720.3" y="314" width="439.7" height="150" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="quadrant"/>
+<text x="740.3" y="354.3" font-size="18" fill="#646A73" font-weight="bold">大集群 + 低偏斜：异步分离或弹性共置</text>
+<circle cx="744.3" cy="383" r="3" fill="#BBBFC4"/>
+<text x="756.3" y="387.9" font-size="14" fill="#1F2329">32 卡以上异步分离仍有 8% 到 15% 优势</text>
+<circle cx="744.3" cy="405" r="3" fill="#BBBFC4"/>
+<text x="756.3" y="409.9" font-size="14" fill="#1F2329">若业务强要求严格同策略可选共置</text>
+<circle cx="744.3" cy="427" r="3" fill="#BBBFC4"/>
+<text x="756.3" y="431.9" font-size="14" fill="#1F2329">严禁使用无重叠的纯同步分离</text>
+<polyline points="246.5,464 246.5,162" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="240.5,162 246.5,152 252.5,162" fill="#8F959E"/>
+<text x="246.5" y="142" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">响应长度与任务偏斜（P99/P50）</text>
+<text x="236.5" y="176" font-size="13" fill="#646A73" text-anchor="end">高偏斜（长 CoT / 多轮 Agent）</text>
+<text x="236.5" y="456" font-size="13" fill="#646A73" text-anchor="end">低偏斜（常规对齐 / 短 CoT）</text>
+<polyline points="268.5,484 1150,484" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1150,478 1160,484 1150,490" fill="#8F959E"/>
+<text x="268.5" y="506" font-size="13" fill="#646A73">小集群（8 到 16 卡）</text>
+<text x="1160" y="506" font-size="13" fill="#646A73" text-anchor="end">大集群（64 到 512+ 卡）</text>
+<text x="714.3" y="506" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">集群规模（GPU 卡数）</text>
+<text x="40" y="552" font-size="12" fill="#646A73" data-role="source">来源：09-colocate-disagg/sim_placement.py 成本与利用率规律总结</text>
+</svg>

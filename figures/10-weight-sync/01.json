@@ -1,0 +1,30 @@
+{
+  "type": "flow",
+  "title": "权重同步由聚合转精度、跨引擎传输与引擎切换三段叠加",
+  "subtitle": "每步 RL 更新末尾的端到端同步关键路径与单阶段耗时区间（Llama-3-70B 64 卡 H100）",
+  "source": "来源：sim_weight_sync.py 三阶段账本模型",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "训练侧聚合",
+      "lines": ["FSDP AllGather", "0.05-0.76 s"],
+      "tone": "main"
+    },
+    {
+      "title": "精度转换量化",
+      "lines": ["FP32 转 BF16/FP8", "0.04-0.05 s"],
+      "tone": "main"
+    },
+    {
+      "title": "跨拓扑重分片",
+      "lines": ["IPC 或 IB 树广播", "0.20-0.78 s"],
+      "tone": "contrast",
+      "emph": true
+    },
+    {
+      "title": "引擎生效切换",
+      "lines": ["刷新 KV 并热替换", "0.06-0.08 s"],
+      "tone": "good"
+    }
+  ]
+}

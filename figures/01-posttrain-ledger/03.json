@@ -1,0 +1,51 @@
+{
+  "type": "timeline",
+  "title": "在线 RL 单步耗时近八成卡在生成：GRPO 采样耗时 409 秒",
+  "subtitle": "Qwen3.8-27B @ 8x H100（prompts=64，P=512，R=2048）；SFT 与 DPO 无在线采样",
+  "source": "来源：sim_ledger.py --scenario step_time（G=8 for GRPO，G=1 for PPO）",
+  "axis": {
+    "min": 0,
+    "max": 540,
+    "ticks": [0, 100, 200, 300, 400, 500, 540],
+    "unit": "s"
+  },
+  "lanes": [
+    {
+      "label": "SFT",
+      "spans": [
+        { "start": 0, "end": 10.65, "text": "训练 10.7s", "tone": "good" }
+      ]
+    },
+    {
+      "label": "DPO",
+      "spans": [
+        { "start": 0, "end": 4.07, "text": "Ref", "tone": "contrast" },
+        { "start": 4.07, "end": 25.37, "text": "训练 21.3s", "tone": "main" }
+      ]
+    },
+    {
+      "label": "PPO (G=1)",
+      "spans": [
+        { "start": 0, "end": 97.28, "text": "Rollout 97.3s (77.9%)", "tone": "risk" },
+        { "start": 97.28, "end": 103.38, "text": "评分", "tone": "contrast" },
+        { "start": 103.38, "end": 124.84, "text": "训 21.5s", "tone": "main" }
+      ]
+    },
+    {
+      "label": "GRPO (G=8)",
+      "spans": [
+        { "start": 0, "end": 409.71, "text": "Rollout 409.7s (77.7%)", "tone": "risk", "emph": true },
+        { "start": 409.71, "end": 442.24, "text": "Ref 32.5s", "tone": "contrast" },
+        { "start": 442.24, "end": 527.60, "text": "训练+同步 85.4s", "tone": "main" }
+      ]
+    }
+  ],
+  "markers": [
+    { "at": 527.6, "label": "GRPO 步结束", "tone": "risk" }
+  ],
+  "legend": [
+    { "label": "在线 Rollout 采样", "tone": "risk" },
+    { "label": "Ref/RM 前向评分", "tone": "contrast" },
+    { "label": "策略与价值反向更新", "tone": "main" }
+  ]
+}

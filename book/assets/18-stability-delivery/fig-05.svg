@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">五步故障分诊流水线把 P0 定位耗时压进 15 分钟内</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">收到训练告警后先隔离数据掩码与版本号，再查精度漂移与网络慢节点，严禁盲改学习率</text>
+<rect x="40" y="152" width="164.1" height="168" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="180.1" cy="178" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="180.1" y="182.5" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="192.3" font-size="18" fill="#1F2329" font-weight="bold">冻结现场</text>
+<text x="60" y="220.3" font-size="18" fill="#1F2329" font-weight="bold">快照</text>
+<text x="60" y="249.9" font-size="14" fill="#646A73">留存故障前批次</text>
+<text x="60" y="271.9" font-size="14" fill="#646A73">导出 5 维遥测</text>
+<rect x="279" y="152" width="164.1" height="168" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<circle cx="419.1" cy="178" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="419.1" y="182.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="299" y="192.3" font-size="18" fill="#1F2329" font-weight="bold">查掩码与</text>
+<text x="299" y="220.3" font-size="18" fill="#1F2329" font-weight="bold">版本</text>
+<text x="299" y="249.9" font-size="14" fill="#646A73">核 F02/F03/F08</text>
+<text x="299" y="271.9" font-size="14" fill="#646A73">1 分钟排除低级错</text>
+<rect x="518" y="152" width="164.1" height="168" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="step"/>
+<circle cx="658" cy="178" r="13" fill="#FEF1F1" stroke="#F54A45" stroke-width="2"/>
+<text x="658" y="182.5" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">3</text>
+<text x="538" y="192.3" font-size="18" fill="#1F2329" font-weight="bold">查数值与</text>
+<text x="538" y="220.3" font-size="18" fill="#1F2329" font-weight="bold">精度</text>
+<text x="538" y="249.9" font-size="14" fill="#646A73">看 |dLP| 与 NaN</text>
+<text x="538" y="271.9" font-size="14" fill="#646A73">定位</text>
+<text x="538" y="293.9" font-size="14" fill="#646A73">F01/F06/F07</text>
+<rect x="756.9" y="152" width="164.1" height="168" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<circle cx="897" cy="178" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="897" y="182.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">4</text>
+<text x="776.9" y="192.3" font-size="18" fill="#1F2329" font-weight="bold">查集群与</text>
+<text x="776.9" y="220.3" font-size="18" fill="#1F2329" font-weight="bold">沙箱</text>
+<text x="776.9" y="249.9" font-size="14" fill="#646A73">查 IB/KV/僵尸率</text>
+<text x="776.9" y="271.9" font-size="14" fill="#646A73">定位</text>
+<text x="776.9" y="293.9" font-size="14" fill="#646A73">F04/F05/F10</text>
+<rect x="995.9" y="152" width="164.1" height="168" rx="12" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="step"/>
+<circle cx="1136" cy="178" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="1136" y="182.5" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="1015.9" y="192.3" font-size="18" fill="#1F2329" font-weight="bold">回滚加回</text>
+<text x="1015.9" y="220.3" font-size="18" fill="#1F2329" font-weight="bold">归锁</text>
+<text x="1015.9" y="249.9" font-size="14" fill="#646A73">切回健康快照</text>
+<text x="1015.9" y="271.9" font-size="14" fill="#646A73">补齐单测与门禁</text>
+<polyline points="210.1,236 263,236" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="263,230 273,236 263,242" fill="#8F959E"/>
+<text x="241.5" y="227" font-size="12" fill="#646A73" text-anchor="middle">抓取遥测</text>
+<polyline points="449.1,236 502,236" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="502,230 512,236 502,242" fill="#8F959E"/>
+<text x="480.5" y="227" font-size="12" fill="#646A73" text-anchor="middle">断言通过</text>
+<polyline points="688,236 740.9,236" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="740.9,230 750.9,236 740.9,242" fill="#8F959E"/>
+<text x="719.5" y="227" font-size="12" fill="#646A73" text-anchor="middle">数值合规</text>
+<polyline points="927,236 979.9,236" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="979.9,230 989.9,236 979.9,242" fill="#8F959E"/>
+<text x="958.5" y="227" font-size="12" fill="#646A73" text-anchor="middle">基建健康</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：RL-18 线上值守排障标准作业流</text>
+</svg>

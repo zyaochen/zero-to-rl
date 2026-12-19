@@ -1,0 +1,67 @@
+{
+  "type": "table",
+  "title": "PPO 静态显存是 GRPO 两倍：四角色驻留使单参数达 36 字节",
+  "subtitle": "BF16 混合精度加 FP32 AdamW（每可训练参数 16 字节，冻结 BF16 权重 2 字节）；未分片口径",
+  "source": "来源：common/rl_specs.py 与 sim_ledger.py --scenario models",
+  "columns": [
+    "范式",
+    "可训练副本",
+    "冻结副本",
+    "单参数字节",
+    "27B 总静态",
+    "70B 总静态"
+  ],
+  "rows": [
+    [
+      "SFT",
+      "1（Policy）",
+      "0",
+      "16 B",
+      "402.3 GiB",
+      "1,052.0 GiB"
+    ],
+    [
+      "DPO",
+      "1（Policy）",
+      "1（Ref）",
+      "18 B",
+      "452.6 GiB",
+      "1,183.5 GiB"
+    ],
+    [
+      "GRPO",
+      "1（Policy）",
+      "1（Ref）",
+      {
+        "text": "18 B",
+        "tone": "good"
+      },
+      {
+        "text": "452.6 GiB",
+        "tone": "good"
+      },
+      {
+        "text": "1,183.5 GiB",
+        "tone": "good"
+      }
+    ],
+    [
+      "PPO",
+      "2（Policy+Critic）",
+      "2（Ref+RM）",
+      {
+        "text": "36 B",
+        "tone": "risk"
+      },
+      {
+        "text": "905.2 GiB",
+        "tone": "risk"
+      },
+      {
+        "text": "2,367.0 GiB",
+        "tone": "risk"
+      }
+    ]
+  ],
+  "highlight_row": 2
+}

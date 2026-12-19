@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 644" width="1200" height="644">
+<rect x="0" y="0" width="1200" height="644" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">标准 GRPO 给短正确 8 倍单字权重，却对长错误惩罚缩水</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每 1k Token 当量梯度权重绝对值对比：Dr.GRPO 与 DAPO 在 512 与 4,096 长度上完全等权</text>
+<rect x="208.2" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="226.2" y="141" font-size="13" fill="#646A73">GRPO |权重|</text>
+<rect x="331.3" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="349.3" y="141" font-size="13" fill="#646A73">DAPO |权重|</text>
+<rect x="454.5" y="130" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="472.5" y="141" font-size="13" fill="#646A73">Dr.GRPO |权重|</text>
+<text x="194.2" y="198.9" font-size="14" fill="#1F2329" text-anchor="end">中等题 短正确 (512)</text>
+<rect x="208.2" y="160" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="160" width="295.6" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="511.8" y="174.5" font-size="13" fill="#646A73">1.953</text>
+<rect x="208.2" y="184" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="184" width="73.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="290.1" y="198.5" font-size="13" fill="#646A73">0.488</text>
+<rect x="208.2" y="208" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="208" width="18.5" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="234.7" y="222.5" font-size="13" fill="#646A73">0.122</text>
+<text x="194.2" y="286.9" font-size="14" fill="#1F2329" text-anchor="end">中等题 长正确 (4096)</text>
+<rect x="208.2" y="248" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="248" width="36.9" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="253.1" y="262.5" font-size="13" fill="#646A73">0.244</text>
+<rect x="208.2" y="272" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="272" width="73.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="290.1" y="286.5" font-size="13" fill="#646A73">0.488</text>
+<rect x="208.2" y="296" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="296" width="18.5" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="234.7" y="310.5" font-size="13" fill="#646A73">0.122</text>
+<text x="194.2" y="374.9" font-size="14" fill="#1F2329" text-anchor="end">中等题 短错误 (512)</text>
+<rect x="208.2" y="336" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="336" width="295.6" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="511.8" y="350.5" font-size="13" fill="#646A73">1.953</text>
+<rect x="208.2" y="360" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="360" width="73.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="290.1" y="374.5" font-size="13" fill="#646A73">0.488</text>
+<rect x="208.2" y="384" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="384" width="18.5" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="234.7" y="398.5" font-size="13" fill="#646A73">0.122</text>
+<text x="194.2" y="462.9" font-size="14" fill="#1F2329" text-anchor="end">中等题 长错误 (4096)</text>
+<rect x="208.2" y="424" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="424" width="36.9" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="253.1" y="438.5" font-size="13" fill="#646A73">0.244</text>
+<rect x="208.2" y="448" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="448" width="73.9" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="290.1" y="462.5" font-size="13" fill="#646A73">0.488</text>
+<rect x="208.2" y="472" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="472" width="18.5" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="234.7" y="486.5" font-size="13" fill="#646A73">0.122</text>
+<text x="194.2" y="550.9" font-size="14" fill="#1F2329" text-anchor="end">极难题 短正确 (p=0.1)</text>
+<rect x="208.2" y="512" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="512" width="886.9" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1103.1" y="526.5" font-size="13" fill="#646A73">5.859</text>
+<rect x="208.2" y="536" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="536" width="221.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="438" y="550.5" font-size="13" fill="#646A73">1.465</text>
+<rect x="208.2" y="560" width="951.8" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="208.2" y="560" width="33.3" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="249.5" y="574.5" font-size="13" fill="#646A73">0.22</text>
+<text x="40" y="620" font-size="12" fill="#646A73" data-role="source">来源：07-grpo-dapo/sim_grpo.py --scenario length-bias</text>
+</svg>

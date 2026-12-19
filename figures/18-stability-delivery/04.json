@@ -1,0 +1,49 @@
+{
+  "type": "tree",
+  "title": "12 类高频 RL 训练故障按根因收束为四大排障域",
+  "subtitle": "将 F01 到 F12 全部高频故障映射到数值算法、数据掩码、分布式通信与外部环境四棵诊断子树",
+  "source": "来源：18-stability-delivery/sim_stability_diag.py --scenario faults",
+  "root": {
+    "label": "12 类高频 RL 故障谱",
+    "sub": "6 项 P0 阻断 + 6 项 P1 退化",
+    "tone": "main",
+    "children": [
+      {
+        "label": "数值与算法域",
+        "tone": "risk",
+        "children": [
+          {"label": "F01 双引擎漂移 (P0)", "sub": "TIS cap=2 + BF16 router"},
+          {"label": "F06 梯度下溢 NaN (P0)", "sub": "FP32 log_softmax + clip"},
+          {"label": "F07 零方差除零 (P1)", "sub": "动态采样过滤或去 std"},
+          {"label": "F08 Ref 意外解冻 (P0)", "sub": "每 50 步核 SHA-256"}
+        ]
+      },
+      {
+        "label": "数据与掩码域",
+        "tone": "contrast",
+        "children": [
+          {"label": "F02 环境掩码漏标 (P0)", "sub": "强制 env_mask==0 断言"},
+          {"label": "F09 模板词表错位 (P1)", "sub": "透传 raw token_ids"}
+        ]
+      },
+      {
+        "label": "集群与存储域",
+        "tone": "main",
+        "children": [
+          {"label": "F03 权重版本错乱 (P0)", "sub": "批次附单调版本校验"},
+          {"label": "F04 长尾 KV OOM (P1)", "sub": "留 18% KV 水位裕量"},
+          {"label": "F05 NCCL 超时慢节点 (P0)", "sub": "动态打包 + IB 压测"},
+          {"label": "F11 异步快照撕裂 (P1)", "sub": "原子重命名 + 续训测试"}
+        ]
+      },
+      {
+        "label": "沙箱与奖励服务域",
+        "tone": "good",
+        "children": [
+          {"label": "F10 沙箱僵尸泄漏 (P1)", "sub": "cgroup pids + 硬 TTL"},
+          {"label": "F12 奖励服务尾延级联 (P1)", "sub": "异步批调 + 本地缓存"}
+        ]
+      }
+    ]
+  }
+}

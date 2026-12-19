@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">自动熔断把回滚税从 28% 压到 4%，单次战役立省 11.46 万美元</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">相同 512xH200 算力底座（基础算力 $460,800）在三种稳定性水平下的全周期成本对比</text>
+<rect x="40" y="146.4" width="1120" height="46" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="callout"/>
+<rect x="40" y="146.4" width="4" height="46" rx="2" fill="#34C724"/>
+<text x="60" y="174.3" font-size="14" fill="#2EA121" font-weight="bold">ROI：</text>
+<text x="110.7" y="174.3" font-size="14" fill="#1F2329">把稳定性工具链从人工值守升级到自动熔断，单次 512 卡活动即可净省 $114,624。</text>
+<text x="201.9" y="235.3" font-size="14" fill="#1F2329" text-anchor="end">失稳裸奔 (28% 回滚税)</text>
+<rect x="215.9" y="216.4" width="944.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="215.9" y="216.4" width="624.7" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="848.6" y="234.9" font-size="13" fill="#D83931" font-weight="bold">644,548 USD</text>
+<text x="958" y="234.9" font-size="13" fill="#646A73">· 每 +1pt Pass@1 需 $46,039</text>
+<text x="201.9" y="277.3" font-size="14" fill="#1F2329" text-anchor="end">常规人工运维 (12% 税)</text>
+<rect x="215.9" y="258.4" width="944.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="215.9" y="258.4" width="550.7" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="774.6" y="276.9" font-size="13" fill="#D46B08" font-weight="bold">568,132 USD</text>
+<text x="883.9" y="276.9" font-size="13" fill="#646A73">· 每 +1pt Pass@1 需 $40,581</text>
+<text x="201.9" y="319.3" font-size="14" fill="#1F2329" text-anchor="end">自动熔断护航 (4% 税)</text>
+<rect x="215.9" y="300.4" width="944.1" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="215.9" y="300.4" width="513.6" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="737.5" y="318.9" font-size="13" fill="#2EA121" font-weight="bold">529,924 USD</text>
+<text x="846.9" y="318.9" font-size="13" fill="#646A73">· 每 +1pt Pass@1 需 $37,852</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：17-cluster-capacity/sim_cluster_cost.py --scenario tco</text>
+</svg>

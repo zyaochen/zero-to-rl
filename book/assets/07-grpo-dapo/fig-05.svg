@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">DAPO 动态采样过滤全同组并配合软超长区间平滑截断</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">以 1.36 倍采样成本换取 100% 有效梯度批，同时在 6,144 到 8,192 区间线性施压避免硬截断噪声</text>
+<rect x="40" y="160.8" width="179.2" height="146" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="195.2" cy="186.8" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="195.2" y="191.3" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">过采样</text>
+<text x="60" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">题池</text>
+<text x="60" y="258.7" font-size="14" fill="#646A73">按 1.36x 抽取原题</text>
+<text x="60" y="280.7" font-size="14" fill="#646A73">补齐 512 有效批</text>
+<rect x="275.2" y="160.8" width="179.2" height="146" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="430.4" cy="186.8" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="430.4" y="191.3" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="295.2" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">组内并行</text>
+<text x="295.2" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">Rollout</text>
+<text x="295.2" y="258.7" font-size="14" fill="#646A73">每题采样 G=16 条</text>
+<text x="295.2" y="280.7" font-size="14" fill="#646A73">总计 11,136 条轨迹</text>
+<rect x="510.4" y="160.8" width="179.2" height="146" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="665.6" cy="186.8" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="665.6" y="191.3" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">3</text>
+<text x="530.4" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">客观判定</text>
+<text x="530.4" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">与打分</text>
+<text x="530.4" y="258.7" font-size="14" fill="#646A73">规则或沙箱出 0/1</text>
+<text x="530.4" y="280.7" font-size="14" fill="#646A73">统计组内通过率 p</text>
+<rect x="745.6" y="160.8" width="179.2" height="146" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="step"/>
+<circle cx="900.8" cy="186.8" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="900.8" y="191.3" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">4</text>
+<text x="765.6" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">剔除全对</text>
+<text x="765.6" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">与全错</text>
+<text x="765.6" y="258.7" font-size="14" fill="#646A73">过滤 p=0 与 p=1</text>
+<text x="765.6" y="280.7" font-size="14" fill="#646A73">零梯度率压至 0%</text>
+<rect x="980.8" y="160.8" width="179.2" height="146" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="186.8" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="1136" y="191.3" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">5</text>
+<text x="1000.8" y="201.1" font-size="18" fill="#1F2329" font-weight="bold">软超长惩</text>
+<text x="1000.8" y="229.1" font-size="18" fill="#1F2329" font-weight="bold">罚入批</text>
+<text x="1000.8" y="258.7" font-size="14" fill="#646A73">6k 到 8k 线性扣分</text>
+<text x="1000.8" y="280.7" font-size="14" fill="#646A73">Token 级等权反传</text>
+<polyline points="225.2,233.8 259.2,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="259.2,227.8 269.2,233.8 259.2,239.8" fill="#8F959E"/>
+<polyline points="460.4,233.8 494.4,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="494.4,227.8 504.4,233.8 494.4,239.8" fill="#8F959E"/>
+<polyline points="695.6,233.8 729.6,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="729.6,227.8 739.6,233.8 729.6,239.8" fill="#8F959E"/>
+<polyline points="930.8,233.8 964.8,233.8" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="964.8,227.8 974.8,233.8 964.8,239.8" fill="#8F959E"/>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：DAPO 论文机制与 07-grpo-dapo/sim_grpo.py 整理</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 422" width="1200" height="422">
+<rect x="0" y="0" width="1200" height="422" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">部分回放把超长轨迹挂起续跑，用下一步新题即时填满空槽</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单步预算切分后短轨迹当步送训，长轨迹保留已生成词元进入下一步继续解码</text>
+<rect x="40" y="128" width="195.2" height="230" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="211.2" cy="154" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="211.2" y="158.5" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">步内统一</text>
+<text x="60" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">预算</text>
+<text x="60" y="233.1" font-size="26" fill="#245BDB" font-weight="bold">无空转排空</text>
+<text x="60" y="265.9" font-size="14" fill="#646A73">每步设定 4k 词元预算</text>
+<text x="60" y="287.9" font-size="14" fill="#646A73">持续批处理满载 92%</text>
+<text x="60" y="309.9" font-size="14" fill="#646A73">槽位</text>
+<rect x="348.3" y="128" width="195.2" height="230" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<circle cx="519.5" cy="154" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="519.5" y="158.5" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">2</text>
+<text x="368.3" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">短轨迹即时</text>
+<text x="368.3" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">出队</text>
+<text x="368.3" y="233.1" font-size="26" fill="#2EA121" font-weight="bold">零气泡补位</text>
+<text x="368.3" y="265.9" font-size="14" fill="#646A73">完结样本送验证器打分</text>
+<text x="368.3" y="287.9" font-size="14" fill="#646A73">空闲槽位立刻注入新题</text>
+<rect x="656.5" y="128" width="195.2" height="230" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="step"/>
+<circle cx="827.7" cy="154" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="827.7" y="158.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="676.5" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">长轨迹挂起</text>
+<text x="676.5" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">存证</text>
+<text x="676.5" y="233.1" font-size="26" fill="#D46B08" font-weight="bold">零数据丢弃</text>
+<text x="676.5" y="265.9" font-size="14" fill="#646A73">记录已生成词元与策略</text>
+<text x="676.5" y="287.9" font-size="14" fill="#646A73">版本</text>
+<text x="676.5" y="309.9" font-size="14" fill="#646A73">释放 KV 避免跨步占</text>
+<text x="676.5" y="331.9" font-size="14" fill="#646A73">显存</text>
+<rect x="964.8" y="128" width="195.2" height="230" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="154" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="1136" y="158.5" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">4</text>
+<text x="984.8" y="168.3" font-size="18" fill="#1F2329" font-weight="bold">下步预填充</text>
+<text x="984.8" y="196.3" font-size="18" fill="#1F2329" font-weight="bold">续跑</text>
+<text x="984.8" y="233.1" font-size="26" fill="#245BDB" font-weight="bold">重算开销极低</text>
+<text x="984.8" y="265.9" font-size="14" fill="#646A73">新权重一次性重算 KV</text>
+<text x="984.8" y="287.9" font-size="14" fill="#646A73">缓存</text>
+<text x="984.8" y="309.9" font-size="14" fill="#646A73">接续解码直至自然结束</text>
+<polyline points="241.2,243 332.3,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="332.3,237 342.3,243 332.3,249" fill="#8F959E"/>
+<text x="291.7" y="234" font-size="12" fill="#646A73" text-anchor="middle">完成即补位</text>
+<polyline points="549.5,243 640.5,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="640.5,237 650.5,243 640.5,249" fill="#8F959E"/>
+<text x="600" y="234" font-size="12" fill="#646A73" text-anchor="middle">达预算暂停</text>
+<polyline points="857.7,243 948.8,243" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="948.8,237 958.8,243 948.8,249" fill="#8F959E"/>
+<text x="908.3" y="234" font-size="12" fill="#646A73" text-anchor="middle">版本更新后恢复</text>
+<text x="40" y="398" font-size="12" fill="#646A73" data-role="source">来源：Kimi k1.5 / AReal / verl 部分回放架构整理</text>
+</svg>

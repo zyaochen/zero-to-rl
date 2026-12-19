@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">RLVR 判定面通过快慢分级与沙箱隔离控制长尾风险</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">廉价正则先筛格式与直接匹配，高耗时符号等价与代码单测下沉至带超时熔断的 CPU 池</text>
+<text x="144" y="162.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">生成输出</text>
+<text x="448" y="162.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">快路径筛选</text>
+<text x="752" y="162.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">隔离判定池</text>
+<text x="1056" y="162.2" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">训练回传</text>
+<polyline points="252,252.2 293,252.2 293,209.7 330,209.7" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="330,203.7 340,209.7 330,215.7" fill="#8F959E"/>
+<polyline points="252,252.2 293,252.2 293,294.7 330,294.7" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="330,288.7 340,294.7 330,300.7" fill="#8F959E"/>
+<polyline points="556,209.7 634,209.7" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="634,203.7 644,209.7 634,215.7" fill="#8F959E"/>
+<polyline points="556,294.7 634,294.7" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="634,288.7 644,294.7 634,300.7" fill="#8F959E"/>
+<polyline points="860,209.7 901,209.7 901,252.2 938,252.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="938,246.2 948,252.2 938,258.2" fill="#8F959E"/>
+<polyline points="860,294.7 901,294.7 901,252.2 938,252.2" fill="none" stroke="#FF8800" stroke-width="2"/>
+<polygon points="938,246.2 948,252.2 938,258.2" fill="#FF8800"/>
+<rect x="40" y="219.7" width="208" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="144" y="247.6" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">Rollout 批量回复</text>
+<text x="144" y="267.4" font-size="12" fill="#646A73" text-anchor="middle">4,096 条/步</text>
+<rect x="344" y="177.2" width="208" height="65" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="448" y="205.1" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">格式与正则提取</text>
+<text x="448" y="224.9" font-size="12" fill="#646A73" text-anchor="middle">＜1 ms 零容器开销</text>
+<rect x="344" y="262.2" width="208" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="448" y="290.1" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">任务类型路由</text>
+<text x="448" y="309.9" font-size="12" fill="#646A73" text-anchor="middle">数学 / 代码 / 工具</text>
+<rect x="648" y="177.2" width="208" height="65" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="752" y="205.1" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">SymPy 符号核验</text>
+<text x="752" y="224.9" font-size="12" fill="#646A73" text-anchor="middle">P50 4.1 ms, τ=2 s</text>
+<rect x="648" y="262.2" width="208" height="65" rx="8" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="node"/>
+<text x="752" y="290.1" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">暖池代码沙箱</text>
+<text x="752" y="309.9" font-size="12" fill="#646A73" text-anchor="middle">超时熔断 τ=5 s</text>
+<rect x="952" y="219.7" width="208" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="1056" y="247.6" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">标量奖励与掩码</text>
+<text x="1056" y="267.4" font-size="12" fill="#646A73" text-anchor="middle">0/1 真值 + 软长度罚</text>
+<text x="595" y="200.7" font-size="12" fill="#646A73" text-anchor="middle">提取答案</text>
+<text x="595" y="285.7" font-size="12" fill="#646A73" text-anchor="middle">派发单测</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：本文整理（对齐 verl / OpenRLHF 异步 Verifier 架构）</text>
+</svg>

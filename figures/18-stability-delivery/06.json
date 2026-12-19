@@ -1,0 +1,51 @@
+{
+  "type": "compare",
+  "title": "只有 16 项门禁全绿且 P0 归零的构建才获准放量上线",
+  "subtitle": "三个候选发布版本在精度漂移、续训一致性、沙箱泄漏率与回滚 RTO 上的上线门禁评审结果",
+  "source": "来源：18-stability-delivery/sim_stability_diag.py --scenario readiness",
+  "cards": [
+    {
+      "id": "①",
+      "title": "rc-01 基线构建",
+      "tone": "risk",
+      "icon": "✗",
+      "verdict": "NO-GO 拦截",
+      "rows": [
+        {"k": "门禁通过率", "v": "11 / 16", "tone": "risk"},
+        {"k": "P0 阻断项", "v": "3 项", "tone": "risk"},
+        {"k": "最大 |delta_logp|", "v": "0.0480"},
+        {"k": "续训 Loss 偏差", "v": "0.0190"},
+        {"k": "僵尸泄漏 / RTO", "v": "2.40% / 28.0m"}
+      ]
+    },
+    {
+      "id": "②",
+      "title": "rc-02 精度修复版",
+      "tone": "contrast",
+      "icon": "✗",
+      "verdict": "NO-GO 待收尾",
+      "rows": [
+        {"k": "门禁通过率", "v": "14 / 16"},
+        {"k": "P0 阻断项", "v": "1 项", "tone": "risk"},
+        {"k": "最大 |delta_logp|", "v": "0.0085"},
+        {"k": "续训 Loss 偏差", "v": "0.0032"},
+        {"k": "僵尸泄漏 / RTO", "v": "0.90% / 14.0m"}
+      ]
+    },
+    {
+      "id": "③",
+      "title": "rc-03 生产就绪版",
+      "tone": "good",
+      "icon": "✓",
+      "primary": true,
+      "verdict": "GO 准予放量",
+      "rows": [
+        {"k": "门禁通过率", "v": "16 / 16", "tone": "good"},
+        {"k": "P0 阻断项", "v": "0 项", "tone": "good"},
+        {"k": "最大 |delta_logp|", "v": "0.0042", "tone": "good"},
+        {"k": "续训 Loss 偏差", "v": "0.0003", "tone": "good"},
+        {"k": "僵尸泄漏 / RTO", "v": "0.05% / 4.5m", "tone": "good"}
+      ]
+    }
+  ]
+}

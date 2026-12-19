@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">无污染打包流水线：四步将碎片样本压成满载变长张量</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每步只传递一维展平词元与前缀索引，全程不物化二维掩码矩阵</text>
+<rect x="40" y="136" width="195.2" height="208" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="211.2" cy="162" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="211.2" y="166.5" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="176.3" font-size="18" fill="#1F2329" font-weight="bold">BFD 降序</text>
+<text x="60" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">装箱</text>
+<text x="60" y="241.1" font-size="26" fill="#245BDB" font-weight="bold">563 箱</text>
+<text x="60" y="273.9" font-size="14" fill="#646A73">按长度降序装入最紧箱</text>
+<text x="60" y="295.9" font-size="14" fill="#646A73">8K 窗口填充率</text>
+<text x="60" y="317.9" font-size="14" fill="#646A73">99.85%</text>
+<rect x="348.3" y="136" width="195.2" height="208" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="519.5" cy="162" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="519.5" y="166.5" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">2</text>
+<text x="368.3" y="176.3" font-size="18" fill="#1F2329" font-weight="bold">一维展平</text>
+<text x="368.3" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">拼接</text>
+<text x="368.3" y="241.1" font-size="26" fill="#646A73" font-weight="bold">0.06 MiB</text>
+<text x="368.3" y="273.9" font-size="14" fill="#646A73">拼接 input_ids 去补齐</text>
+<text x="368.3" y="295.9" font-size="14" fill="#646A73">构造前缀和</text>
+<text x="368.3" y="317.9" font-size="14" fill="#646A73">cu_seqlens</text>
+<rect x="656.5" y="136" width="195.2" height="208" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="step"/>
+<circle cx="827.7" cy="162" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="827.7" y="166.5" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="676.5" y="176.3" font-size="18" fill="#1F2329" font-weight="bold">位置与标签</text>
+<text x="676.5" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">重置</text>
+<text x="676.5" y="241.1" font-size="26" fill="#D46B08" font-weight="bold">保留 EOS</text>
+<text x="676.5" y="273.9" font-size="14" fill="#646A73">每样本重置</text>
+<text x="676.5" y="295.9" font-size="14" fill="#646A73">position_ids</text>
+<text x="676.5" y="317.9" font-size="14" fill="#646A73">提示词 labels 置 -100</text>
+<rect x="964.8" y="136" width="195.2" height="208" rx="12" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="step"/>
+<circle cx="1136" cy="162" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="1136" y="166.5" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="984.8" y="176.3" font-size="18" fill="#1F2329" font-weight="bold">Varlen 前</text>
+<text x="984.8" y="204.3" font-size="18" fill="#1F2329" font-weight="bold">反向</text>
+<text x="984.8" y="241.1" font-size="26" fill="#2EA121" font-weight="bold">7.10x</text>
+<text x="984.8" y="273.9" font-size="14" fill="#646A73">分块对角因果注意力</text>
+<text x="984.8" y="295.9" font-size="14" fill="#646A73">全局有效词元归一化</text>
+<polyline points="241.2,240 332.3,240" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="332.3,234 342.3,240 332.3,246" fill="#8F959E"/>
+<text x="291.7" y="231" font-size="12" fill="#646A73" text-anchor="middle">去零填充</text>
+<polyline points="549.5,240 640.5,240" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="640.5,234 650.5,240 640.5,246" fill="#8F959E"/>
+<text x="600" y="231" font-size="12" fill="#646A73" text-anchor="middle">写边界偏移</text>
+<polyline points="857.7,240 948.8,240" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="948.8,234 958.8,240 948.8,246" fill="#8F959E"/>
+<text x="908.3" y="231" font-size="12" fill="#646A73" text-anchor="middle">隔离位置与梯度</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：RL-02 SFT 数据打包流水线整理</text>
+</svg>

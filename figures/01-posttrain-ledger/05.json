@@ -1,0 +1,38 @@
+{
+  "type": "line",
+  "title": "GRPO 组大小 G 从 2 增至 32：步时翻 16 倍且采样稳占 78%",
+  "subtitle": "Qwen3.8-27B @ 8x H100（prompts=64，P=512，R=2048）；单卡并发达 16 条上限后波次线性增长",
+  "source": "来源：sim_ledger.py --scenario step_time（GRPO Group-Size Sweep）",
+  "x": {
+    "labels": ["G=1", "G=2", "G=4", "G=8", "G=16", "G=32"],
+    "title": "组采样大小 G（每题生成回复数）"
+  },
+  "y": {
+    "title": "单步耗时（秒）",
+    "min": 0,
+    "max": 2200
+  },
+  "series": [
+    {
+      "name": "单步总耗时（s）",
+      "values": [112.2, 132.3, 264.1, 527.6, 1054.6, 2108.7],
+      "tone": "risk",
+      "labels": true
+    },
+    {
+      "name": "Decode 采样耗时（s）",
+      "values": [96.9, 102.3, 204.7, 409.3, 818.6, 1637.2],
+      "tone": "contrast",
+      "labels": true
+    },
+    {
+      "name": "反向训练耗时（s）",
+      "values": [10.7, 21.3, 42.6, 85.2, 170.4, 340.8],
+      "tone": "main",
+      "labels": true
+    }
+  ],
+  "notes": [
+    { "series": 0, "index": 3, "text": "G=8 需 527.6s ($3.28)" }
+  ]
+}

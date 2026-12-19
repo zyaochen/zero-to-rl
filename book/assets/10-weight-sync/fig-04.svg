@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 422" width="1200" height="422">
+<rect x="0" y="0" width="1200" height="422" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">16 桶流水重叠聚合与传输，峰值缓冲由 22.2G 降至 1.4G</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Llama-3-70B 64 卡分离广播下无分桶串行与 16 桶双通道并发流水对照（秒）</text>
+<rect x="40" y="129" width="14" height="14" rx="3" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="62" y="141" font-size="13" fill="#646A73">训练侧聚合转精度</text>
+<rect x="204.2" y="129" width="14" height="14" rx="3" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="226.2" y="141" font-size="13" fill="#646A73">IB 跨机广播传输</text>
+<rect x="357.8" y="129" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="379.8" y="141" font-size="13" fill="#646A73">推理引擎切换刷新</text>
+<line x1="859.3" y1="186" x2="859.3" y2="322" stroke="#34C724" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="859.3" y="180" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">16 桶总计 1.10s</text>
+<line x1="1043.4" y1="186" x2="1043.4" y2="322" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1043.4" y="180" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">单桶总计 1.40s</text>
+<text x="182.2" y="214" font-size="14" fill="#1F2329" text-anchor="end">单桶串行（22.2G）</text>
+<rect x="197.2" y="192" width="478.3" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="436.4" y="213.5" font-size="13" fill="#245BDB" text-anchor="middle">整模聚合 0.80s</text>
+<rect x="677.5" y="192" width="329.2" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="842.1" y="213.5" font-size="13" fill="#D46B08" text-anchor="middle">整模广播 0.55s</text>
+<rect x="1008.8" y="192" width="33.6" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="1025.6" y="213.5" font-size="12" fill="#2EA121" text-anchor="middle">切换</text>
+<text x="182.2" y="258" font-size="14" fill="#1F2329" text-anchor="end">16 桶：聚合通道</text>
+<rect x="197.2" y="236" width="598.9" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="496.7" y="257.5" font-size="13" fill="#245BDB" text-anchor="middle">桶 1 至 16 流式聚合与转精度（含网卡竞争）</text>
+<text x="182.2" y="302" font-size="14" fill="#1F2329" text-anchor="end">16 桶：广播通道</text>
+<rect x="233.4" y="280" width="588.7" height="34" rx="6" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="span"/>
+<text x="527.8" y="301.5" font-size="13" fill="#D46B08" text-anchor="middle">桶 1 至 16 紧跟广播重叠（1.04s 收尾）</text>
+<rect x="824.1" y="280" width="34.2" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="841.2" y="301.5" font-size="12" fill="#2EA121" text-anchor="middle">切换</text>
+<polyline points="196.2,332 1119.3,332" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,326 1129.3,332 1119.3,338" fill="#8F959E"/>
+<line x1="196.2" y1="328" x2="196.2" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="196.2" y="352" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="377.2" y1="328" x2="377.2" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="377.2" y="352" font-size="12" fill="#646A73" text-anchor="middle">0.3</text>
+<line x1="558.3" y1="328" x2="558.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="558.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">0.6</text>
+<line x1="739.3" y1="328" x2="739.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="739.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">0.9</text>
+<line x1="920.3" y1="328" x2="920.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="920.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">1.2</text>
+<line x1="1101.3" y1="328" x2="1101.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">1.5</text>
+<text x="1137.3" y="336.5" font-size="12" fill="#646A73">s</text>
+<text x="40" y="398" font-size="12" fill="#646A73" data-role="source">来源：sim_weight_sync.py --scenario bucket</text>
+</svg>

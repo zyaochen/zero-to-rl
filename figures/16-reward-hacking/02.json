@@ -1,0 +1,18 @@
+{
+  "type": "bars",
+  "title": "格式作弊把代理分推高到 0.919，真实评测却跌至 0.106",
+  "subtitle": "200 步训练终点下健康基线与四类失控模式的代理奖励、真实通过率对比",
+  "source": "来源：16-reward-hacking/sim_collapse_guard.py --scenario modes",
+  "series": [
+    {"name": "代理奖励 Proxy", "tone": "contrast"},
+    {"name": "真实评测 Pass@1", "tone": "main"}
+  ],
+  "rows": [
+    {"label": "健康基线 (稳态)", "values": [0.716, 0.694]},
+    {"label": "长度爆炸 (8,246 tok)", "values": [0.770, 0.342]},
+    {"label": "格式作弊 (772 tok)", "values": [0.919, 0.106]},
+    {"label": "熵崩塌 (Ent 0.05)", "values": [0.647, 0.487]},
+    {"label": "KL 雪崩 (Clip 0.83)", "values": [0.329, 0.058]}
+  ],
+  "callout": {"label": "结论", "text": "单看训练代理奖励会把长度爆炸和格式作弊误判为涨分，必须同步盯住外部真分差值。", "tone": "risk"}
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">十八章分四阶段，从单卡显存账走向五百卡 RL 集群</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">每阶段自带 CPU 模拟器与单测，前一段账本是后一段排布的输入</text>
+<rect x="40" y="147.2" width="233.4" height="180" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="step"/>
+<circle cx="249.4" cy="173.2" r="13" fill="#F5F6F7" stroke="#BBBFC4" stroke-width="2"/>
+<text x="249.4" y="177.7" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">1</text>
+<text x="60" y="187.5" font-size="18" fill="#1F2329" font-weight="bold">基础（01–03）</text>
+<text x="60" y="224.3" font-size="26" fill="#646A73" font-weight="bold">3 章</text>
+<text x="60" y="257.1" font-size="14" fill="#646A73">后训练全景显存账</text>
+<text x="60" y="279.1" font-size="14" fill="#646A73">SFT 打包与掩码</text>
+<text x="60" y="301.1" font-size="14" fill="#646A73">LoRA 与 QLoRA</text>
+<rect x="335.5" y="147.2" width="233.4" height="180" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="544.9" cy="173.2" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="544.9" y="177.7" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">2</text>
+<text x="355.5" y="187.5" font-size="18" fill="#1F2329" font-weight="bold">算法（04–07）</text>
+<text x="355.5" y="224.3" font-size="26" fill="#245BDB" font-weight="bold">4 章</text>
+<text x="355.5" y="257.1" font-size="14" fill="#646A73">DPO / IPO / SimPO</text>
+<text x="355.5" y="279.1" font-size="14" fill="#646A73">RM 与 RLVR 验证器</text>
+<text x="355.5" y="301.1" font-size="14" fill="#646A73">PPO 到 GRPO / DAPO</text>
+<rect x="631.1" y="147.2" width="233.4" height="180" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="step"/>
+<circle cx="840.5" cy="173.2" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="840.5" y="177.7" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">3</text>
+<text x="651.1" y="187.5" font-size="18" fill="#1F2329" font-weight="bold">系统（08–13）</text>
+<text x="651.1" y="224.3" font-size="26" fill="#D46B08" font-weight="bold">6 章</text>
+<text x="651.1" y="257.1" font-size="14" fill="#646A73">异构架构与共置分离</text>
+<text x="651.1" y="279.1" font-size="14" fill="#646A73">权重广播与长尾气泡</text>
+<text x="651.1" y="301.1" font-size="14" fill="#646A73">异步 RL 与混合并行</text>
+<rect x="926.6" y="147.2" width="233.4" height="180" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<circle cx="1136" cy="173.2" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="1136" y="177.7" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">4</text>
+<text x="946.6" y="187.5" font-size="18" fill="#1F2329" font-weight="bold">实战（14–18）</text>
+<text x="946.6" y="224.3" font-size="26" fill="#2EA121" font-weight="bold">5 章</text>
+<text x="946.6" y="257.1" font-size="14" fill="#646A73">千并发沙箱与多轮轨迹</text>
+<text x="946.6" y="279.1" font-size="14" fill="#646A73">坍塌止损与集群成本</text>
+<text x="946.6" y="301.1" font-size="14" fill="#646A73">数值对齐与交付排障</text>
+<polyline points="279.4,237.2 319.5,237.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="319.5,231.2 329.5,237.2 319.5,243.2" fill="#8F959E"/>
+<text x="304.5" y="228.2" font-size="12" fill="#646A73" text-anchor="middle">先算账</text>
+<polyline points="574.9,237.2 615.1,237.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="615.1,231.2 625.1,237.2 615.1,243.2" fill="#8F959E"/>
+<text x="600" y="228.2" font-size="12" fill="#646A73" text-anchor="middle">拆算法</text>
+<polyline points="870.5,237.2 910.6,237.2" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="910.6,231.2 920.6,237.2 910.6,243.2" fill="#8F959E"/>
+<text x="895.5" y="228.2" font-size="12" fill="#646A73" text-anchor="middle">解系统</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：zero-to-rl 全书路线规划</text>
+</svg>

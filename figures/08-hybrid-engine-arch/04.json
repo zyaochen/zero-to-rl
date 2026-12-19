@@ -1,0 +1,176 @@
+{
+  "type": "timeline",
+  "title": "异步缓冲让 48 张生成卡与 16 张训练卡重叠，消除跨池空等",
+  "subtitle": "两个训练步的时间线对照（归一化时间单位）：同步分离两池轮流闲置，异步分离双池满载",
+  "source": "来源：08-hybrid-engine-arch/sim_arch.py 调度时序抽象",
+  "axis": {
+    "min": 0,
+    "max": 12,
+    "ticks": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12
+    ],
+    "unit": "t"
+  },
+  "lanes": [
+    {
+      "label": "verl 全共置 (64卡)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4.2,
+          "text": "Step1 Rollout",
+          "tone": "base"
+        },
+        {
+          "start": 4.2,
+          "end": 5.6,
+          "text": "Train",
+          "tone": "base"
+        },
+        {
+          "start": 5.6,
+          "end": 5.9,
+          "text": "切",
+          "tone": "base"
+        },
+        {
+          "start": 5.9,
+          "end": 10.1,
+          "text": "Step2 Rollout",
+          "tone": "base"
+        },
+        {
+          "start": 10.1,
+          "end": 11.5,
+          "text": "Train",
+          "tone": "base"
+        }
+      ]
+    },
+    {
+      "label": "同步分离 · 生成池",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "text": "Step1 Rollout",
+          "tone": "base"
+        },
+        {
+          "start": 5.5,
+          "end": 9.2,
+          "text": "等待 Train 空闲",
+          "tone": "base",
+          "dashed": true
+        },
+        {
+          "start": 9.2,
+          "end": 12.0,
+          "text": "Step2 Rollout",
+          "tone": "base"
+        }
+      ]
+    },
+    {
+      "label": "同步分离 · 训练池",
+      "spans": [
+        {
+          "start": 0,
+          "end": 5.5,
+          "text": "等待 Rollout 空闲",
+          "tone": "base",
+          "dashed": true
+        },
+        {
+          "start": 5.5,
+          "end": 9.2,
+          "text": "Step1 Train",
+          "tone": "base"
+        },
+        {
+          "start": 9.2,
+          "end": 12.0,
+          "text": "等待空闲",
+          "tone": "base",
+          "dashed": true
+        }
+      ]
+    },
+    {
+      "label": "异步分离 · 生成池",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4.3,
+          "text": "连续 Rollout B1",
+          "tone": "good",
+          "emph": true
+        },
+        {
+          "start": 4.3,
+          "end": 8.6,
+          "text": "连续 Rollout B2",
+          "tone": "good"
+        },
+        {
+          "start": 8.6,
+          "end": 12.0,
+          "text": "连续 Rollout B3",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "label": "异步分离 · 训练池",
+      "spans": [
+        {
+          "start": 0,
+          "end": 4.3,
+          "text": "预热/B0 Train",
+          "tone": "base",
+          "dashed": true
+        },
+        {
+          "start": 4.3,
+          "end": 8.0,
+          "text": "消费 B1 Train",
+          "tone": "contrast",
+          "emph": true
+        },
+        {
+          "start": 8.0,
+          "end": 8.6,
+          "text": "同步",
+          "tone": "main"
+        },
+        {
+          "start": 8.6,
+          "end": 12.0,
+          "text": "消费 B2 Train",
+          "tone": "contrast"
+        }
+      ]
+    }
+  ],
+  "legend": [
+    {
+      "label": "Rollout 连续生成",
+      "tone": "good"
+    },
+    {
+      "label": "Actor / Logprob 训练",
+      "tone": "contrast"
+    },
+    {
+      "label": "跨池空等气泡",
+      "tone": "base",
+      "style": "dashed"
+    }
+  ]
+}

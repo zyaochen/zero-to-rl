@@ -1,0 +1,16 @@
+{
+  "type": "line",
+  "title": "同步清尾期间单卡吞吐由 2153 骤降至 36.6，跌幅 59 倍",
+  "subtitle": "512 条轨迹在同步屏障下随时间推移的活跃并发数与单卡有效解码吞吐变化",
+  "source": "来源：sim_rollout_tail.py --scenario drain_bubble",
+  "x": {"title": "步内推进时刻（秒）", "labels": ["47s", "118s", "188s", "259s", "331s", "402s", "449s", "472s"]},
+  "y": {"title": "单卡解码吞吐（tok/s/GPU）", "min": 0, "max": 2400},
+  "series": [
+    {"name": "单卡解码吞吐（tok/s/GPU）", "values": [2152.9, 1152.9, 435.7, 249.9, 193.7, 163.1, 121.2, 36.6], "tone": "risk", "area": true, "labels": true}
+  ],
+  "notes": [
+    {"series": 0, "index": 0, "text": "128 槽满载"},
+    {"series": 0, "index": 2, "text": "仅剩 21 条活跃"},
+    {"series": 0, "index": 7, "text": "1 条长尾拖底"}
+  ]
+}

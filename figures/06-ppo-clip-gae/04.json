@@ -1,0 +1,61 @@
+{
+  "type": "line",
+  "title": "Schulman k3 保持无偏且标准差比 k1 降低六成以上",
+  "subtitle": "不同真实 KL 下三种估计器的蒙特卡洛标准差对比（N=8,000）：k1 噪声最大且可为负",
+  "source": "来源：06-ppo-clip-gae/sim_ppo.py --scenario kl-ctrl",
+  "x": {
+    "title": "真实 KL 散度",
+    "labels": [
+      "0.005",
+      "0.031",
+      "0.125",
+      "0.320"
+    ]
+  },
+  "y": {
+    "title": "估计器样本标准差",
+    "min": 0.0,
+    "max": 0.85
+  },
+  "series": [
+    {
+      "name": "k1 (-log rho)",
+      "values": [
+        0.0999,
+        0.2485,
+        0.4998,
+        0.7988
+      ],
+      "tone": "risk",
+      "labels": true
+    },
+    {
+      "name": "k3 ((rho-1)-log rho)",
+      "values": [
+        0.0071,
+        0.0428,
+        0.1806,
+        0.5776
+      ],
+      "tone": "good",
+      "labels": true
+    },
+    {
+      "name": "k2 (0.5*(log rho)^2)",
+      "values": [
+        0.007,
+        0.0433,
+        0.1841,
+        0.5276
+      ],
+      "tone": "main"
+    }
+  ],
+  "notes": [
+    {
+      "series": 1,
+      "index": 2,
+      "text": "无偏且恒非负"
+    }
+  ]
+}

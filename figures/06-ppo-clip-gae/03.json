@@ -1,0 +1,44 @@
+{
+  "type": "bars",
+  "title": "长链下折扣因子 0.99 会让 GAE 误差激增至 0.64",
+  "subtitle": "H=512 终端奖励场景总 MSE 对比：gamma=1.0 叠 lambda=0.80 到 0.95 落入最优甜点区",
+  "source": "来源：06-ppo-clip-gae/sim_ppo.py --scenario gae",
+  "rows": [
+    {
+      "label": "gamma=1.00, lambda=0.80",
+      "value": 0.0756,
+      "tone": "good",
+      "note": "低方差低偏差"
+    },
+    {
+      "label": "gamma=1.00, lambda=0.95",
+      "value": 0.0956,
+      "tone": "good",
+      "note": "LLM PPO 常用默认"
+    },
+    {
+      "label": "gamma=1.00, lambda=0.00 (TD)",
+      "value": 0.1866,
+      "tone": "main",
+      "note": "强依赖 Critic 精度"
+    },
+    {
+      "label": "gamma=1.00, lambda=0.99",
+      "value": 0.2256,
+      "tone": "contrast",
+      "note": "长链信用保留 0.59%"
+    },
+    {
+      "label": "gamma=0.99, lambda=0.95",
+      "value": 0.6395,
+      "tone": "risk",
+      "note": "折扣偏差击穿长链"
+    },
+    {
+      "label": "gamma=1.00, lambda=1.00 (MC)",
+      "value": 0.9025,
+      "tone": "risk",
+      "note": "零偏差但方差 0.90"
+    }
+  ]
+}

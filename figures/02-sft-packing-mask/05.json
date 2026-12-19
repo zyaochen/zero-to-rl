@@ -1,0 +1,51 @@
+{
+  "type": "table",
+  "title": "多轮对话标签掩码四条红线：漏留 EOS 与错位截断最致命",
+  "subtitle": "PyTorch CrossEntropyLoss 默认 ignore_index=-100；所有非监督词元必须显式屏蔽",
+  "source": "来源：RL-02 多轮 SFT 标签掩码规范整理",
+  "columns": [
+    "对话片段",
+    "labels 取值",
+    "是否计入 Loss",
+    "常见实现失误",
+    "线上故障表现"
+  ],
+  "rows": [
+    [
+      "System 提示词",
+      "-100",
+      "否",
+      "未屏蔽系统前缀",
+      "模型过拟合固定模板"
+    ],
+    [
+      "User 提问轮",
+      "-100",
+      "否",
+      "仅屏蔽首轮，漏遮后续 User",
+      "模型学着自己替用户发问"
+    ],
+    [
+      "Assistant 正文",
+      "真实 token_id",
+      { "text": "是", "tone": "good" },
+      "拼接边界未重置 position_ids",
+      "长序列位置编码失真"
+    ],
+    [
+      "回复结尾 EOS",
+      "真实 EOS_id",
+      { "text": "必须保留", "tone": "good" },
+      { "text": "把 <|im_end|> 一并置 -100", "tone": "risk" },
+      { "text": "推理无限复读无法停机", "tone": "risk" }
+    ],
+    [
+      "装箱尾段 Pad",
+      "-100",
+      "否",
+      "Pad 复用 EOS 且未置 -100",
+      "模型过早输出结束符截断"
+    ]
+  ],
+  "highlight_row": 3
+}

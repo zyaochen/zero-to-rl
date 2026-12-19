@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 580" width="1200" height="580">
+<rect x="0" y="0" width="1200" height="580" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">后训练系统由四层协同，控制面决定 Rollout 与训练利用率</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">括号内数字为对应章节；右侧为贯通全链路的稳定与成本账本</text>
+<rect x="40" y="128" width="948" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#245BDB" font-weight="bold">算法与目标</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">04–07</text>
+<rect x="196" y="144" width="250.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="321.3" y="167" font-size="14" fill="#1F2329" text-anchor="middle">偏好与 DPO</text>
+<text x="321.3" y="187" font-size="12" fill="#646A73" text-anchor="middle">RL-04</text>
+<rect x="458.7" y="144" width="250.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="584" y="167" font-size="14" fill="#1F2329" text-anchor="middle">奖励与 RLVR</text>
+<text x="584" y="187" font-size="12" fill="#646A73" text-anchor="middle">RL-05</text>
+<rect x="721.3" y="144" width="250.7" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="846.7" y="167" font-size="14" fill="#1F2329" text-anchor="middle">PPO / GRPO / DAPO</text>
+<text x="846.7" y="187" font-size="12" fill="#646A73" text-anchor="middle">RL-06·07</text>
+<rect x="40" y="228" width="948" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="268.8" font-size="18" fill="#646A73" font-weight="bold">编排与同步</text>
+<text x="60" y="290.2" font-size="12" fill="#646A73">08–12</text>
+<rect x="196" y="244" width="185" height="56" rx="8" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="layer-chip"/>
+<text x="288.5" y="267" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">异构控制面</text>
+<text x="288.5" y="287" font-size="12" fill="#646A73" text-anchor="middle">RL-08</text>
+<rect x="393" y="244" width="185" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="485.5" y="267" font-size="14" fill="#1F2329" text-anchor="middle">共置与分离</text>
+<text x="485.5" y="287" font-size="12" fill="#646A73" text-anchor="middle">RL-09</text>
+<rect x="590" y="244" width="185" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="682.5" y="267" font-size="14" fill="#1F2329" text-anchor="middle">NCCL 权重同步</text>
+<text x="682.5" y="287" font-size="12" fill="#646A73" text-anchor="middle">RL-10</text>
+<rect x="787" y="244" width="185" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="879.5" y="267" font-size="14" fill="#1F2329" text-anchor="middle">长尾与异步流</text>
+<text x="879.5" y="287" font-size="12" fill="#646A73" text-anchor="middle">RL-11·12</text>
+<rect x="40" y="328" width="948" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="368.8" font-size="18" fill="#646A73" font-weight="bold">并行与算力</text>
+<text x="60" y="390.2" font-size="12" fill="#646A73">01–03·13</text>
+<rect x="196" y="344" width="250.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="321.3" y="367" font-size="14" fill="#1F2329" text-anchor="middle">SFT 打包与 LoRA</text>
+<text x="321.3" y="387" font-size="12" fill="#646A73" text-anchor="middle">RL-01–03</text>
+<rect x="458.7" y="344" width="250.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="584" y="367" font-size="14" fill="#1F2329" text-anchor="middle">FSDP2 / Megatron</text>
+<text x="584" y="387" font-size="12" fill="#646A73" text-anchor="middle">RL-13</text>
+<rect x="721.3" y="344" width="250.7" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="846.7" y="367" font-size="14" fill="#1F2329" text-anchor="middle">vLLM / SGLang 引擎</text>
+<text x="846.7" y="387" font-size="12" fill="#646A73" text-anchor="middle">Rollout</text>
+<rect x="40" y="428" width="948" height="88" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="468.8" font-size="18" fill="#646A73" font-weight="bold">环境与沙箱</text>
+<text x="60" y="490.2" font-size="12" fill="#646A73">14–15</text>
+<rect x="196" y="444" width="382" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="387" y="467" font-size="14" fill="#1F2329" text-anchor="middle">沙箱并发池</text>
+<text x="387" y="487" font-size="12" fill="#646A73" text-anchor="middle">RL-14</text>
+<rect x="590" y="444" width="382" height="56" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="781" y="467" font-size="14" fill="#1F2329" text-anchor="middle">多轮工具轨迹</text>
+<text x="781" y="487" font-size="12" fill="#646A73" text-anchor="middle">RL-15</text>
+<rect x="1000" y="128" width="160" height="388" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="side"/>
+<text x="1080" y="162" font-size="18" fill="#2EA121" font-weight="bold" text-anchor="middle">稳定与成本</text>
+<rect x="1016" y="184" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="1080" y="211" font-size="14" fill="#1F2329" text-anchor="middle">坍塌止损 (16)</text>
+<rect x="1016" y="238" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="1080" y="265" font-size="14" fill="#1F2329" text-anchor="middle">集群算账 (17)</text>
+<rect x="1016" y="292" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1"/>
+<text x="1080" y="319" font-size="14" fill="#1F2329" text-anchor="middle">排障交付 (18)</text>
+<text x="40" y="556" font-size="12" fill="#646A73" data-role="source">来源：zero-to-rl 架构分工</text>
+</svg>

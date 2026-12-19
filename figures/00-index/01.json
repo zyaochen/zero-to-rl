@@ -1,0 +1,55 @@
+{
+  "type": "flow",
+  "title": "十八章分四阶段，从单卡显存账走向五百卡 RL 集群",
+  "subtitle": "每阶段自带 CPU 模拟器与单测，前一段账本是后一段排布的输入",
+  "source": "来源：zero-to-rl 全书路线规划",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "基础（01–03）",
+      "lines": [
+        "后训练全景显存账",
+        "SFT 打包与掩码",
+        "LoRA 与 QLoRA"
+      ],
+      "metric": "3 章",
+      "tone": "base"
+    },
+    {
+      "title": "算法（04–07）",
+      "lines": [
+        "DPO / IPO / SimPO",
+        "RM 与 RLVR 验证器",
+        "PPO 到 GRPO / DAPO"
+      ],
+      "metric": "4 章",
+      "tone": "main"
+    },
+    {
+      "title": "系统（08–13）",
+      "lines": [
+        "异构架构与共置分离",
+        "权重广播与长尾气泡",
+        "异步 RL 与混合并行"
+      ],
+      "metric": "6 章",
+      "tone": "contrast",
+      "emph": true
+    },
+    {
+      "title": "实战（14–18）",
+      "lines": [
+        "千并发沙箱与多轮轨迹",
+        "坍塌止损与集群成本",
+        "数值对齐与交付排障"
+      ],
+      "metric": "5 章",
+      "tone": "good"
+    }
+  ],
+  "labels": [
+    "先算账",
+    "拆算法",
+    "解系统"
+  ]
+}

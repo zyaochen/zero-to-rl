@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 524" width="1200" height="524">
+<rect x="0" y="0" width="1200" height="524" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">512 卡下 Driver 传张量耗时 62 秒，SPMD 元数据仅 0.3 秒</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">对数坐标（单位：秒/步）：把张量留在 GPU Worker 组内可提速 205.8 倍并避免 358 GiB 内存溢出</text>
+<rect x="140" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="158" y="141" font-size="13" fill="#646A73">Driver 经手张量</text>
+<rect x="289.1" y="130" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="307.1" y="141" font-size="13" fill="#646A73">SPMD 纯元数据 RPC</text>
+<text x="126" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">8 卡集群</text>
+<rect x="140" y="160" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="160" width="536.5" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="684.5" y="174.5" font-size="13" fill="#646A73">1.05 s</text>
+<rect x="140" y="184" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="184" width="242.4" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="390.4" y="198.5" font-size="13" fill="#646A73">0.054 s</text>
+<text x="126" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">32 卡集群</text>
+<rect x="140" y="224" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="224" width="668" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="816" y="238.5" font-size="13" fill="#646A73">3.96 s</text>
+<rect x="140" y="248" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="248" width="288.5" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="436.5" y="262.5" font-size="13" fill="#646A73">0.086 s</text>
+<text x="126" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">64 卡集群</text>
+<rect x="140" y="288" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="288" width="735.7" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="883.7" y="302.5" font-size="13" fill="#646A73">7.84 s</text>
+<rect x="140" y="312" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="312" width="312" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="460" y="326.5" font-size="13" fill="#646A73">0.109 s</text>
+<text x="126" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">256 卡集群</text>
+<rect x="140" y="352" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="352" width="872.3" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1020.3" y="366.5" font-size="13" fill="#646A73">31.13 s</text>
+<rect x="140" y="376" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="376" width="372.6" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="520.6" y="390.5" font-size="13" fill="#646A73">0.201 s</text>
+<text x="126" y="442.9" font-size="14" fill="#1F2329" text-anchor="end">512 卡集群</text>
+<rect x="140" y="416" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="416" width="940.9" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1088.9" y="430.5" font-size="13" fill="#646A73">62.19 s</text>
+<rect x="140" y="440" width="1020" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="140" y="440" width="413" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="561" y="454.5" font-size="13" fill="#646A73">0.302 s</text>
+<text x="40" y="500" font-size="12" fill="#646A73" data-role="source">来源：08-hybrid-engine-arch/sim_arch.py --scenario control-plane</text>
+</svg>

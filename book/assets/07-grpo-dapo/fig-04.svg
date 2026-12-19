@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Clip-Higher 把 200 步策略熵稳在 0.45 并提效 7.1 点</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">放宽上界至 0.28 让低概率探索词获得上升空间，避免对称 0.20 导致的早熟熵坍塌</text>
+<text x="40" y="140" font-size="12" fill="#646A73">熵值 / Pass@1（0 到 1 标度）</text>
+<line x1="76.2" y1="452" x2="848.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="66.2" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="76.2" y1="392" x2="848.1" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="396" font-size="12" fill="#646A73" text-anchor="end">0.2</text>
+<line x1="76.2" y1="332" x2="848.1" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="336" font-size="12" fill="#646A73" text-anchor="end">0.4</text>
+<line x1="76.2" y1="272" x2="848.1" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="276" font-size="12" fill="#646A73" text-anchor="end">0.6</text>
+<line x1="76.2" y1="212" x2="848.1" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="216" font-size="12" fill="#646A73" text-anchor="end">0.8</text>
+<line x1="76.2" y1="152" x2="848.1" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="66.2" y="156" font-size="12" fill="#646A73" text-anchor="end">1</text>
+<text x="76.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<text x="230.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">25</text>
+<text x="385" y="474" font-size="12" fill="#646A73" text-anchor="middle">50</text>
+<text x="539.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<text x="693.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">150</text>
+<text x="848.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">200</text>
+<text x="462.1" y="498" font-size="12" fill="#646A73" text-anchor="middle">训练步数（Step）</text>
+<polyline points="76.2,182 230.6,213.5 385,239.3 539.3,277.1 693.7,302 848.1,318.2" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="76.2" cy="182" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="230.6" cy="213.5" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="385" cy="239.3" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="539.3" cy="277.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="693.7" cy="302" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="848.1" cy="318.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="76.2,182 230.6,292.4 385,353.3 539.3,405.2 693.7,421.1 848.1,425.9" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="76.2" cy="182" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="230.6" cy="292.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="385" cy="353.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="539.3" cy="405.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="693.7" cy="421.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="848.1" cy="425.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="76.2,380 230.6,351.8 385,331.7 539.3,307.1 693.7,294.5 848.1,287.9" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="76.2" cy="380" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="230.6" cy="351.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="385" cy="331.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="539.3" cy="307.1" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="693.7" cy="294.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="848.1" cy="287.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="76.2,380 230.6,350.9 385,333.5 539.3,317 693.7,311.3 848.1,309.2" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="76.2" cy="380" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="230.6" cy="350.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="385" cy="333.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="539.3" cy="317" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="693.7" cy="311.3" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="848.1" cy="309.2" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="860.1" y="292.4" font-size="13" fill="#2EA121" font-weight="bold">Pass@1（Clip-Higher 0.28）</text>
+<text x="860.1" y="313.7" font-size="13" fill="#D46B08" font-weight="bold">Pass@1（对称裁剪 0.20）</text>
+<text x="860.1" y="333.7" font-size="13" fill="#245BDB" font-weight="bold">策略熵（Clip-Higher 0.28）</text>
+<text x="860.1" y="430.4" font-size="13" fill="#D83931" font-weight="bold">策略熵（对称裁剪 0.20）</text>
+<text x="840.1" y="277.9" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">54.7% (+7.1pp)</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：07-grpo-dapo/sim_grpo.py --scenario clip-higher</text>
+</svg>

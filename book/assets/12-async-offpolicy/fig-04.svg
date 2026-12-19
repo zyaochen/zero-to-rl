@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">滞后 4 步时序列级有效样本量跌至 0.21，词元级仍保 0.91</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">L=2048、单步单词元 KL=1.5e-3 下策略滞后步数 tau 与 Kish 有效样本量比例对比</text>
+<text x="40" y="140" font-size="12" fill="#646A73">有效样本量比例（ESS/N）</text>
+<line x1="83.4" y1="452" x2="1009.2" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="73.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="83.4" y1="392" x2="1009.2" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="396" font-size="12" fill="#646A73" text-anchor="end">0.25</text>
+<line x1="83.4" y1="332" x2="1009.2" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="336" font-size="12" fill="#646A73" text-anchor="end">0.5</text>
+<line x1="83.4" y1="272" x2="1009.2" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="276" font-size="12" fill="#646A73" text-anchor="end">0.75</text>
+<line x1="83.4" y1="212" x2="1009.2" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="216" font-size="12" fill="#646A73" text-anchor="end">1</text>
+<line x1="83.4" y1="152" x2="1009.2" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="156" font-size="12" fill="#646A73" text-anchor="end">1.25</text>
+<text x="83.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<text x="268.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="453.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<text x="638.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<text x="824" y="474" font-size="12" fill="#646A73" text-anchor="middle">8</text>
+<text x="1009.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">16</text>
+<text x="546.3" y="498" font-size="12" fill="#646A73" text-anchor="middle">策略滞后步数（tau）</text>
+<polyline points="83.4,212 268.6,217.8 453.7,223 638.9,234.6 824,254.5 1009.2,289.3" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="83.4" cy="212" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="91.4" y="202" font-size="12" fill="#2EA121" font-weight="bold">1</text>
+<circle cx="268.6" cy="217.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="268.6" y="205.8" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.976</text>
+<circle cx="453.7" cy="223" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="453.7" y="211" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.954</text>
+<circle cx="638.9" cy="234.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="638.9" y="222.6" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.906</text>
+<circle cx="824" cy="254.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="824" y="242.5" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.823</text>
+<circle cx="1009.2" cy="289.3" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="83.4,212 268.6,296.7 453.7,338.7 638.9,401.6 824,431.8 1009.2,447.7" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="83.4" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="268.6" cy="296.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="268.6" y="318.7" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.647</text>
+<circle cx="453.7" cy="338.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="453.7" y="326.7" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.472</text>
+<circle cx="638.9" cy="401.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="638.9" y="423.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.21</text>
+<circle cx="824" cy="431.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="824" y="419.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.084</text>
+<circle cx="1009.2" cy="447.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="1021.2" y="290.3" font-size="13" fill="#2EA121" font-weight="bold">词元级重要性采样</text>
+<text x="1021.2" y="306.3" font-size="12" fill="#2EA121">0.678</text>
+<text x="1021.2" y="448.7" font-size="13" fill="#D83931" font-weight="bold">序列级重要性采样</text>
+<text x="1021.2" y="464.7" font-size="12" fill="#D83931">0.018</text>
+<text x="646.9" y="391.6" font-size="13" fill="#D83931" font-weight="bold">tau=4 序列级崩至 0.21</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_async_rl.py --scenario staleness_ess</text>
+</svg>

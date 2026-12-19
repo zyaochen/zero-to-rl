@@ -1,0 +1,15 @@
+{
+  "type": "bars",
+  "title": "64 卡按 40 比 24 拆分生成与训练，系统吞吐达同步 1.75 倍",
+  "subtitle": "Qwen3.8-27B 64 卡 H100 不同配比下的系统稳态吞吐（单位 seq/s，虚线为同步基线 3.00）",
+  "source": "来源：sim_async_rl.py --scenario split_balance",
+  "unit": " seq/s",
+  "ref": {"value": 3.00, "label": "同步基线 3.00 seq/s"},
+  "rows": [
+    {"label": "56R : 8T（训练瓶颈，0.79x）", "value": 2.36, "tone": "risk"},
+    {"label": "48R : 16T（训练偏紧，1.57x）", "value": 4.71, "tone": "main"},
+    {"label": "40R : 24T（供需平衡，1.75x）", "value": 5.23, "tone": "good"},
+    {"label": "32R : 32T（生成不足，1.40x）", "value": 4.18, "tone": "main"},
+    {"label": "24R : 40T（生成严重不足，1.05x）", "value": 3.14, "tone": "contrast"}
+  ]
+}

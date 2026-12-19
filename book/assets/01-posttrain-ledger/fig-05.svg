@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">GRPO 组大小 G 从 2 增至 32：步时翻 16 倍且采样稳占 78%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Qwen3.8-27B @ 8x H100（prompts=64，P=512，R=2048）；单卡并发达 16 条上限后波次线性增长</text>
+<text x="40" y="140" font-size="12" fill="#646A73">单步耗时（秒）</text>
+<line x1="90.6" y1="452" x2="968.7" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="80.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="90.6" y1="392" x2="968.7" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="396" font-size="12" fill="#646A73" text-anchor="end">500</text>
+<line x1="90.6" y1="332" x2="968.7" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="336" font-size="12" fill="#646A73" text-anchor="end">1,000</text>
+<line x1="90.6" y1="272" x2="968.7" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="276" font-size="12" fill="#646A73" text-anchor="end">1,500</text>
+<line x1="90.6" y1="212" x2="968.7" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="216" font-size="12" fill="#646A73" text-anchor="end">2,000</text>
+<line x1="90.6" y1="152" x2="968.7" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="80.6" y="156" font-size="12" fill="#646A73" text-anchor="end">2,500</text>
+<text x="90.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=1</text>
+<text x="266.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=2</text>
+<text x="441.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=4</text>
+<text x="617.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=8</text>
+<text x="793.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=16</text>
+<text x="968.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">G=32</text>
+<text x="529.7" y="498" font-size="12" fill="#646A73" text-anchor="middle">组采样大小 G（每题生成回复数）</text>
+<polyline points="90.6,438.5 266.3,436.1 441.9,420.3 617.5,388.7 793.1,325.4 968.7,199" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="90.6" cy="438.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="98.6" y="428.5" font-size="12" fill="#D83931" font-weight="bold">112.2</text>
+<circle cx="266.3" cy="436.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="266.3" y="424.1" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">132.3</text>
+<circle cx="441.9" cy="420.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="441.9" y="408.3" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">264.1</text>
+<circle cx="617.5" cy="388.7" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="609.5" y="378.7" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">527.6</text>
+<circle cx="793.1" cy="325.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="785.1" y="315.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="end">1054.6</text>
+<circle cx="968.7" cy="199" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="90.6,440.4 266.3,439.7 441.9,427.4 617.5,402.9 793.1,353.8 968.7,255.5" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="90.6" cy="440.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="266.3" cy="439.7" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="441.9" cy="427.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="617.5" cy="402.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="617.5" y="424.9" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">409.3</text>
+<circle cx="793.1" cy="353.8" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="793.1" y="375.8" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">818.6</text>
+<circle cx="968.7" cy="255.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="90.6,450.7 266.3,449.4 441.9,446.9 617.5,441.8 793.1,431.6 968.7,411.1" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="90.6" cy="450.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="266.3" cy="449.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="441.9" cy="446.9" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="617.5" cy="441.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="793.1" cy="431.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="793.1" y="419.6" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">170.4</text>
+<circle cx="968.7" cy="411.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="980.7" y="200" font-size="13" fill="#D83931" font-weight="bold">单步总耗时（s）</text>
+<text x="980.7" y="216" font-size="12" fill="#D83931">2108.7</text>
+<text x="980.7" y="256.5" font-size="13" fill="#D46B08" font-weight="bold">Decode 采样耗时（s）</text>
+<text x="980.7" y="272.5" font-size="12" fill="#D46B08">1637.2</text>
+<text x="980.7" y="412.1" font-size="13" fill="#245BDB" font-weight="bold">反向训练耗时（s）</text>
+<text x="980.7" y="428.1" font-size="12" fill="#245BDB">340.8</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_ledger.py --scenario step_time（GRPO Group-Size Sweep）</text>
+</svg>

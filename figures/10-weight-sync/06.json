@@ -1,0 +1,28 @@
+{
+  "type": "sequence",
+  "title": "分离式权重同步需严格按版本栅栏、分桶广播与刷缓存执行",
+  "subtitle": "控制面协调训练引擎与多副本推理引擎完成无撕裂热更新的交互时序",
+  "source": "来源：verl / OpenRLHF / SGLang 权重热更新协议整理",
+  "actors": [
+    {"name": "控制协调器", "sub": "Ray Driver", "tone": "base"},
+    {"name": "训练主节点", "sub": "Actor Rank 0", "tone": "main"},
+    {"name": "NCCL 广播组", "sub": "IB 通信域", "tone": "contrast"},
+    {"name": "推理引擎群", "sub": "vLLM / SGLang", "tone": "good"}
+  ],
+  "sections": [
+    {"at": 0, "label": "阶段一：排空与版本冻结"},
+    {"at": 3, "label": "阶段二：分桶聚合与树广播"},
+    {"at": 7, "label": "阶段三：刷缓存与恢复生成"}
+  ],
+  "messages": [
+    {"from": "控制协调器", "to": "推理引擎群", "text": "暂停接收新请求并排空当前步"},
+    {"from": "推理引擎群", "to": "控制协调器", "text": "确认推理队列静默", "reply": true},
+    {"from": "控制协调器", "to": "训练主节点", "text": "下发版本 v+1 同步指令"},
+    {"from": "训练主节点", "to": "训练主节点", "text": "逐桶聚合分片并转 BF16/FP8"},
+    {"from": "训练主节点", "to": "NCCL 广播组", "text": "发送第 k 桶参数张量与元数据"},
+    {"from": "NCCL 广播组", "to": "推理引擎群", "text": "多轨 IB 树形广播至各副本"},
+    {"from": "推理引擎群", "to": "推理引擎群", "text": "原地覆盖权重指针，零重载"},
+    {"from": "推理引擎群", "to": "推理引擎群", "text": "清空旧版前缀 KV 缓存"},
+    {"from": "推理引擎群", "to": "控制协调器", "text": "上报版本 v+1 就绪", "reply": true}
+  ]
+}

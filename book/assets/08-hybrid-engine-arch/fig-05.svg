@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">单步异步把气泡砍去四成且 ESS 保在 82%，滞后 4 步则腰斩</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">同步屏障 k=0 到深度异步 k=4 的双指标权衡：k=1 是吞吐翻倍与统计健康的最佳甜点</text>
+<text x="40" y="140" font-size="12" fill="#646A73">比例（%）</text>
+<line x1="79.6" y1="452" x2="985.5" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="985.5" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">25</text>
+<line x1="79.6" y1="332" x2="985.5" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">50</text>
+<line x1="79.6" y1="272" x2="985.5" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">75</text>
+<line x1="79.6" y1="212" x2="985.5" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<line x1="79.6" y1="152" x2="985.5" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">125</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">k=0 同步</text>
+<text x="381.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">k=1 单步</text>
+<text x="683.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">k=2 有界</text>
+<text x="985.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">k=4 深度</text>
+<text x="532.6" y="498" font-size="12" fill="#646A73" text-anchor="middle">最大策略滞后步数 k</text>
+<polyline points="79.6,212 381.6,254.7 683.5,287.1 985.5,339" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="212" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="202" font-size="12" fill="#2EA121" font-weight="bold">100%</text>
+<circle cx="381.6" cy="254.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="381.6" y="242.7" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">82.2%</text>
+<circle cx="683.5" cy="287.1" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="683.5" y="275.1" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">68.7%</text>
+<circle cx="985.5" cy="339" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,349.8 381.6,391.3 683.5,400.2 985.5,410.5" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="349.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="339.8" font-size="12" fill="#D83931" font-weight="bold">42.6%</text>
+<circle cx="381.6" cy="391.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="381.6" y="379.3" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">25.3%</text>
+<circle cx="683.5" cy="400.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="683.5" y="388.2" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">21.6%</text>
+<circle cx="985.5" cy="410.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="997.5" y="340" font-size="13" fill="#2EA121" font-weight="bold">有效样本比 ESS (%)</text>
+<text x="997.5" y="356" font-size="12" fill="#2EA121">47.1%</text>
+<text x="997.5" y="411.5" font-size="13" fill="#D83931" font-weight="bold">集群空闲气泡 (%)</text>
+<text x="997.5" y="427.5" font-size="12" fill="#D83931">17.3%</text>
+<text x="373.6" y="274.7" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">吞吐 6118 tok/s (+87%)</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：08-hybrid-engine-arch/sim_arch.py --scenario async-staleness</text>
+</svg>

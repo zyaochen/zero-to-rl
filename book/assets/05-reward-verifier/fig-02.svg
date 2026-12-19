@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">推理链拉长至 64 步时 ORM 信噪比跌至 0.125</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单步有效信号恒定时，终端 ORM 因中间噪声累积按 1/sqrt(K) 衰减，PRM 保持 6.1 倍优势</text>
+<text x="40" y="140" font-size="12" fill="#646A73">单步信用分配 SNR</text>
+<line x1="83.4" y1="452" x2="984.3" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="73.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="83.4" y1="392" x2="984.3" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="396" font-size="12" fill="#646A73" text-anchor="end">0.25</text>
+<line x1="83.4" y1="332" x2="984.3" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="336" font-size="12" fill="#646A73" text-anchor="end">0.5</text>
+<line x1="83.4" y1="272" x2="984.3" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="276" font-size="12" fill="#646A73" text-anchor="end">0.75</text>
+<line x1="83.4" y1="212" x2="984.3" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="216" font-size="12" fill="#646A73" text-anchor="end">1</text>
+<line x1="83.4" y1="152" x2="984.3" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.4" y="156" font-size="12" fill="#646A73" text-anchor="end">1.25</text>
+<text x="83.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="263.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<text x="443.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">8</text>
+<text x="623.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">16</text>
+<text x="804.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">32</text>
+<text x="984.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">64</text>
+<text x="533.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">推理链步数 K</text>
+<polyline points="83.4,212 263.6,236.5 443.8,246.3 623.9,254.7 804.1,262.2 984.3,269.1" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="83.4" cy="212" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="91.4" y="202" font-size="12" fill="#2EA121" font-weight="bold">1</text>
+<circle cx="263.6" cy="236.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="263.6" y="224.5" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.898</text>
+<circle cx="443.8" cy="246.3" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="443.8" y="234.3" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.857</text>
+<circle cx="623.9" cy="254.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="623.9" y="242.7" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.822</text>
+<circle cx="804.1" cy="262.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="804.1" y="250.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0.791</text>
+<circle cx="984.3" cy="269.1" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="83.4,212 263.6,332 443.8,367 623.9,392 804.1,409.5 984.3,422" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="83.4" cy="212" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="263.6" cy="332" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="263.6" y="354" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.5</text>
+<circle cx="443.8" cy="367" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="443.8" y="355" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.354</text>
+<circle cx="623.9" cy="392" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="623.9" y="380" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.25</text>
+<circle cx="804.1" cy="409.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="804.1" y="397.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">0.177</text>
+<circle cx="984.3" cy="422" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="996.3" y="270.1" font-size="13" fill="#2EA121" font-weight="bold">过程 PRM 信用 SNR</text>
+<text x="996.3" y="286.1" font-size="12" fill="#2EA121">0.762</text>
+<text x="996.3" y="423" font-size="13" fill="#D83931" font-weight="bold">终端 ORM 信用 SNR</text>
+<text x="996.3" y="439" font-size="12" fill="#D83931">0.125</text>
+<text x="976.3" y="289.1" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">64 步增益 6.10x</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：05-reward-verifier/sim_verifier.py --scenario bt-loss</text>
+</svg>

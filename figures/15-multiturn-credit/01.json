@@ -1,0 +1,17 @@
+{
+  "type": "flow",
+  "title": "多轮轨迹只在助手词元上回传梯度，环境输出全程掩码",
+  "subtitle": "将 6 轮 6,032 词元轨迹按角色打标，仅对占比 23.87% 的助手决策跨度开启 loss_mask=1",
+  "source": "来源：RL-15 多轮掩码数据流规范",
+  "numbered": true,
+  "per_row": 3,
+  "steps": [
+    {"title": "任务提示输入", "lines": ["512 词元上下文", "loss_mask = 0"], "tone": "base"},
+    {"title": "助手思考与调用", "lines": ["240 词元/轮", "loss_mask = 1"], "metric": "计算策略梯度", "tone": "main", "emph": true},
+    {"title": "沙箱执行输出", "lines": ["680 词元/轮日志", "loss_mask = 0"], "metric": "严格屏蔽梯度", "tone": "risk"},
+    {"title": "下一轮状态拼接", "lines": ["按原始 token_id 追加", "禁止重新分词"], "tone": "contrast"},
+    {"title": "终局或步骤验证", "lines": ["单测结果 + 过程分", "回填轮级优势"], "tone": "good"},
+    {"title": "按掩码汇总更新", "lines": ["仅 1,440 词元入损", "KL 稳定在 0.042"], "tone": "good", "emph": true}
+  ],
+  "labels": ["进入首轮", "触发工具", "观测回写", "循环至终局", "优势回传"]
+}

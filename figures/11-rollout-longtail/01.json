@@ -1,0 +1,36 @@
+{
+  "type": "timeline",
+  "title": "同步批次 96% 样本四成时间即完，最后 4% 拖出六成气泡",
+  "subtitle": "Qwen3.8-27B TP4 H100 跑 512 条重尾轨迹（最长 32k）的并发衰落过程",
+  "source": "来源：sim_rollout_tail.py --scenario drain_bubble",
+  "axis": {"min": 0, "max": 480, "ticks": [0, 100, 188, 300, 400, 472], "unit": "s"},
+  "legend": [
+    {"label": "满载连续批处理阶段", "tone": "good"},
+    {"label": "半载排空阶段", "tone": "contrast"},
+    {"label": "极低并发长尾空转", "tone": "risk"}
+  ],
+  "lanes": [
+    {
+      "label": "高并发段（128 槽）",
+      "spans": [
+        {"start": 0, "end": 118, "text": "前 86% 样本完成（1153-2153 tok/s/卡）", "tone": "good"}
+      ]
+    },
+    {
+      "label": "中度衰减（72->21）",
+      "spans": [
+        {"start": 118, "end": 188, "text": "完至 95.9%（降至 436）", "tone": "contrast"}
+      ]
+    },
+    {
+      "label": "长尾清零（21->1）",
+      "spans": [
+        {"start": 188, "end": 472, "text": "最后 4.1% 轨迹独占 284s，单卡跌至 36.6 tok/s", "tone": "risk", "emph": true}
+      ]
+    }
+  ],
+  "markers": [
+    {"at": 188, "label": "39.9% 时刻已完成 95.9%", "tone": "contrast"},
+    {"at": 472, "label": "总计 472.4s，气泡 69.2%", "tone": "risk"}
+  ]
+}

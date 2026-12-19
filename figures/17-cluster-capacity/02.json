@@ -1,0 +1,25 @@
+{
+  "type": "line",
+  "title": "异构分离配比失衡至 87% 推理卡时，集群空转气泡飙升至 82%",
+  "subtitle": "Llama-3-70B 在 128 张 H200 上扫描不同推理卡比例，对比共置混合引擎的步耗时与气泡率",
+  "source": "来源：17-cluster-capacity/sim_cluster_cost.py --scenario split",
+  "x": {
+    "title": "集群部署与推理卡占比",
+    "labels": ["共置 100%", "分离 37%", "分离 50%", "分离 62%", "分离 75%", "分离 87%"]
+  },
+  "y": {
+    "title": "单步耗时（秒）",
+    "min": 0,
+    "max": 660,
+    "unit": "s"
+  },
+  "series": [
+    {"name": "单步墙钟(s)", "values": [115.4, 129.3, 160.0, 211.3, 313.9, 621.7], "tone": "main", "labels": true},
+    {"name": "训练阶段(s)", "values": [76.9, 123.1, 153.9, 205.2, 307.8, 615.6], "tone": "risk", "labels": true},
+    {"name": "推理阶段(s)", "values": [37.1, 69.0, 56.2, 48.6, 43.5, 39.9], "tone": "good", "labels": true}
+  ],
+  "notes": [
+    {"series": 0, "index": 0, "text": "共置气泡仅 1.12%"},
+    {"series": 0, "index": 5, "text": "训练卡缩水拖垮整步"}
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "type": "line",
+  "title": "极端通过率下小组采样八成全同，G 扩至 16 压回 44%",
+  "subtitle": "二值 RLVR 下零梯度概率 P_zero = p^G + (1-p)^G；难题与易题对称导致大量无效梯度",
+  "source": "来源：07-grpo-dapo/sim_grpo.py --scenario group-var",
+  "x": {
+    "title": "组采样大小 G",
+    "labels": [
+      "G=4",
+      "G=8",
+      "G=16",
+      "G=32"
+    ]
+  },
+  "y": {
+    "title": "全对或全错零梯度率（%）",
+    "min": 0,
+    "max": 90,
+    "unit": "%"
+  },
+  "series": [
+    {
+      "name": "极端题 (p=0.05 / 0.95)",
+      "values": [
+        81.5,
+        66.3,
+        44.0,
+        19.4
+      ],
+      "tone": "risk",
+      "labels": true
+    },
+    {
+      "name": "偏难题 (p=0.20 / 0.80)",
+      "values": [
+        41.1,
+        16.8,
+        2.8,
+        0.1
+      ],
+      "tone": "contrast",
+      "labels": true
+    },
+    {
+      "name": "中等题 (p=0.50)",
+      "values": [
+        12.5,
+        0.8,
+        0.0,
+        0.0
+      ],
+      "tone": "good",
+      "labels": true
+    }
+  ]
+}

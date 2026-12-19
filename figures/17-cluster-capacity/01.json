@@ -1,0 +1,15 @@
+{
+  "type": "bars",
+  "title": "32 卡跑 35B-A3B MoE 单步仅 17.9 秒，比 27B 稠密快 5.4 倍",
+  "subtitle": "8 卡到 512 卡五档扩展阶梯下，单步 GRPO 墙钟耗时与千步运行总耗时对比",
+  "source": "来源：17-cluster-capacity/sim_cluster_cost.py --scenario ladder",
+  "unit": " s",
+  "rows": [
+    {"label": "8xH100 Qwen3-8B", "value": 31.9, "tone": "good", "note": "千步 8.9 小时 / $199"},
+    {"label": "32xH100 Qwen3.5-35B-A3B", "value": 17.9, "tone": "good", "note": "千步 5.0 小时 / $445"},
+    {"label": "32xH100 Qwen3.8-27B", "value": 96.2, "tone": "main", "note": "千步 26.7 小时 / $2,394"},
+    {"label": "128xH200 Llama-3-70B", "value": 115.4, "tone": "contrast", "note": "千步 32.0 小时 / $14,765"},
+    {"label": "512xH200 DeepSeek-V3", "value": 542.8, "tone": "risk", "note": "千步 150.8 小时 / $277,930"}
+  ],
+  "callout": {"label": "拐点", "text": "671B 超大 MoE 在 8k 推理长链下，Rollout 占单步 92.0%（499.3s / 542.8s），成为头号成本项。", "tone": "contrast"}
+}

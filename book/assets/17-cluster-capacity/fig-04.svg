@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 535" width="1200" height="535">
+<rect x="0" y="0" width="1200" height="535" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">512 卡推理 RL 全周期账单中，不稳定回滚税最高吃掉 21%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">512xH200 250 小时上线战役（提升 14 点 Pass@1）的五项全口径 TCO 拆解（标准运维 12% 回滚税）</text>
+<rect x="93.9" y="234.5" width="240" height="59" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="213.9" y="259.4" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">512 卡活动总账 $568,132</text>
+<text x="213.9" y="279.2" font-size="12" fill="#646A73" text-anchor="middle">每涨 +1% Pass@1 耗资 $40,581</text>
+<polyline points="333.9,264 413.9,264" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="413.9,157.5 413.9,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="413.9,157.5 493.9,157.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="493.9" y="128" width="240" height="59" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="node"/>
+<text x="613.9" y="152.9" font-size="14" fill="#1F2329" text-anchor="middle">GPU 训练与推理 $460,800</text>
+<text x="613.9" y="172.7" font-size="12" fill="#646A73" text-anchor="middle">占 81.1%（128k 卡时 x $3.6）</text>
+<polyline points="413.9,228.5 493.9,228.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="493.9" y="199" width="240" height="59" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="613.9" y="223.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">回滚与失败税 $57,312</text>
+<text x="613.9" y="243.7" font-size="12" fill="#646A73" text-anchor="middle">12% 税率；失稳 28% 时飙至 $133,728</text>
+<polyline points="413.9,370.5 493.9,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="493.9" y="341" width="240" height="59" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="613.9" y="365.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">评测与沙箱辅助 $50,020</text>
+<text x="613.9" y="385.7" font-size="12" fill="#646A73" text-anchor="middle">占 8.8% 隐性基础设施</text>
+<polyline points="733.9,370.5 813.9,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="813.9,299.5 813.9,441.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<polyline points="813.9,299.5 893.9,299.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="893.9" y="270" width="212.2" height="59" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="1000" y="294.9" font-size="14" fill="#1F2329" text-anchor="middle">独立评测集群 $18,720</text>
+<text x="1000" y="314.7" font-size="12" fill="#646A73" text-anchor="middle">32xH200 异步跟踪真分</text>
+<polyline points="813.9,370.5 893.9,370.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="893.9" y="341" width="212.2" height="59" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="1000" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">CPU 沙箱池 $16,800</text>
+<text x="1000" y="385.7" font-size="12" fill="#646A73" text-anchor="middle">16 台 128C 宿主机</text>
+<polyline points="813.9,441.5 893.9,441.5" fill="none" stroke="#C9CDD4" stroke-width="1.5"/>
+<rect x="893.9" y="412" width="212.2" height="59" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="node"/>
+<text x="1000" y="436.9" font-size="14" fill="#1F2329" text-anchor="middle">存储与网络 $14,500</text>
+<text x="1000" y="456.7" font-size="12" fill="#646A73" text-anchor="middle">200 份 671B 快照轮转</text>
+<text x="40" y="511" font-size="12" fill="#646A73" data-role="source">来源：17-cluster-capacity/sim_cluster_cost.py --scenario tco</text>
+</svg>

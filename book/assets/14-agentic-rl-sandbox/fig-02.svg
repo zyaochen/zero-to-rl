@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">预热池把六轮环境开销从 8.50 秒压到 0.10 秒</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Qwen3-8B 在单张 H100 上跑六轮编码任务（LLM 解码 15.72 秒 + 工具执行 10.80 秒）的沙箱附加耗时对比</text>
+<rect x="40" y="129.6" width="1120" height="46" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1" data-role="callout"/>
+<rect x="40" y="129.6" width="4" height="46" rx="2" fill="#3370FF"/>
+<text x="60" y="157.5" font-size="14" fill="#245BDB" font-weight="bold">结论：</text>
+<text x="114.4" y="157.5" font-size="14" fill="#1F2329">冷启动镜像拉取与重置吞掉 24% 轨迹墙钟，预热池让单卡有效吞吐提升 31.6%。</text>
+<text x="168.4" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">Docker 冷启动</text>
+<rect x="182.4" y="199.6" width="977.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="182.4" y="199.6" width="645" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="835.4" y="218.1" font-size="13" fill="#D83931" font-weight="bold">8.5 s</text>
+<text x="880.7" y="218.1" font-size="13" fill="#646A73">· GPU 忙时仅 44.88%，有效 877 tok/s</text>
+<text x="168.4" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">Kata 微虚机</text>
+<rect x="182.4" y="241.6" width="977.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="182.4" y="241.6" width="129" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="319.4" y="260.1" font-size="13" fill="#D46B08" font-weight="bold">1.7 s</text>
+<text x="364.7" y="260.1" font-size="13" fill="#646A73">· GPU 忙时 55.70%，有效 1089 tok/s</text>
+<text x="168.4" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">Firecracker 快照</text>
+<rect x="182.4" y="283.6" width="977.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="182.4" y="283.6" width="24.3" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="214.7" y="302.1" font-size="13" fill="#245BDB" font-weight="bold">0.32 s</text>
+<text x="269.9" y="302.1" font-size="13" fill="#646A73">· GPU 忙时 58.56%，有效 1145 tok/s</text>
+<text x="168.4" y="344.5" font-size="14" fill="#1F2329" text-anchor="end">预热隔离池</text>
+<rect x="182.4" y="325.6" width="977.6" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="182.4" y="325.6" width="7.7" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="198.2" y="344.1" font-size="13" fill="#2EA121" font-weight="bold">0.102 s</text>
+<text x="263.3" y="344.1" font-size="13" fill="#646A73">· GPU 忙时 59.04%，有效 1154 tok/s</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario coldstart</text>
+</svg>

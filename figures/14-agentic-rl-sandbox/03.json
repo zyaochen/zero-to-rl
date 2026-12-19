@@ -1,0 +1,24 @@
+{
+  "type": "line",
+  "title": "单轮超时 20 秒落在有效吞吐峰值，300 秒跌去八成",
+  "subtitle": "G=8 六轮重尾工具调用（含 4% 死循环尾）下，不同硬超时阈值对应的每分钟有效轨迹数与误杀率",
+  "source": "来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario timeout",
+  "x": {
+    "title": "单轮工具硬超时阈值（秒）",
+    "labels": ["10s", "20s", "30s", "60s", "120s", "300s"]
+  },
+  "y": {
+    "title": "数值（轨迹/分 或 %）",
+    "min": 0,
+    "max": 12
+  },
+  "series": [
+    {"name": "有效轨迹/分", "values": [4.27, 5.44, 5.08, 3.68, 2.30, 1.07], "tone": "main", "labels": true},
+    {"name": "正常慢任务误杀率(%)", "values": [10.49, 2.33, 0.80, 0.06, 0.00, 0.00], "tone": "risk"}
+  ],
+  "notes": [
+    {"series": 0, "index": 1, "text": "20s 峰值 5.44 条/分"},
+    {"series": 1, "index": 0, "text": "10s 误杀 10.49%"},
+    {"series": 0, "index": 5, "text": "300s 跌至 1.07 条/分"}
+  ]
+}

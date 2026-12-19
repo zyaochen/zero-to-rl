@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 474" width="1200" height="474">
+<rect x="0" y="0" width="1200" height="474" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">千并发环境池需 12 台 CPU 节点，成本占全集群 22%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">基于 Firecracker 快照与 128 核 512 GiB 宿主机（4.20 美元/时），按每张 H100 驱动 16 并发核算</text>
+<rect x="40" y="128" width="1120" height="46" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1" data-role="callout"/>
+<rect x="40" y="128" width="4" height="46" rx="2" fill="#FF8800"/>
+<text x="60" y="155.9" font-size="14" fill="#D46B08" font-weight="bold">容量账：</text>
+<text x="131.2" y="155.9" font-size="14" fill="#1F2329">1024 并发需预留 1480 vCPU、1850 GiB 内存与 75,776 IOPS，按 2.5 倍突发峰值配置 160 个预热槽。</text>
+<rect x="40" y="198" width="1120" height="212" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="199" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="230" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="326" width="1118" height="42" fill="#F0F4FF"/>
+<line x1="40" y1="242" x2="1160" y2="242" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="284" x2="1159" y2="284" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="326" x2="1159" y2="326" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="368" x2="1159" y2="368" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="326" x2="1159" y2="326" stroke="#82A7FC" stroke-width="1"/>
+<line x1="41" y1="368" x2="1159" y2="368" stroke="#82A7FC" stroke-width="1"/>
+<rect x="40" y="198" width="1120" height="212" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="225" font-size="14" fill="#1F2329" font-weight="bold">并发规模</text>
+<text x="309.5" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">预热备池</text>
+<text x="479.5" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">总实例数</text>
+<text x="582.6" y="225" font-size="14" fill="#1F2329" font-weight="bold">128C 节点</text>
+<text x="768.5" y="225" font-size="14" fill="#1F2329" font-weight="bold">CPU 成本/时</text>
+<text x="1058.2" y="225" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">环境成本占比</text>
+<text x="58" y="267.9" font-size="14" fill="#1F2329">256 并发</text>
+<text x="309.5" y="267.9" font-size="14" fill="#1F2329" text-anchor="middle">40</text>
+<text x="479.5" y="267.9" font-size="14" fill="#1F2329" text-anchor="middle">296</text>
+<text x="582.6" y="267.9" font-size="14" fill="#1F2329">3 台</text>
+<text x="768.5" y="267.9" font-size="14" fill="#1F2329">$12.60</text>
+<text x="1058.2" y="267.9" font-size="14" fill="#1F2329" text-anchor="middle">21.95%</text>
+<text x="58" y="309.9" font-size="14" fill="#1F2329">512 并发</text>
+<text x="309.5" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">80</text>
+<text x="479.5" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">592</text>
+<text x="582.6" y="309.9" font-size="14" fill="#1F2329">6 台</text>
+<text x="768.5" y="309.9" font-size="14" fill="#1F2329">$25.20</text>
+<text x="1058.2" y="309.9" font-size="14" fill="#1F2329" text-anchor="middle">21.95%</text>
+<text x="58" y="351.9" font-size="14" fill="#245BDB" font-weight="bold">1024 并发</text>
+<text x="309.5" y="351.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">160</text>
+<text x="479.5" y="351.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">1184</text>
+<text x="582.6" y="351.9" font-size="14" fill="#245BDB" font-weight="bold">12 台</text>
+<text x="768.5" y="351.9" font-size="14" fill="#245BDB" font-weight="bold">$50.40</text>
+<text x="1058.2" y="351.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">21.95%</text>
+<text x="58" y="393.9" font-size="14" fill="#1F2329">2048 并发</text>
+<text x="309.5" y="393.9" font-size="14" fill="#1F2329" text-anchor="middle">320</text>
+<text x="479.5" y="393.9" font-size="14" fill="#1F2329" text-anchor="middle">2368</text>
+<text x="582.6" y="393.9" font-size="14" fill="#1F2329">24 台</text>
+<text x="768.5" y="393.9" font-size="14" fill="#1F2329">$100.80</text>
+<text x="1058.2" y="393.9" font-size="14" fill="#1F2329" text-anchor="middle">21.95%</text>
+<text x="40" y="450" font-size="12" fill="#646A73" data-role="source">来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario pool</text>
+</svg>

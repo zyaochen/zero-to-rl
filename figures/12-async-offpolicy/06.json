@@ -1,0 +1,16 @@
+{
+  "type": "line",
+  "title": "有效吞吐在滞后上限 2 步触顶（1.37x），放任至 16 步反跌",
+  "subtitle": "40R:24T 配比下原始样本吞吐与乘以 ESS 后的有效学习吞吐随滞后上限 tau_max 变化",
+  "source": "来源：sim_async_rl.py --scenario staleness_control",
+  "x": {"title": "允许最大滞后步数（tau_max）", "labels": ["0(同步)", "1", "2", "4", "8", "16"]},
+  "y": {"title": "吞吐量（seq/s）", "min": 1.5, "max": 5.5},
+  "series": [
+    {"name": "原始吞吐（seq/s）", "values": [3.00, 4.20, 4.56, 4.84, 5.01, 5.12], "tone": "main", "labels": true},
+    {"name": "有效吞吐（Raw × ESS）", "values": [3.00, 3.98, 4.09, 3.89, 3.24, 2.14], "tone": "good", "labels": true}
+  ],
+  "notes": [
+    {"series": 1, "index": 2, "text": "tau_max=2 触顶 4.09（1.37x）"},
+    {"series": 1, "index": 5, "text": "tau_max=16 跌至同步 0.71x"}
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "type": "layers",
+  "title": "四层隔离防线阻断逃逸、句柄泄漏与僵尸进程堆积",
+  "subtitle": "面向不可信生成代码执行的生产级沙箱纵深防御栈，每层对应独立硬配额与熔断阈值",
+  "source": "来源：RL-14 沙箱安全与稳定性工程清单",
+  "arrows": true,
+  "layers": [
+    {
+      "name": "L4 调度与配额层",
+      "note": "控制面防洪",
+      "tone": "main",
+      "items": [
+        {"label": "单轮 20s 硬超时", "sub": "防死循环锁死槽位"},
+        {"label": "租户并发上限", "sub": "隔离异常提示洪峰"},
+        {"label": "最大 VM 存活 TTL", "sub": "到期强制销毁重建"}
+      ]
+    },
+    {
+      "name": "L3 运行时与快照层",
+      "note": "内核级边界",
+      "tone": "good",
+      "items": [
+        {"label": "KVM 微虚机快照", "sub": "独立 Guest 内核"},
+        {"label": "只读根文件系统", "sub": "写操作限 tmpfs 覆盖层"},
+        {"label": "无特权 Seccomp 过滤", "sub": "阻断危险系统调用"}
+      ]
+    },
+    {
+      "name": "L2 cgroup v2 资源层",
+      "note": "防邻里噪声",
+      "tone": "contrast",
+      "items": [
+        {"label": "pids.max 进程上限", "sub": "阻断 Fork 炸弹"},
+        {"label": "memory.max 硬顶", "sub": "单容器 OOM 不伤宿主机"},
+        {"label": "io.max 带宽限制", "sub": "防止日志刷爆磁盘"}
+      ]
+    },
+    {
+      "name": "L1 宿主机与网络层",
+      "note": "零出网默认",
+      "tone": "risk",
+      "items": [
+        {"label": "默认禁外网出站", "sub": "仅白名单本地代理"},
+        {"label": "独立回收守护进程", "sub": "清理孤儿进程与挂载"},
+        {"label": "镜像校验与只读缓存", "sub": "杜绝跨轨迹状态污染"}
+      ]
+    }
+  ],
+  "side": {
+    "title": "持续观测指标",
+    "tone": "base",
+    "items": ["僵尸进程率 < 0.1%", "热池命中率 > 98%", "冷启动 P99 < 150ms", "FD 句柄零增长"]
+  }
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 707" width="1200" height="707">
+<rect x="0" y="0" width="1200" height="707" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">透传原始 token_id 加词元级 TIS 阻断双引擎数值漂移</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">从 Rollout 生成到 Trainer 反传的四方协作时序，关键在于杜绝二次分词并核对权重版本号</text>
+<line x1="180" y1="186" x2="180" y2="643" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="80" y="128" width="200" height="58" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="actor"/>
+<text x="180" y="153" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">Rollout 引擎</text>
+<text x="180" y="172" font-size="12" fill="#646A73" text-anchor="middle">FP8/BF16 解码</text>
+<line x1="460" y1="186" x2="460" y2="643" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="360" y="128" width="200" height="58" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="actor"/>
+<text x="460" y="153" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">轨迹缓冲池</text>
+<text x="460" y="172" font-size="12" fill="#646A73" text-anchor="middle">原始 token_id</text>
+<line x1="740" y1="186" x2="740" y2="643" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="640" y="128" width="200" height="58" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="actor"/>
+<text x="740" y="153" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">Trainer 引擎</text>
+<text x="740" y="172" font-size="12" fill="#646A73" text-anchor="middle">BF16/FP32 反传</text>
+<line x1="1020" y1="186" x2="1020" y2="643" stroke="#C9CDD4" stroke-width="1.5" stroke-dasharray="6 4"/>
+<rect x="920" y="128" width="200" height="58" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="actor"/>
+<text x="1020" y="153" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">门禁审计器</text>
+<text x="1020" y="172" font-size="12" fill="#646A73" text-anchor="middle">版本与漂移校验</text>
+<rect x="40" y="204" width="174.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="127.3" y="220.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">阶段一：采样与防篡改打包</text>
+<line x1="222.6" y1="216" x2="1160" y2="216" stroke="#EFF0F1" stroke-width="1"/>
+<text x="190" y="254.6" font-size="13" fill="#1F2329">写入 raw token_ids + old_logp +</text>
+<text x="190" y="274.6" font-size="13" fill="#1F2329">version</text>
+<polyline points="180,283 448,283" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="448,277 458,283 448,289" fill="#8F959E"/>
+<text x="470" y="315.6" font-size="13" fill="#1F2329">校验 loss_mask 与 weight_version</text>
+<text x="470" y="335.6" font-size="13" fill="#1F2329">一致</text>
+<polyline points="460,344 1008,344" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1008,338 1018,344 1008,350" fill="#8F959E"/>
+<text x="1010" y="376.6" font-size="13" fill="#1F2329" text-anchor="end">放行合规微批</text>
+<polyline points="1020,385 472,385" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="472,379 462,385 472,391" fill="#8F959E"/>
+<text x="470" y="417.6" font-size="13" fill="#1F2329">零重分词直传 token_ids</text>
+<polyline points="460,426 728,426" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="728,420 738,426 728,432" fill="#8F959E"/>
+<rect x="40" y="442" width="214.7" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="147.4" y="458.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">阶段二：重算对数概率与 TIS 纠偏</text>
+<line x1="262.7" y1="454" x2="1160" y2="454" stroke="#EFF0F1" stroke-width="1"/>
+<text x="750" y="492.6" font-size="13" fill="#1F2329">FP32 重算 log_softmax 并求</text>
+<text x="750" y="512.5" font-size="13" fill="#1F2329">delta_logp</text>
+<polyline points="740,521 766,521 766,539 754,539" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="754,533 744,539 754,545" fill="#8F959E"/>
+<text x="750" y="579.5" font-size="13" fill="#1F2329">上报 P99 |delta_logp| 与 IS 比值</text>
+<polyline points="740,588 1008,588" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="1008,582 1018,588 1008,594" fill="#8F959E"/>
+<text x="1010" y="620.5" font-size="13" fill="#1F2329" text-anchor="end">施加词元级 TIS (cap=2.0) 后更新</text>
+<polyline points="1020,629 752,629" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="752,623 742,629 752,635" fill="#8F959E"/>
+<text x="40" y="683" font-size="12" fill="#646A73" data-role="source">来源：RL-18 双引擎数值对齐协议</text>
+</svg>

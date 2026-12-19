@@ -1,0 +1,16 @@
+{
+  "type": "bars",
+  "title": "漏掉环境输出掩码会让梯度信噪比从 13.32 跌到 0.03",
+  "subtitle": "6 轮共 6,032 词元轨迹（含 4,080 词元环境日志）在不同掩码策略下的梯度信噪比与评测通过率",
+  "source": "来源：15-multiturn-credit/sim_multiturn_credit.py --scenario masking",
+  "series": [
+    {"name": "评测 Pass@1 (%)", "tone": "main"},
+    {"name": "梯度信噪比 SNR", "tone": "good"}
+  ],
+  "rows": [
+    {"label": "完全无掩码 (100% 入损)", "values": [29.60, 0.03]},
+    {"label": "仅掩提示词 (91.5% 入损)", "values": [33.80, 0.03]},
+    {"label": "严格助手掩码 (23.9% 入损)", "values": [58.40, 13.32]}
+  ],
+  "callout": {"label": "结论", "text": "未屏蔽环境输出会导致模型去拟合不可控报错日志，100 步 KL 暴涨至 0.437，评测掉点 28.8 个百分点。", "tone": "risk"}
+}

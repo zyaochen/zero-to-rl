@@ -1,0 +1,38 @@
+{
+  "type": "graph",
+  "title": "异步 RL 用缓冲队列解耦双池，靠滞后门控回压保稳定",
+  "subtitle": "生成池、验证器、版本化经验缓冲与训练池构成的异步生产者消费者闭环",
+  "source": "来源：AReal / StreamRL / PipelineRL 系统架构整理",
+  "stages": [
+    {
+      "name": "生成池",
+      "nodes": [
+        {"id": "rollout", "title": "推理引擎群", "sub": "40 卡持续采样", "tone": "main", "emph": true},
+        {"id": "verifier", "title": "异步验证器", "sub": "规则与沙盒打分", "tone": "base"}
+      ]
+    },
+    {
+      "name": "缓冲与准入",
+      "nodes": [
+        {"id": "buffer", "title": "版本经验队列", "sub": "记录策略版本 v", "tone": "contrast", "emph": true},
+        {"id": "gate", "title": "滞后准入门控", "sub": "限制 tau <= 2", "tone": "risk"}
+      ]
+    },
+    {
+      "name": "训练池",
+      "nodes": [
+        {"id": "trainer", "title": "Actor 训练群", "sub": "24 卡持续消费", "tone": "good", "emph": true},
+        {"id": "is_corr", "title": "重要性采样修正", "sub": "Clip + V-trace", "tone": "good"}
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "rollout", "to": "verifier", "label": "轨迹"},
+    {"from": "verifier", "to": "buffer"},
+    {"from": "buffer", "to": "gate", "label": "检版本"},
+    {"from": "gate", "to": "trainer", "tone": "good", "weight": "heavy"},
+    {"from": "trainer", "to": "is_corr", "label": "算权重"},
+    {"from": "trainer", "to": "rollout", "label": "权重广播", "dashed": true, "tone": "main"},
+    {"from": "gate", "to": "rollout", "label": "回压限速", "dashed": true, "tone": "risk"}
+  ]
+}

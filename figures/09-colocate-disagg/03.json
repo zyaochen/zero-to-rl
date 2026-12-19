@@ -1,0 +1,47 @@
+{
+  "type": "bars",
+  "title": "8k 长序列下 Sleep L2 双向切换开销被摊薄至 2.6% 以内",
+  "subtitle": "PCIe Gen5 有效 42 GB/s 测算：2k 短序列切换占 3.1% 到 8.2%，长推理步时下几乎可忽略",
+  "source": "来源：09-colocate-disagg/sim_placement.py --scenario sleep-overhead",
+  "unit": "%",
+  "series": [
+    {
+      "name": "2k 短序列占比",
+      "tone": "contrast"
+    },
+    {
+      "name": "8k 长序列占比",
+      "tone": "good"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Qwen3-8B（8 卡, 1.22s）",
+      "values": [
+        5.3,
+        1.6
+      ]
+    },
+    {
+      "label": "Qwen3.8-27B（16 卡, 1.86s）",
+      "values": [
+        5.2,
+        1.5
+      ]
+    },
+    {
+      "label": "Qwen3.5-35B-A3B（16 卡, 2.33s）",
+      "values": [
+        8.2,
+        2.6
+      ]
+    },
+    {
+      "label": "Llama-3-70B（64 卡, 1.51s）",
+      "values": [
+        3.1,
+        0.9
+      ]
+    }
+  ]
+}

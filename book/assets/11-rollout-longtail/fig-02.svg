@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">批次从 64 扩到 2048，极值比由 11.7 倍拉升至 14.6 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">重尾长度分布（截断帕累托 alpha=1.65，上限 32k）下批次规模对最长与均值比及槽位气泡的影响</text>
+<text x="40" y="140" font-size="12" fill="#646A73">最长/均值比（倍）</text>
+<line x1="72.4" y1="452" x2="946.3" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="62.4" y="456" font-size="12" fill="#646A73" text-anchor="end">10</text>
+<line x1="72.4" y1="352" x2="946.3" y2="352" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="356" font-size="12" fill="#646A73" text-anchor="end">12</text>
+<line x1="72.4" y1="252" x2="946.3" y2="252" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="256" font-size="12" fill="#646A73" text-anchor="end">14</text>
+<line x1="72.4" y1="152" x2="946.3" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="156" font-size="12" fill="#646A73" text-anchor="end">16</text>
+<text x="72.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">64</text>
+<text x="247.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">128</text>
+<text x="422" y="474" font-size="12" fill="#646A73" text-anchor="middle">256</text>
+<text x="596.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">512</text>
+<text x="771.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">1024</text>
+<text x="946.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">2048</text>
+<text x="509.3" y="498" font-size="12" fill="#646A73" text-anchor="middle">单步生成轨迹总数 N = B × G</text>
+<polyline points="72.4,368 247.2,365.5 422,246 596.7,296 771.5,226.5 946.3,223" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="72.4" cy="368" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="80.4" y="358" font-size="12" fill="#D83931" font-weight="bold">11.68</text>
+<circle cx="247.2" cy="365.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="247.2" y="387.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">11.73</text>
+<circle cx="422" cy="246" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="422" y="234" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">14.12</text>
+<circle cx="596.7" cy="296" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="596.7" y="318" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">13.12</text>
+<circle cx="771.5" cy="226.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="771.5" y="214.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">14.51</text>
+<circle cx="946.3" cy="223" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="958.3" y="224" font-size="13" fill="#D83931" font-weight="bold">Max/Mean 极值比（倍）</text>
+<text x="958.3" y="240" font-size="12" fill="#D83931">14.58</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_rollout_tail.py --scenario tail_stats</text>
+</svg>

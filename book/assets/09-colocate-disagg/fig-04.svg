@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">64 卡分离池在 48:16 达 96.2% 利用率，任一侧偏移皆饿死</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单步生成 2,400 卡秒、训练 800 卡秒（最优比 75%）：两曲线交叉点处步耗时压至最低 52.0 s</text>
+<text x="40" y="140" font-size="12" fill="#646A73">耗时（秒）（s）</text>
+<line x1="79.6" y1="452" x2="984.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="377" x2="984.9" y2="377" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="381" font-size="12" fill="#646A73" text-anchor="end">50</text>
+<line x1="79.6" y1="302" x2="984.9" y2="302" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="306" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<line x1="79.6" y1="227" x2="984.9" y2="227" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="231" font-size="12" fill="#646A73" text-anchor="end">150</text>
+<line x1="79.6" y1="152" x2="984.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">200</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">16:48</text>
+<text x="230.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">24:40</text>
+<text x="381.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">32:32</text>
+<text x="532.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">40:24</text>
+<text x="683.1" y="474" font-size="12" fill="#646A73" text-anchor="middle">48:16</text>
+<text x="834" y="474" font-size="12" fill="#646A73" text-anchor="middle">52:12</text>
+<text x="984.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">56:8</text>
+<text x="532.3" y="498" font-size="12" fill="#646A73" text-anchor="middle">Rollout : Train 卡池配比</text>
+<polyline points="79.6,227 230.5,302 381.4,339.5 532.3,362 683.1,377 834,382.7 984.9,387.6" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="227" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="230.5" cy="302" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="381.4" cy="339.5" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="532.3" cy="362" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="683.1" cy="377" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="834" cy="382.7" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="984.9" cy="387.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,426.9 230.5,422 381.4,414.5 532.3,402.1 683.1,377 834,351.9 984.9,302" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="79.6" cy="426.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="230.5" cy="422" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="381.4" cy="414.5" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="532.3" cy="402.1" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="683.1" cy="377" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="834" cy="351.9" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="984.9" cy="302" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,224 230.5,299 381.4,336.5 532.3,359 683.1,374 834,348.9 984.9,299" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="224" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="214" font-size="12" fill="#2EA121" font-weight="bold">152s</text>
+<circle cx="230.5" cy="299" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="230.5" y="321" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">102s</text>
+<circle cx="381.4" cy="336.5" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="381.4" y="324.5" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">77s</text>
+<circle cx="532.3" cy="359" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="532.3" y="347" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">62s</text>
+<circle cx="683.1" cy="374" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="683.1" y="362" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">52s</text>
+<circle cx="834" cy="348.9" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="834" y="370.9" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">68.7s</text>
+<circle cx="984.9" cy="299" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="996.9" y="300" font-size="13" fill="#2EA121" font-weight="bold">异步有效步时</text>
+<text x="996.9" y="316" font-size="12" fill="#2EA121">102s</text>
+<text x="996.9" y="337.5" font-size="13" fill="#D46B08" font-weight="bold">Train 耗时</text>
+<text x="996.9" y="392.1" font-size="13" fill="#245BDB" font-weight="bold">Rollout 耗时</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：09-colocate-disagg/sim_placement.py --scenario pool-ratio</text>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">多 Epoch 复训推高裁剪比例，8 轮后超四成样本触界</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">固定裁剪阈值 eps=0.20；超过 2 轮后策略迅速偏离采样分布，有效梯度占比跌至 78.1%</text>
+<text x="40" y="140" font-size="12" fill="#646A73">比例（%）</text>
+<line x1="79.6" y1="452" x2="1009.2" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.6" y1="392" x2="1009.2" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="396" font-size="12" fill="#646A73" text-anchor="end">25</text>
+<line x1="79.6" y1="332" x2="1009.2" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="336" font-size="12" fill="#646A73" text-anchor="end">50</text>
+<line x1="79.6" y1="272" x2="1009.2" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="276" font-size="12" fill="#646A73" text-anchor="end">75</text>
+<line x1="79.6" y1="212" x2="1009.2" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="216" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<line x1="79.6" y1="152" x2="1009.2" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">125</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">1 轮</text>
+<text x="389.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">2 轮</text>
+<text x="699.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">4 轮</text>
+<text x="1009.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">8 轮</text>
+<text x="544.4" y="498" font-size="12" fill="#646A73" text-anchor="middle">同批数据 PPO 复训轮数（Epochs）</text>
+<polyline points="79.6,215.4 389.5,224.7 699.3,242.2 1009.2,264.6" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="215.4" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="205.4" font-size="12" fill="#2EA121" font-weight="bold">98.6%</text>
+<circle cx="389.5" cy="224.7" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="389.5" y="212.7" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">94.7%</text>
+<circle cx="699.3" cy="242.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="699.3" y="230.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">87.4%</text>
+<circle cx="1009.2" cy="264.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,445.5 389.5,425.1 699.3,389.4 1009.2,349.3" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="445.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="435.5" font-size="12" fill="#D83931" font-weight="bold">2.7%</text>
+<circle cx="389.5" cy="425.1" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="389.5" y="413.1" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">11.2%</text>
+<circle cx="699.3" cy="389.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="699.3" y="377.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">26.1%</text>
+<circle cx="1009.2" cy="349.3" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="1021.2" y="265.6" font-size="13" fill="#2EA121" font-weight="bold">有效梯度样本比例</text>
+<text x="1021.2" y="281.6" font-size="12" fill="#2EA121">78.1%</text>
+<text x="1021.2" y="350.3" font-size="13" fill="#D83931" font-weight="bold">触界被裁剪比例</text>
+<text x="1021.2" y="366.3" font-size="12" fill="#D83931">42.8%</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：06-ppo-clip-gae/sim_ppo.py --scenario clip</text>
+</svg>

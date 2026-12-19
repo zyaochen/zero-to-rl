@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 430" width="1200" height="430">
+<rect x="0" y="0" width="1200" height="430" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">响应拉长至 16k 后 Rollout 占单步耗时 82.4% 成主瓶颈</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">64x H100 单步四阶段分解（B=512, G=8）：推理侧受 HBM 带宽约束，长度翻倍时占比持续抬升</text>
+<text x="245.6" y="146.9" font-size="14" fill="#1F2329" text-anchor="end">Llama-3-70B（L=4k）</text>
+<rect x="259.6" y="128" width="900.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="259.6" y="128" width="379" height="28" rx="4" fill="#BBBFC4" data-role="bar"/>
+<text x="646.6" y="146.5" font-size="13" fill="#646A73">48%</text>
+<text x="681" y="146.5" font-size="13" fill="#646A73">· 总 1287s，Rollout 617s</text>
+<text x="245.6" y="188.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-8B（L=2k）</text>
+<rect x="259.6" y="170" width="900.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="259.6" y="170" width="412.2" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="679.7" y="188.5" font-size="13" fill="#245BDB" font-weight="bold">52.2%</text>
+<text x="737.1" y="188.5" font-size="13" fill="#646A73">· 总 103s，Rollout 54s</text>
+<text x="245.6" y="230.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（L=4k）</text>
+<rect x="259.6" y="212" width="900.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="259.6" y="212" width="435.1" height="28" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="702.6" y="230.5" font-size="13" fill="#245BDB" font-weight="bold">55.1%</text>
+<text x="760" y="230.5" font-size="13" fill="#646A73">· 总 574s，Rollout 317s</text>
+<text x="245.6" y="272.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-8B（L=8k）</text>
+<rect x="259.6" y="254" width="900.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="259.6" y="254" width="578.8" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="846.3" y="272.5" font-size="13" fill="#D46B08" font-weight="bold">73.3%</text>
+<text x="903.7" y="272.5" font-size="13" fill="#646A73">· 总 530s，Rollout 388s</text>
+<text x="245.6" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.5-35B-A3B（L=8k）</text>
+<rect x="259.6" y="296" width="900.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="259.6" y="296" width="616.7" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="884.2" y="314.5" font-size="13" fill="#D46B08" font-weight="bold">78.1%</text>
+<text x="941.6" y="314.5" font-size="13" fill="#646A73">· 总 253s，MoE 算力省</text>
+<text x="245.6" y="356.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-8B（L=16k）</text>
+<rect x="259.6" y="338" width="900.4" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="259.6" y="338" width="650.6" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="918.2" y="356.5" font-size="13" fill="#D83931" font-weight="bold">82.4%</text>
+<text x="975.5" y="356.5" font-size="13" fill="#646A73">· 总 1505s，Rollout 1241s</text>
+<text x="40" y="406" font-size="12" fill="#646A73" data-role="source">来源：08-hybrid-engine-arch/sim_arch.py --scenario step-profile</text>
+</svg>

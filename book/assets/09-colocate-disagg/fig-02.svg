@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">共置模式借 Sleep L2 与 FSDP 卸载在同卡分时独占显存</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">单步内 GPU 显存与 CPU 锁页内存的乒乓流转：CuMemAllocator 保虚拟地址免除 CUDA Graph 重录</text>
+<line x1="704.5" y1="160" x2="704.5" y2="296" stroke="#FF8800" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="704.5" y="154" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">推转训切点</text>
+<line x1="1039.6" y1="160" x2="1039.6" y2="296" stroke="#34C724" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1039.6" y="154" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">训转推切点</text>
+<text x="205.5" y="188" font-size="14" fill="#1F2329" text-anchor="end">GPU 显存 · 推理引擎</text>
+<rect x="220.5" y="166" width="483" height="34" rx="6" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="span"/>
+<text x="462" y="187.5" font-size="13" fill="#245BDB" text-anchor="middle">权重 + 满额 KV Cache</text>
+<rect x="705.5" y="166" width="42.1" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<rect x="749.6" y="166" width="289" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="894.1" y="187.5" font-size="13" fill="#646A73" text-anchor="middle">物理页归还 (0.5G)</text>
+<rect x="1040.6" y="166" width="59.7" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="205.5" y="232" font-size="14" fill="#1F2329" text-anchor="end">GPU 显存 · FSDP 训练</text>
+<rect x="220.5" y="210" width="483" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="462" y="231.5" font-size="13" fill="#646A73" text-anchor="middle">卸载至 CPU (空闲)</text>
+<rect x="705.5" y="210" width="42.1" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<rect x="749.6" y="210" width="289" height="34" rx="6" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="span"/>
+<text x="894.1" y="231.5" font-size="13" fill="#2EA121" text-anchor="middle">参数+梯度+AdamW+激活</text>
+<rect x="1040.6" y="210" width="59.7" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="205.5" y="276" font-size="14" fill="#1F2329" text-anchor="end">CPU 锁页内存</text>
+<rect x="220.5" y="254" width="483" height="34" rx="6" fill="#F2ECFF" stroke="#AD82F7" stroke-width="1.5" data-role="span"/>
+<text x="462" y="275.5" font-size="13" fill="#6425D0" text-anchor="middle">驻留 FSDP 分片状态</text>
+<rect x="705.5" y="254" width="42.1" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<rect x="749.6" y="254" width="289" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="894.1" y="275.5" font-size="13" fill="#646A73" text-anchor="middle">驻留备份/空闲缓冲</text>
+<rect x="1040.6" y="254" width="59.7" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<polyline points="219.5,306 1119.3,306" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,300 1129.3,306 1119.3,312" fill="#8F959E"/>
+<line x1="219.5" y1="302" x2="219.5" y2="306" stroke="#8F959E" stroke-width="1.5"/>
+<text x="219.5" y="326" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="395.8" y1="302" x2="395.8" y2="306" stroke="#8F959E" stroke-width="1.5"/>
+<text x="395.8" y="326" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<line x1="572.2" y1="302" x2="572.2" y2="306" stroke="#8F959E" stroke-width="1.5"/>
+<text x="572.2" y="326" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<line x1="748.6" y1="302" x2="748.6" y2="306" stroke="#8F959E" stroke-width="1.5"/>
+<text x="748.6" y="326" font-size="12" fill="#646A73" text-anchor="middle">6</text>
+<line x1="924.9" y1="302" x2="924.9" y2="306" stroke="#8F959E" stroke-width="1.5"/>
+<text x="924.9" y="326" font-size="12" fill="#646A73" text-anchor="middle">8</text>
+<line x1="1101.3" y1="302" x2="1101.3" y2="306" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="326" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<text x="1137.3" y="310.5" font-size="12" fill="#646A73">t</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：vLLM/SGLang Sleep Mode 与 verl FSDP Offload 机制整理</text>
+</svg>

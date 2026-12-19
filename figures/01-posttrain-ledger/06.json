@@ -1,0 +1,82 @@
+{
+  "type": "graph",
+  "title": "后训练数据流全景：采样、评分与更新在四类模型间循环流转",
+  "subtitle": "橙色为只读冻结权重，蓝色为可训练状态；GRPO 省去 Critic 与 RM，但保留权重同步环路",
+  "source": "来源：RL-01 后训练账本模型整理",
+  "stages": [
+    {
+      "name": "采样生成",
+      "nodes": [
+        {
+          "id": "prompt",
+          "title": "Prompt 批",
+          "sub": "64 题 × 512 tok",
+          "tone": "base"
+        },
+        {
+          "id": "rollout",
+          "title": "Rollout 引擎",
+          "sub": "Decode 带宽受限",
+          "tone": "risk",
+          "emph": true
+        }
+      ]
+    },
+    {
+      "name": "评分锚定",
+      "nodes": [
+        {
+          "id": "ref",
+          "title": "Ref 模型",
+          "sub": "2B/参 · KL 约束",
+          "tone": "contrast"
+        },
+        {
+          "id": "rm",
+          "title": "RM 或规则验证",
+          "sub": "PPO 用 RM / GRPO 用规则",
+          "tone": "contrast"
+        }
+      ]
+    },
+    {
+      "name": "优势估计",
+      "nodes": [
+        {
+          "id": "adv",
+          "title": "优势计算",
+          "sub": "GAE 或组内 Z-Score",
+          "tone": "good"
+        }
+      ]
+    },
+    {
+      "name": "反向更新",
+      "nodes": [
+        {
+          "id": "actor",
+          "title": "Policy Actor",
+          "sub": "16B/参 · 反向更新",
+          "tone": "main",
+          "emph": true
+        },
+        {
+          "id": "critic",
+          "title": "Critic 价值网",
+          "sub": "仅 PPO 驻留 16B/参",
+          "tone": "base"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    { "from": "prompt", "to": "rollout" },
+    { "from": "rollout", "to": "ref", "label": "轨迹", "weight": "heavy" },
+    { "from": "rollout", "to": "rm" },
+    { "from": "ref", "to": "adv" },
+    { "from": "rm", "to": "adv" },
+    { "from": "adv", "to": "actor", "label": "梯度", "tone": "main", "weight": "heavy" },
+    { "from": "adv", "to": "critic" },
+    { "from": "actor", "to": "rollout", "label": "权重同步", "tone": "risk" }
+  ]
+}

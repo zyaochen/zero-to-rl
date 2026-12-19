@@ -1,0 +1,38 @@
+{
+  "type": "line",
+  "title": "IPO 超过靶心 5.0 反向回拉，DPO 与 SimPO 持续正向外推",
+  "subtitle": "隐式差值 h 从 -4 增至 +10 时的有效梯度推动力（-dL/dh）；IPO 设为 tau=0.1（靶心 5.0）",
+  "source": "来源：sim_dpo.py --scenario dynamics（为同轴展示将 DPO 与 SimPO 推动力放大 100 倍）",
+  "x": {
+    "labels": ["-4.0", "-2.0", "0.0", "+2.0", "+5.0", "+8.0", "+10.0"],
+    "title": "隐式对数似然差 h"
+  },
+  "y": {
+    "title": "梯度推动力（IPO 原值 / DPO与SimPO×100）",
+    "min": -12,
+    "max": 20
+  },
+  "series": [
+    {
+      "name": "IPO 推动力（tau=0.1）",
+      "values": [18.0, 14.0, 10.0, 6.0, 0.0, -6.0, -10.0],
+      "tone": "good",
+      "labels": true
+    },
+    {
+      "name": "SimPO 推动力×100",
+      "values": [17.2, 16.0, 14.6, 12.9, 10.0, 7.1, 5.4],
+      "tone": "base"
+    },
+    {
+      "name": "DPO 推动力×100",
+      "values": [6.0, 5.5, 5.0, 4.5, 3.8, 3.1, 2.7],
+      "tone": "risk",
+      "labels": true
+    }
+  ],
+  "notes": [
+    { "series": 0, "index": 4, "text": "h=5.0 归零停止" },
+    { "series": 0, "index": 6, "text": "越界后变负回拉" }
+  ]
+}

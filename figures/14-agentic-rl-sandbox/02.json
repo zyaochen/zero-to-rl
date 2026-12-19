@@ -1,0 +1,14 @@
+{
+  "type": "bars",
+  "title": "预热池把六轮环境开销从 8.50 秒压到 0.10 秒",
+  "subtitle": "Qwen3-8B 在单张 H100 上跑六轮编码任务（LLM 解码 15.72 秒 + 工具执行 10.80 秒）的沙箱附加耗时对比",
+  "source": "来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario coldstart",
+  "unit": " s",
+  "rows": [
+    {"label": "Docker 冷启动", "value": 8.500, "tone": "risk", "note": "GPU 忙时仅 44.88%，有效 877 tok/s"},
+    {"label": "Kata 微虚机", "value": 1.700, "tone": "contrast", "note": "GPU 忙时 55.70%，有效 1089 tok/s"},
+    {"label": "Firecracker 快照", "value": 0.320, "tone": "main", "note": "GPU 忙时 58.56%，有效 1145 tok/s"},
+    {"label": "预热隔离池", "value": 0.102, "tone": "good", "note": "GPU 忙时 59.04%，有效 1154 tok/s"}
+  ],
+  "callout": {"label": "结论", "text": "冷启动镜像拉取与重置吞掉 24% 轨迹墙钟，预热池让单卡有效吞吐提升 31.6%。", "tone": "main"}
+}

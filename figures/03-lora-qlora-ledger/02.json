@@ -1,0 +1,39 @@
+{
+  "type": "line",
+  "title": "秩 r 增至 256 时：All-Linear 静态显存从 35.5 GiB 涨至 83.3 GiB",
+  "subtitle": "Llama-3-70B QLoRA（NF4+DQ）在不同目标层集合下静态显存随秩 r 变化；虚线为 80 GiB 线",
+  "source": "来源：sim_lora.py --scenario rank_sweep（Llama-3-70B，r=8..256）",
+  "x": {
+    "labels": ["r=8", "r=16", "r=32", "r=64", "r=128", "r=256"],
+    "title": "LoRA 低秩维度 r"
+  },
+  "y": {
+    "title": "QLoRA 静态显存（GiB）",
+    "min": 30,
+    "max": 90
+  },
+  "series": [
+    {
+      "name": "All-Linear（含 MLP）",
+      "values": [35.5, 37.0, 40.1, 46.3, 58.6, 83.3],
+      "tone": "risk",
+      "labels": true
+    },
+    {
+      "name": "Attn QKV+O",
+      "values": [34.4, 34.9, 35.9, 37.8, 41.7, 49.5],
+      "tone": "main",
+      "labels": true
+    },
+    {
+      "name": "Attn Q+V",
+      "values": [34.2, 34.4, 34.9, 35.9, 37.8, 41.7],
+      "tone": "good",
+      "labels": true
+    }
+  ],
+  "notes": [
+    { "series": 0, "index": 5, "text": "r=256 击穿单卡 80G" },
+    { "series": 0, "index": 2, "text": "r=32 仅 40.1 GiB" }
+  ]
+}

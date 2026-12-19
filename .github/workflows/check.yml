@@ -1,0 +1,40 @@
+# Book rules (tools/check_book.py), writing style gate (tools/check_style.py), ruff lint,
+# docs-site & tools unit tests, and all CPU chapter simulator tests.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.6 pytest==9.2.0
+      - run: ruff check common tools docs-site [0-9][0-9]-*
+      - run: python -m unittest discover -s docs-site
+      - run: python -m unittest discover -s tools
+      - name: Run chapter unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          count=0
+          for t in common/test_*.py [0-9][0-9]-*/test_*.py; do
+            count=$((count + 1))
+            echo "=== $t ==="
+            (cd "$(dirname "$t")" && pytest -q "$(basename "$t")")
+          done
+          echo "Ran $count test files"
+          test "$count" -gt 0
+      - run: python tools/check_book.py --all
+      - run: python tools/check_style.py --all

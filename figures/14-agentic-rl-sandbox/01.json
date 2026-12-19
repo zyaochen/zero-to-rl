@@ -1,0 +1,46 @@
+{
+  "type": "graph",
+  "title": "沙箱调度把推理与工具执行解耦，消除串行等待气泡",
+  "subtitle": "GPU 推理引擎通过异步任务队列与千并发预热沙箱池交互，超时实例由回收守护进程强制清理",
+  "source": "来源：RL-14 系统架构整理",
+  "stages": [
+    {
+      "name": "轨迹编排层",
+      "nodes": [
+        {"id": "orch", "title": "异步调度器", "sub": "超发 1.15x 到 1.30x", "tone": "main", "emph": true},
+        {"id": "queue", "title": "工具请求队列", "sub": "按租户限流与超时标记", "tone": "base"}
+      ]
+    },
+    {
+      "name": "GPU 推理层",
+      "nodes": [
+        {"id": "vllm", "title": "Rollout 引擎", "sub": "连续批处理解码", "tone": "main"},
+        {"id": "kv", "title": "前缀 KV 缓存", "sub": "等待期换出或保活", "tone": "base"}
+      ]
+    },
+    {
+      "name": "沙箱环境池",
+      "nodes": [
+        {"id": "warm", "title": "预热镜像池", "sub": "12 ms 瞬时分配", "tone": "good", "emph": true},
+        {"id": "exec", "title": "隔离执行实例", "sub": "KVM 快照 + cgroup v2", "tone": "contrast"}
+      ]
+    },
+    {
+      "name": "回收与验证",
+      "nodes": [
+        {"id": "reaper", "title": "超时强杀回收", "sub": "20 秒硬超时防僵尸", "tone": "risk"},
+        {"id": "reward", "title": "测试验证打分", "sub": "输出写入轨迹缓冲", "tone": "good"}
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "orch", "to": "vllm", "label": "提示", "tone": "main", "weight": "heavy"},
+    {"from": "vllm", "to": "kv"},
+    {"from": "vllm", "to": "warm", "label": "调用"},
+    {"from": "queue", "to": "exec", "label": "命令"},
+    {"from": "warm", "to": "exec", "tone": "good"},
+    {"from": "exec", "to": "reaper", "label": "超时", "tone": "risk", "dashed": true},
+    {"from": "exec", "to": "reward", "label": "结果", "tone": "good", "weight": "heavy"},
+    {"from": "reward", "to": "orch", "label": "下轮", "dashed": true}
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "type": "layers",
+  "title": "后训练系统由四层协同，控制面决定 Rollout 与训练利用率",
+  "subtitle": "括号内数字为对应章节；右侧为贯通全链路的稳定与成本账本",
+  "source": "来源：zero-to-rl 架构分工",
+  "layers": [
+    {
+      "name": "算法与目标",
+      "note": "04–07",
+      "tone": "main",
+      "items": [
+        {
+          "label": "偏好与 DPO",
+          "sub": "RL-04"
+        },
+        {
+          "label": "奖励与 RLVR",
+          "sub": "RL-05"
+        },
+        {
+          "label": "PPO / GRPO / DAPO",
+          "sub": "RL-06·07"
+        }
+      ]
+    },
+    {
+      "name": "编排与同步",
+      "note": "08–12",
+      "items": [
+        {
+          "label": "异构控制面",
+          "sub": "RL-08",
+          "emph": true,
+          "tone": "contrast"
+        },
+        {
+          "label": "共置与分离",
+          "sub": "RL-09"
+        },
+        {
+          "label": "NCCL 权重同步",
+          "sub": "RL-10"
+        },
+        {
+          "label": "长尾与异步流",
+          "sub": "RL-11·12"
+        }
+      ]
+    },
+    {
+      "name": "并行与算力",
+      "note": "01–03·13",
+      "tone": "base",
+      "items": [
+        {
+          "label": "SFT 打包与 LoRA",
+          "sub": "RL-01–03"
+        },
+        {
+          "label": "FSDP2 / Megatron",
+          "sub": "RL-13"
+        },
+        {
+          "label": "vLLM / SGLang 引擎",
+          "sub": "Rollout"
+        }
+      ]
+    },
+    {
+      "name": "环境与沙箱",
+      "note": "14–15",
+      "tone": "base",
+      "items": [
+        {
+          "label": "沙箱并发池",
+          "sub": "RL-14"
+        },
+        {
+          "label": "多轮工具轨迹",
+          "sub": "RL-15"
+        }
+      ]
+    }
+  ],
+  "side": {
+    "title": "稳定与成本",
+    "items": [
+      "坍塌止损 (16)",
+      "集群算账 (17)",
+      "排障交付 (18)"
+    ],
+    "tone": "good"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "bars",
+  "title": "MoE FP8 推理在 8k 长链下把序列重要性比推到 34.81 倍",
+  "subtitle": "六种推理/训练精度与架构组合下，未修正序列级重要性比 P99（对数轴）与截断比例对比",
+  "source": "来源：18-stability-delivery/sim_stability_diag.py --scenario precision",
+  "log": true,
+  "unit": "x",
+  "ref": {"value": 1.2, "label": "PPO 截断上界 1.2x"},
+  "rows": [
+    {"label": "Dense BF16 (1k 序列)", "value": 1.12, "tone": "good", "note": "Clip 0.0%，Mean|dLP| 0.00143"},
+    {"label": "Dense BF16 (8k 序列)", "value": 1.35, "tone": "main", "note": "Clip 20.0%，长链累积显现"},
+    {"label": "Dense FP8 (4k 序列)", "value": 2.83, "tone": "contrast", "note": "Clip 69.5%，Mean|dLP| 0.00528"},
+    {"label": "Dense FP8 (8k 序列)", "value": 4.04, "tone": "contrast", "note": "Clip 73.0%，必须开 TIS"},
+    {"label": "MoE BF16 (4k 序列)", "value": 4.30, "tone": "risk", "note": "Clip 68.5%，专家路由抖动"},
+    {"label": "MoE FP8 (8k 序列)", "value": 34.81, "tone": "risk", "note": "Clip 91.0%，TIS 修正后偏置 0.00077"}
+  ]
+}

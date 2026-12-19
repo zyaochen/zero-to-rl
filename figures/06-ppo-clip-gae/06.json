@@ -1,0 +1,67 @@
+{
+  "type": "bars",
+  "title": "PPO 四模型静态显存是 GRPO 两倍，27B 八卡击穿 H100",
+  "subtitle": "ZeRO-3 单卡静态显存（GiB，不含激活与 KV Cache）；虚线为 H100 80 GiB 物理红线",
+  "source": "来源：06-ppo-clip-gae/sim_ppo.py --scenario memory",
+  "unit": " G",
+  "ref": {
+    "value": 80,
+    "label": "H100 80 GiB"
+  },
+  "series": [
+    {
+      "name": "PPO 四模型",
+      "tone": "risk"
+    },
+    {
+      "name": "PPO-RLVR 三模型",
+      "tone": "contrast"
+    },
+    {
+      "name": "GRPO 双模型",
+      "tone": "good"
+    }
+  ],
+  "rows": [
+    {
+      "label": "Qwen3-8B（8 卡）",
+      "values": [
+        34.3,
+        32.4,
+        17.2
+      ]
+    },
+    {
+      "label": "Qwen3.8-27B（8 卡）",
+      "values": [
+        113.2,
+        106.9,
+        56.6
+      ]
+    },
+    {
+      "label": "Qwen3.8-27B（32 卡）",
+      "values": [
+        28.3,
+        26.7,
+        14.1
+      ]
+    },
+    {
+      "label": "Llama-3-70B（32 卡）",
+      "values": [
+        74.0,
+        69.9,
+        37.0
+      ]
+    },
+    {
+      "label": "Llama-3-70B（64 卡）",
+      "values": [
+        37.0,
+        34.9,
+        18.5
+      ]
+    }
+  ]
+}

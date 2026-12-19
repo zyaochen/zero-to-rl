@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 529" width="1200" height="529">
+<rect x="0" y="0" width="1200" height="529" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Actor 到 Rollout 重映射须跨越分片聚合、层汇聚与融合重排</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">训练侧 5D 切分向推理侧大 TP 切分转换时的三类物理数据搬运与格式对齐</text>
+<text x="180" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">训练侧分片状态</text>
+<text x="600" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">重映射桥接转换</text>
+<text x="1020" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">推理侧就绪权重</text>
+<polyline points="294,190.5 476,190.5" fill="none" stroke="#F54A45" stroke-width="3.5"/>
+<polygon points="476,184.5 486,190.5 476,196.5" fill="#F54A45"/>
+<polyline points="294,311.5 476,311.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,305.5 486,311.5 476,317.5" fill="#8F959E"/>
+<polyline points="294,432.5 476,432.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="476,426.5 486,432.5 476,438.5" fill="#8F959E"/>
+<polyline points="714,190.5 837.5,190.5 837.5,281.3 896,281.3" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,275.3 906,281.3 896,287.3" fill="#8F959E"/>
+<polyline points="714,432.5 776.5,432.5 776.5,281.3 896,281.3" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,275.3 906,281.3 896,287.3" fill="#8F959E"/>
+<polyline points="714,432.5 776.5,432.5 776.5,402.3 896,402.3" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="896,396.3 906,402.3 896,408.3" fill="#8F959E"/>
+<polyline points="600,348 600,386" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="594,386 600,396 606,386" fill="#8F959E"/>
+<rect x="70" y="158" width="220" height="65" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="180" y="185.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">Megatron PP 级</text>
+<text x="180" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">各机仅持 1/PP 层</text>
+<rect x="70" y="279" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="180" y="306.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">FSDP2 DTensor</text>
+<text x="180" y="326.7" font-size="12" fill="#646A73" text-anchor="middle">跨 DP 参数分片</text>
+<rect x="70" y="400" width="220" height="65" rx="8" fill="#F6F1FE" stroke="#AD82F7" stroke-width="1.5" data-role="node"/>
+<text x="180" y="427.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">MoE 专家分片</text>
+<text x="180" y="447.7" font-size="12" fill="#646A73" text-anchor="middle">专家按 EP 离散分布</text>
+<rect x="490" y="158" width="220" height="65" rx="8" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="node"/>
+<text x="600" y="185.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">PP 跨机塌缩</text>
+<text x="600" y="205.7" font-size="12" fill="#646A73" text-anchor="middle">汇聚全部层到 PP=1</text>
+<rect x="490" y="279" width="220" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="600" y="306.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">跨卡分片聚合</text>
+<text x="600" y="326.7" font-size="12" fill="#646A73" text-anchor="middle">NVLink/IB AllGather</text>
+<rect x="490" y="400" width="220" height="65" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="600" y="427.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">融合张量重排</text>
+<text x="600" y="447.7" font-size="12" fill="#646A73" text-anchor="middle">QKV 交错转连续切片</text>
+<rect x="910" y="248.8" width="220" height="65" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="node"/>
+<text x="1020" y="276.7" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">vLLM / SGLang</text>
+<text x="1020" y="296.5" font-size="12" fill="#646A73" text-anchor="middle">TP=8, PP=1 连续显存</text>
+<rect x="910" y="369.8" width="220" height="65" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="1020" y="397.7" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">推理 MoE 路由</text>
+<text x="1020" y="417.5" font-size="12" fill="#646A73" text-anchor="middle">EP_infer 目标卡就位</text>
+<text x="385" y="181.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">远端拉层</text>
+<text x="385" y="302.5" font-size="12" fill="#646A73" text-anchor="middle">解分片</text>
+<text x="385" y="423.5" font-size="12" fill="#646A73" text-anchor="middle">专家路由</text>
+<text x="608" y="371" font-size="12" fill="#646A73">重切 TP</text>
+<text x="775.8" y="181.5" font-size="12" fill="#646A73" text-anchor="middle">按层写入</text>
+<text x="784.5" y="360.9" font-size="12" fill="#646A73">布局对齐</text>
+<text x="836.2" y="393.3" font-size="12" fill="#646A73" text-anchor="middle">专家搬运</text>
+<text x="40" y="505" font-size="12" fill="#646A73" data-role="source">来源：verl Megatron/FSDP2 权重桥接器实现整理</text>
+</svg>

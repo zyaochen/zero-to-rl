@@ -1,0 +1,16 @@
+{
+  "type": "flow",
+  "title": "五步故障分诊流水线把 P0 定位耗时压进 15 分钟内",
+  "subtitle": "收到训练告警后先隔离数据掩码与版本号，再查精度漂移与网络慢节点，严禁盲改学习率",
+  "source": "来源：RL-18 线上值守排障标准作业流",
+  "numbered": true,
+  "per_row": 5,
+  "steps": [
+    {"title": "冻结现场快照", "lines": ["留存故障前批次", "导出 5 维遥测"], "tone": "main"},
+    {"title": "查掩码与版本", "lines": ["核 F02/F03/F08", "1 分钟排除低级错"], "tone": "contrast"},
+    {"title": "查数值与精度", "lines": ["看 |dLP| 与 NaN", "定位 F01/F06/F07"], "tone": "risk", "emph": true},
+    {"title": "查集群与沙箱", "lines": ["查 IB/KV/僵尸率", "定位 F04/F05/F10"], "tone": "contrast"},
+    {"title": "回滚加回归锁", "lines": ["切回健康快照", "补齐单测与门禁"], "tone": "good", "emph": true}
+  ],
+  "labels": ["抓取遥测", "断言通过", "数值合规", "基建健康"]
+}

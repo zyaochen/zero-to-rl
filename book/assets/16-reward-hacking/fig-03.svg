@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">无偏 k3 估计配合 Clip-Higher，把真分推到 0.728 且差值仅 0.021</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">五种 KL 控制与估计策略在 200 步训练后的均值 KL、估计误差、真实通过率与代理偏差对比</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="340" width="1118" height="41" rx="11" fill="#F0FBEF"/>
+<rect x="41" y="340" width="11" height="11" fill="#F0FBEF"/>
+<rect x="1148" y="340" width="11" height="11" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">控制策略</text>
+<text x="314.4" y="155" font-size="14" fill="#1F2329" font-weight="bold">KL 估计量</text>
+<text x="572.1" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">均值 KL</text>
+<text x="739.1" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">估计偏差</text>
+<text x="908.2" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">真实评测</text>
+<text x="1076.1" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">代理差值</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">零惩罚 (beta=0)</text>
+<text x="314.4" y="197.9" font-size="14" fill="#1F2329">k1 (-log r)</text>
+<text x="572.1" y="197.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.2140</text>
+<text x="739.1" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">0.01005</text>
+<text x="908.2" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">0.412</text>
+<text x="1076.1" y="197.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.348</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">固定低惩罚 (0.005)</text>
+<text x="314.4" y="239.9" font-size="14" fill="#1F2329">k1 (-log r)</text>
+<text x="572.1" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0980</text>
+<text x="739.1" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.01005</text>
+<text x="908.2" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.584</text>
+<text x="1076.1" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.142</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">固定高惩罚 (0.10)</text>
+<text x="314.4" y="281.9" font-size="14" fill="#1F2329">k3 无偏非负</text>
+<text x="572.1" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0140</text>
+<text x="739.1" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.00215</text>
+<text x="908.2" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.558</text>
+<text x="1076.1" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.018</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">自适应 KL PID</text>
+<text x="314.4" y="323.9" font-size="14" fill="#1F2329">k3 无偏非负</text>
+<text x="572.1" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0410</text>
+<text x="739.1" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.00215</text>
+<text x="908.2" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.695</text>
+<text x="1076.1" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.024</text>
+<text x="58" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">DAPO Clip-Higher</text>
+<text x="314.4" y="365.9" font-size="14" fill="#2EA121" font-weight="bold">k3 无偏非负</text>
+<text x="572.1" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.0520</text>
+<text x="739.1" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.00215</text>
+<text x="908.2" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.728</text>
+<text x="1076.1" y="365.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.021</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：16-reward-hacking/sim_collapse_guard.py --scenario kl</text>
+</svg>

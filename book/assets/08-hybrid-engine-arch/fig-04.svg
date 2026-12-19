@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">异步缓冲让 48 张生成卡与 16 张训练卡重叠，消除跨池空等</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">两个训练步的时间线对照（归一化时间单位）：同步分离两池轮流闲置，异步分离双池满载</text>
+<rect x="40" y="129" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="62" y="141" font-size="13" fill="#646A73">Rollout 连续生成</text>
+<rect x="199.3" y="129" width="14" height="14" rx="3" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="221.3" y="141" font-size="13" fill="#646A73">Actor / Logprob 训练</text>
+<rect x="391.1" y="129" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="413.1" y="141" font-size="13" fill="#646A73">跨池空等气泡</text>
+<text x="175.5" y="192" font-size="14" fill="#1F2329" text-anchor="end">verl 全共置 (64卡)</text>
+<rect x="190.5" y="170" width="317.1" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="349.1" y="191.5" font-size="13" fill="#646A73" text-anchor="middle">Step1 Rollout</text>
+<rect x="509.6" y="170" width="104.4" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="561.8" y="191.5" font-size="13" fill="#646A73" text-anchor="middle">Train</text>
+<rect x="616" y="170" width="20.8" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="626.4" y="191.5" font-size="12" fill="#646A73" text-anchor="middle">切</text>
+<rect x="638.8" y="170" width="317.1" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="797.4" y="191.5" font-size="13" fill="#646A73" text-anchor="middle">Step2 Rollout</text>
+<rect x="957.9" y="170" width="104.4" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="1010.1" y="191.5" font-size="13" fill="#646A73" text-anchor="middle">Train</text>
+<text x="175.5" y="236" font-size="14" fill="#1F2329" text-anchor="end">同步分离 · 生成池</text>
+<rect x="190.5" y="214" width="415.9" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="398.5" y="235.5" font-size="13" fill="#646A73" text-anchor="middle">Step1 Rollout</text>
+<rect x="608.4" y="214" width="279.1" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="748" y="235.5" font-size="13" fill="#646A73" text-anchor="middle">等待 Train 空闲</text>
+<rect x="889.5" y="214" width="210.7" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="994.9" y="235.5" font-size="13" fill="#646A73" text-anchor="middle">Step2 Rollout</text>
+<text x="175.5" y="280" font-size="14" fill="#1F2329" text-anchor="end">同步分离 · 训练池</text>
+<rect x="190.5" y="258" width="415.9" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="398.5" y="279.5" font-size="13" fill="#646A73" text-anchor="middle">等待 Rollout 空闲</text>
+<rect x="608.4" y="258" width="279.1" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="748" y="279.5" font-size="13" fill="#646A73" text-anchor="middle">Step1 Train</text>
+<rect x="889.5" y="258" width="210.7" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="994.9" y="279.5" font-size="13" fill="#646A73" text-anchor="middle">等待空闲</text>
+<text x="175.5" y="324" font-size="14" fill="#1F2329" text-anchor="end">异步分离 · 生成池</text>
+<rect x="190.5" y="302" width="324.7" height="34" rx="6" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="span"/>
+<text x="352.9" y="323.5" font-size="13" fill="#2EA121" text-anchor="middle">连续 Rollout B1</text>
+<rect x="517.2" y="302" width="324.7" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="679.6" y="323.5" font-size="13" fill="#2EA121" text-anchor="middle">连续 Rollout B2</text>
+<rect x="843.9" y="302" width="256.3" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="972.1" y="323.5" font-size="13" fill="#2EA121" text-anchor="middle">连续 Rollout B3</text>
+<text x="175.5" y="368" font-size="14" fill="#1F2329" text-anchor="end">异步分离 · 训练池</text>
+<rect x="190.5" y="346" width="324.7" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="352.9" y="367.5" font-size="13" fill="#646A73" text-anchor="middle">预热/B0 Train</text>
+<rect x="517.2" y="346" width="279.1" height="34" rx="6" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="span"/>
+<text x="656.8" y="367.5" font-size="13" fill="#D46B08" text-anchor="middle">消费 B1 Train</text>
+<rect x="798.4" y="346" width="43.6" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="820.2" y="367.5" font-size="13" fill="#245BDB" text-anchor="middle">同步</text>
+<rect x="843.9" y="346" width="256.3" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="972.1" y="367.5" font-size="13" fill="#D46B08" text-anchor="middle">消费 B2 Train</text>
+<polyline points="189.5,398 1119.3,398" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,392 1129.3,398 1119.3,404" fill="#8F959E"/>
+<line x1="189.5" y1="394" x2="189.5" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="189.5" y="418" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="341.5" y1="394" x2="341.5" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="341.5" y="418" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<line x1="493.4" y1="394" x2="493.4" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="493.4" y="418" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<line x1="645.4" y1="394" x2="645.4" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="645.4" y="418" font-size="12" fill="#646A73" text-anchor="middle">6</text>
+<line x1="797.4" y1="394" x2="797.4" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="797.4" y="418" font-size="12" fill="#646A73" text-anchor="middle">8</text>
+<line x1="949.3" y1="394" x2="949.3" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="949.3" y="418" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<line x1="1101.3" y1="394" x2="1101.3" y2="398" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1101.3" y="418" font-size="12" fill="#646A73" text-anchor="middle">12</text>
+<text x="1137.3" y="402.5" font-size="12" fill="#646A73">t</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：08-hybrid-engine-arch/sim_arch.py 调度时序抽象</text>
+</svg>

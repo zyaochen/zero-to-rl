@@ -1,0 +1,16 @@
+{
+  "type": "table",
+  "title": "无偏 k3 估计配合 Clip-Higher，把真分推到 0.728 且差值仅 0.021",
+  "subtitle": "五种 KL 控制与估计策略在 200 步训练后的均值 KL、估计误差、真实通过率与代理偏差对比",
+  "source": "来源：16-reward-hacking/sim_collapse_guard.py --scenario kl",
+  "columns": ["控制策略", "KL 估计量", "均值 KL", "估计偏差", "真实评测", "代理差值"],
+  "rows": [
+    ["零惩罚 (beta=0)", "k1 (-log r)", {"text": "0.2140", "tone": "risk"}, "0.01005", "0.412", {"text": "0.348", "tone": "risk"}],
+    ["固定低惩罚 (0.005)", "k1 (-log r)", "0.0980", "0.01005", "0.584", "0.142"],
+    ["固定高惩罚 (0.10)", "k3 无偏非负", "0.0140", "0.00215", "0.558", "0.018"],
+    ["自适应 KL PID", "k3 无偏非负", "0.0410", "0.00215", "0.695", "0.024"],
+    ["DAPO Clip-Higher", "k3 无偏非负", {"text": "0.0520", "tone": "good"}, {"text": "0.00215", "tone": "good"}, {"text": "0.728", "tone": "good", "bold": true}, {"text": "0.021", "tone": "good"}]
+  ],
+  "highlight_row": 4,
+  "tone": "good"
+}

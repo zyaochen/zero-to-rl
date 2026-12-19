@@ -1,0 +1,51 @@
+{
+  "type": "flow",
+  "title": "全层重算让 QLoRA 触发三次 NF4 反量化，多搬五成权重流量",
+  "subtitle": "冻结基座跳过 dW 计算（仅算 dX），但全层梯度检查点在反向前被迫再反量化一遍",
+  "source": "来源：sim_lora.py --scenario checkpoint（Qwen3.8-27B @ H100）",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "第 1 次反量化",
+      "lines": [
+        "前向读 NF4 转 BF16",
+        "算基座 Y 与 LoRA 旁路"
+      ],
+      "metric": "2N FLOP",
+      "tone": "main"
+    },
+    {
+      "title": "第 2 次反量化",
+      "lines": [
+        "全层重算再建中间激活",
+        "选择性重算可跳过此步"
+      ],
+      "metric": "+2N FLOP",
+      "tone": "risk",
+      "emph": true
+    },
+    {
+      "title": "第 3 次反量化",
+      "lines": [
+        "反向回传输入梯度 dX",
+        "冻结基座不计算 dW"
+      ],
+      "metric": "2N FLOP",
+      "tone": "contrast"
+    },
+    {
+      "title": "更新 LoRA 状态",
+      "lines": [
+        "仅对 A、B 算梯度",
+        "AdamW 更新 3.12 GiB"
+      ],
+      "metric": "907 ms 反量",
+      "tone": "good"
+    }
+  ],
+  "labels": [
+    "全层重算触发",
+    "回传梯度",
+    "旁路更新"
+  ]
+}

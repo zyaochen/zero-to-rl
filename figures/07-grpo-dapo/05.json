@@ -1,0 +1,50 @@
+{
+  "type": "flow",
+  "title": "DAPO 动态采样过滤全同组并配合软超长区间平滑截断",
+  "subtitle": "以 1.36 倍采样成本换取 100% 有效梯度批，同时在 6,144 到 8,192 区间线性施压避免硬截断噪声",
+  "source": "来源：DAPO 论文机制与 07-grpo-dapo/sim_grpo.py 整理",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "过采样题池",
+      "lines": [
+        "按 1.36x 抽取原题",
+        "补齐 512 有效批"
+      ],
+      "tone": "base"
+    },
+    {
+      "title": "组内并行 Rollout",
+      "lines": [
+        "每题采样 G=16 条",
+        "总计 11,136 条轨迹"
+      ],
+      "tone": "main"
+    },
+    {
+      "title": "客观判定与打分",
+      "lines": [
+        "规则或沙箱出 0/1",
+        "统计组内通过率 p"
+      ],
+      "tone": "main"
+    },
+    {
+      "title": "剔除全对与全错",
+      "lines": [
+        "过滤 p=0 与 p=1",
+        "零梯度率压至 0%"
+      ],
+      "tone": "contrast",
+      "emph": true
+    },
+    {
+      "title": "软超长惩罚入批",
+      "lines": [
+        "6k 到 8k 线性扣分",
+        "Token 级等权反传"
+      ],
+      "tone": "good"
+    }
+  ]
+}

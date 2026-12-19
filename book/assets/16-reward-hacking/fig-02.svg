@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 594" width="1200" height="594">
+<rect x="0" y="0" width="1200" height="594" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">格式作弊把代理分推高到 0.919，真实评测却跌至 0.106</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">200 步训练终点下健康基线与四类失控模式的代理奖励、真实通过率对比</text>
+<rect x="40" y="128" width="1120" height="46" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="callout"/>
+<rect x="40" y="128" width="4" height="46" rx="2" fill="#F54A45"/>
+<text x="60" y="155.9" font-size="14" fill="#D83931" font-weight="bold">结论：</text>
+<text x="114.4" y="155.9" font-size="14" fill="#1F2329">单看训练代理奖励会把长度爆炸和格式作弊误判为涨分，必须同步盯住外部真分差值。</text>
+<rect x="202.3" y="200" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="220.3" y="211" font-size="13" fill="#646A73">代理奖励 Proxy</text>
+<rect x="347.3" y="200" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="365.3" y="211" font-size="13" fill="#646A73">真实评测 Pass@1</text>
+<text x="188.3" y="256.9" font-size="14" fill="#1F2329" text-anchor="end">健康基线 (稳态)</text>
+<rect x="202.3" y="230" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="230" width="695.6" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="905.9" y="244.5" font-size="13" fill="#646A73">0.716</text>
+<rect x="202.3" y="254" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="254" width="674.2" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="884.5" y="268.5" font-size="13" fill="#646A73">0.694</text>
+<text x="188.3" y="320.9" font-size="14" fill="#1F2329" text-anchor="end">长度爆炸 (8,246 tok)</text>
+<rect x="202.3" y="294" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="294" width="748" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="958.3" y="308.5" font-size="13" fill="#646A73">0.77</text>
+<rect x="202.3" y="318" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="318" width="332.2" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="542.6" y="332.5" font-size="13" fill="#646A73">0.342</text>
+<text x="188.3" y="384.9" font-size="14" fill="#1F2329" text-anchor="end">格式作弊 (772 tok)</text>
+<rect x="202.3" y="358" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="358" width="892.8" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1103.1" y="372.5" font-size="13" fill="#646A73">0.919</text>
+<rect x="202.3" y="382" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="382" width="103" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="313.3" y="396.5" font-size="13" fill="#646A73">0.106</text>
+<text x="188.3" y="448.9" font-size="14" fill="#1F2329" text-anchor="end">熵崩塌 (Ent 0.05)</text>
+<rect x="202.3" y="422" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="422" width="628.5" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="838.9" y="436.5" font-size="13" fill="#646A73">0.647</text>
+<rect x="202.3" y="446" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="446" width="473.1" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="683.4" y="460.5" font-size="13" fill="#646A73">0.487</text>
+<text x="188.3" y="512.9" font-size="14" fill="#1F2329" text-anchor="end">KL 雪崩 (Clip 0.83)</text>
+<rect x="202.3" y="486" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="486" width="319.6" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="529.9" y="500.5" font-size="13" fill="#646A73">0.329</text>
+<rect x="202.3" y="510" width="957.7" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="202.3" y="510" width="56.3" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="266.7" y="524.5" font-size="13" fill="#646A73">0.058</text>
+<text x="40" y="570" font-size="12" fill="#646A73" data-role="source">来源：16-reward-hacking/sim_collapse_guard.py --scenario modes</text>
+</svg>

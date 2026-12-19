@@ -1,0 +1,39 @@
+{
+  "type": "bars",
+  "title": "8 卡 H100 跑 27B：DPO 因词表峰值爆显存，PPO 超上限 50 GiB",
+  "subtitle": "ZeRO-3 分片、序列长度 2560、未分块 FP32 Logits；红色虚线为单卡 H100 80 GiB HBM 上限",
+  "source": "来源：sim_ledger.py --scenario memory（Qwen3-8B 与 Qwen3.8-27B @ 8x H100）",
+  "unit": " GiB",
+  "ref": {
+    "value": 80,
+    "label": "H100 80 GiB 上限"
+  },
+  "series": [
+    {
+      "name": "Qwen3-8B（8卡）",
+      "tone": "main"
+    },
+    {
+      "name": "Qwen3.8-27B（8卡）",
+      "tone": "risk"
+    }
+  ],
+  "rows": [
+    {
+      "label": "SFT（微批 2）",
+      "values": [26.62, 67.22]
+    },
+    {
+      "label": "GRPO（G=8）",
+      "values": [28.53, 73.51]
+    },
+    {
+      "label": "DPO（双倍批）",
+      "values": [36.39, 86.93]
+    },
+    {
+      "label": "PPO（四角色）",
+      "values": [45.69, 130.08]
+    }
+  ]
+}

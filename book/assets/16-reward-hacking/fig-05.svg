@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四态熔断机在不可逆崩塌前 28 步自动回滚并重设超参</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">围绕 KL、熵、真分差与截断率四维正交指标，连续 3 步命中两项以上才触发回滚，避免瞬时抖动误杀</text>
+<polyline points="346,167.6 464,167.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="464,161.6 474,167.6 464,173.6" fill="#8F959E"/>
+<polyline points="726,167.6 844,167.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="844,161.6 854,167.6 844,173.6" fill="#8F959E"/>
+<polyline points="664,315.6 546,315.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="546,309.6 536,315.6 546,321.6" fill="#8F959E"/>
+<polyline points="980,211.6 980,315.6 926,315.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="926,309.6 916,315.6 926,321.6" fill="#8F959E"/>
+<polyline points="284,315.6 220,315.6 220,221.6" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="214,221.6 220,211.6 226,221.6" fill="#8F959E"/>
+<rect x="100" y="129.6" width="240" height="76" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="step"/>
+<circle cx="320" cy="151.6" r="13" fill="#E4FAE1" stroke="#34C724" stroke-width="2"/>
+<text x="320" y="156.1" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">1</text>
+<text x="116" y="161.5" font-size="14" fill="#1F2329" font-weight="bold">GREEN 稳态巡航</text>
+<text x="116" y="184.2" font-size="13" fill="#646A73">四维指标均在安全带</text>
+<rect x="480" y="129.6" width="240" height="76" rx="12" fill="#FFF1E0" stroke="#FF8800" stroke-width="2" data-role="step"/>
+<circle cx="700" cy="151.6" r="13" fill="#FFF1E0" stroke="#FF8800" stroke-width="2"/>
+<text x="700" y="156.1" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">2</text>
+<text x="496" y="161.5" font-size="14" fill="#D46B08" font-weight="bold">YELLOW 连续计数</text>
+<text x="496" y="184.2" font-size="13" fill="#646A73">同歩命中 ＞= 2 项预警</text>
+<rect x="860" y="129.6" width="240" height="76" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="step"/>
+<circle cx="1080" cy="151.6" r="13" fill="#FEF1F1" stroke="#F54A45" stroke-width="2"/>
+<text x="1080" y="156.1" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">3</text>
+<text x="876" y="161.5" font-size="14" fill="#D83931" font-weight="bold">RED 冻结触发</text>
+<text x="876" y="184.2" font-size="13" fill="#646A73">连续 3 步未消退即停训</text>
+<rect x="670" y="277.6" width="240" height="76" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="890" cy="299.6" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="890" y="304.1" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">4</text>
+<text x="686" y="309.5" font-size="14" fill="#1F2329" font-weight="bold">ROLLBACK 回退快照</text>
+<text x="686" y="332.2" font-size="13" fill="#646A73">切回崩塌前健康权重</text>
+<rect x="290" y="277.6" width="240" height="76" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="step"/>
+<circle cx="510" cy="299.6" r="13" fill="#E1EAFF" stroke="#3370FF" stroke-width="2"/>
+<text x="510" y="304.1" font-size="13" fill="#245BDB" font-weight="bold" text-anchor="middle">5</text>
+<text x="306" y="309.5" font-size="14" fill="#1F2329" font-weight="bold">降学习率与调 KL</text>
+<text x="306" y="332.2" font-size="13" fill="#646A73">LR 减半 + beta 上调恢复</text>
+<text x="600" y="247.9" font-size="18" fill="#1F2329" font-weight="bold" text-anchor="middle">自动止损与恢复</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：RL-16 自动止损状态机设计</text>
+</svg>

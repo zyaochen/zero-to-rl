@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">秩 r 增至 256 时：All-Linear 静态显存从 35.5 GiB 涨至 83.3 GiB</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Llama-3-70B QLoRA（NF4+DQ）在不同目标层集合下静态显存随秩 r 变化；虚线为 80 GiB 线</text>
+<text x="40" y="140" font-size="12" fill="#646A73">QLoRA 静态显存（GiB）</text>
+<line x1="79.6" y1="452" x2="957.9" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.6" y="456" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="79.6" y1="377" x2="957.9" y2="377" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="381" font-size="12" fill="#646A73" text-anchor="end">40</text>
+<line x1="79.6" y1="302" x2="957.9" y2="302" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="306" font-size="12" fill="#646A73" text-anchor="end">60</text>
+<line x1="79.6" y1="227" x2="957.9" y2="227" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="231" font-size="12" fill="#646A73" text-anchor="end">80</text>
+<line x1="79.6" y1="152" x2="957.9" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.6" y="156" font-size="12" fill="#646A73" text-anchor="end">100</text>
+<text x="79.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">r=8</text>
+<text x="255.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">r=16</text>
+<text x="430.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">r=32</text>
+<text x="606.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">r=64</text>
+<text x="782.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">r=128</text>
+<text x="957.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">r=256</text>
+<text x="518.8" y="498" font-size="12" fill="#646A73" text-anchor="middle">LoRA 低秩维度 r</text>
+<polyline points="79.6,393.9 255.3,388.2 430.9,376.6 606.6,353.4 782.3,307.2 957.9,214.6" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.6" cy="393.9" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="383.9" font-size="12" fill="#D83931" font-weight="bold">35.5</text>
+<circle cx="255.3" cy="388.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="255.3" y="376.2" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">37</text>
+<circle cx="430.9" cy="376.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="430.9" y="364.6" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">40.1</text>
+<circle cx="606.6" cy="353.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="606.6" y="341.4" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">46.3</text>
+<circle cx="782.3" cy="307.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="782.3" y="329.2" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">58.6</text>
+<circle cx="957.9" cy="214.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,398 255.3,396.1 430.9,392.4 606.6,385.2 782.3,370.6 957.9,341.4" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="79.6" cy="398" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="87.6" y="418" font-size="12" fill="#245BDB" font-weight="bold">34.4</text>
+<circle cx="255.3" cy="396.1" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="255.3" y="418.1" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">34.9</text>
+<circle cx="430.9" cy="392.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="430.9" y="414.4" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">35.9</text>
+<circle cx="606.6" cy="385.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="606.6" y="373.2" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">37.8</text>
+<circle cx="782.3" cy="370.6" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="782.3" y="358.6" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">41.7</text>
+<circle cx="957.9" cy="341.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="79.6,398.8 255.3,398 430.9,396.1 606.6,392.4 782.3,385.2 957.9,370.6" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.6" cy="398.8" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="255.3" cy="398" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="430.9" cy="396.1" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="606.6" cy="392.4" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="606.6" y="414.4" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">35.9</text>
+<circle cx="782.3" cy="385.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="782.3" y="407.2" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">37.8</text>
+<circle cx="957.9" cy="370.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="969.9" y="215.6" font-size="13" fill="#D83931" font-weight="bold">All-Linear（含 MLP）</text>
+<text x="969.9" y="231.6" font-size="12" fill="#D83931">83.3</text>
+<text x="969.9" y="342.4" font-size="13" fill="#245BDB" font-weight="bold">Attn QKV+O</text>
+<text x="969.9" y="358.4" font-size="12" fill="#245BDB">49.5</text>
+<text x="969.9" y="376.4" font-size="13" fill="#2EA121" font-weight="bold">Attn Q+V</text>
+<text x="969.9" y="392.4" font-size="12" fill="#2EA121">41.7</text>
+<text x="949.9" y="204.6" font-size="13" fill="#D83931" font-weight="bold" text-anchor="end">r=256 击穿单卡 80G</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_lora.py --scenario rank_sweep（Llama-3-70B，r=8..256）</text>
+</svg>

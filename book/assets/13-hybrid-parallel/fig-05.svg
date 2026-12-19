@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">TP 对齐且 PP 为 1 时重映射仅 0.059 秒，错配放大 16 倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Llama-3-70B BF16（64 卡 H100）六组训练到推理并行切分组合的重映射代价实算</text>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="172" width="1118" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="382" x2="1159" y2="382" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="172" x2="1159" y2="172" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="296" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">训练到推理拓扑组合</text>
+<text x="467.2" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">机内 NVLink</text>
+<text x="617.4" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">跨机 IB</text>
+<text x="757.5" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">HBM 重排</text>
+<text x="893" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">总耗时</text>
+<text x="974.4" y="155" font-size="14" fill="#1F2329" font-weight="bold">主导瓶颈</text>
+<text x="58" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">Meg(TP8,PP1) 到 vLLM(TP8)</text>
+<text x="467.2" y="197.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.0 GiB</text>
+<text x="617.4" y="197.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.0 GiB</text>
+<text x="757.5" y="197.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">14.0 ms</text>
+<text x="893" y="197.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">0.059 s</text>
+<text x="974.4" y="197.9" font-size="14" fill="#2EA121" font-weight="bold">HBM 张量重排</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">Meg(TP4,PP2) 到 vLLM(TP8)</text>
+<text x="467.2" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">57.5 GiB</text>
+<text x="617.4" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">8.2 GiB</text>
+<text x="757.5" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">14.0 ms</text>
+<text x="893" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">0.317 s</text>
+<text x="974.4" y="239.9" font-size="14" fill="#1F2329">IB 跨机汇聚</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">Meg(TP4,PP1) 到 vLLM(TP8)</text>
+<text x="467.2" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">115.1 GiB</text>
+<text x="617.4" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0 GiB</text>
+<text x="757.5" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">14.0 ms</text>
+<text x="893" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">0.402 s</text>
+<text x="974.4" y="281.9" font-size="14" fill="#1F2329">NVLink 重切</text>
+<text x="58" y="323.9" font-size="14" fill="#1F2329">FSDP2(TP8,DP8) 到 vLLM(TP8)</text>
+<text x="467.2" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.0 GiB</text>
+<text x="617.4" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">14.4 GiB</text>
+<text x="757.5" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">3.5 ms</text>
+<text x="893" y="323.9" font-size="14" fill="#1F2329" text-anchor="middle">0.425 s</text>
+<text x="974.4" y="323.9" font-size="14" fill="#1F2329">IB 跨机聚合</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">Meg(TP2,PP4) 到 vLLM(TP4)</text>
+<text x="467.2" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">24.7 GiB</text>
+<text x="617.4" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">24.7 GiB</text>
+<text x="757.5" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">28.1 ms</text>
+<text x="893" y="365.9" font-size="14" fill="#D46B08" font-weight="bold" text-anchor="middle">0.737 s</text>
+<text x="974.4" y="365.9" font-size="14" fill="#1F2329">IB 跨机汇聚</text>
+<text x="58" y="407.9" font-size="14" fill="#1F2329">FSDP2(TP4,DP16) 到 vLLM(TP8)</text>
+<text x="467.2" y="407.9" font-size="14" fill="#1F2329" text-anchor="middle">115.1 GiB</text>
+<text x="617.4" y="407.9" font-size="14" fill="#1F2329" text-anchor="middle">30.8 GiB</text>
+<text x="757.5" y="407.9" font-size="14" fill="#1F2329" text-anchor="middle">14.0 ms</text>
+<text x="893" y="407.9" font-size="14" fill="#D83931" font-weight="bold" text-anchor="middle">0.952 s</text>
+<text x="974.4" y="407.9" font-size="14" fill="#1F2329">IB + NVLink 双挤</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：sim_parallel.py --scenario reshard_matrix</text>
+</svg>

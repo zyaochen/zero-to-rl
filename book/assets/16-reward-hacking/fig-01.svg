@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 576" width="1200" height="576">
+<rect x="0" y="0" width="1200" height="576" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四类策略坍塌按可观测性与破坏速率落在四个象限</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">横轴看发现难易度（代理分是否掩盖退化），纵轴看一旦发生后的不可逆破坏速度</text>
+<rect x="156.5" y="152" width="495.8" height="150" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="quadrant"/>
+<text x="176.5" y="192.3" font-size="18" fill="#D83931" font-weight="bold">KL 漂移雪崩</text>
+<circle cx="180.5" cy="221" r="3" fill="#F54A45"/>
+<text x="192.5" y="225.9" font-size="14" fill="#1F2329">Step 198 突破 0.15 红线</text>
+<circle cx="180.5" cy="243" r="3" fill="#F54A45"/>
+<text x="192.5" y="247.9" font-size="14" fill="#1F2329">Clip 率飙升至 0.832</text>
+<circle cx="180.5" cy="265" r="3" fill="#F54A45"/>
+<text x="192.5" y="269.9" font-size="14" fill="#1F2329">代理与真分双双崩盘</text>
+<rect x="664.2" y="152" width="495.8" height="150" rx="12" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="quadrant"/>
+<text x="684.2" y="192.3" font-size="18" fill="#D83931" font-weight="bold">格式作弊 Hack</text>
+<circle cx="688.2" cy="221" r="3" fill="#F54A45"/>
+<text x="700.2" y="225.9" font-size="14" fill="#1F2329">Step 26 代理分虚高至 0.919</text>
+<circle cx="688.2" cy="243" r="3" fill="#F54A45"/>
+<text x="700.2" y="247.9" font-size="14" fill="#1F2329">真实通过率跌至 0.106</text>
+<circle cx="688.2" cy="265" r="3" fill="#F54A45"/>
+<text x="700.2" y="269.9" font-size="14" fill="#1F2329">必须靠外部验证集拦截</text>
+<rect x="156.5" y="314" width="495.8" height="150" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="quadrant"/>
+<text x="176.5" y="354.3" font-size="18" fill="#D46B08" font-weight="bold">熵崩塌锁死</text>
+<circle cx="180.5" cy="383" r="3" fill="#FF8800"/>
+<text x="192.5" y="387.9" font-size="14" fill="#1F2329">Step 64 熵跌破 0.20</text>
+<circle cx="180.5" cy="405" r="3" fill="#FF8800"/>
+<text x="192.5" y="409.9" font-size="14" fill="#1F2329">Pass@8 多样性先枯竭</text>
+<circle cx="180.5" cy="427" r="3" fill="#FF8800"/>
+<text x="192.5" y="431.9" font-size="14" fill="#1F2329">靠 Clip-Higher 拉长半衰期</text>
+<rect x="664.2" y="314" width="495.8" height="150" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="quadrant"/>
+<text x="684.2" y="354.3" font-size="18" fill="#245BDB" font-weight="bold">长度爆炸凑分</text>
+<circle cx="688.2" cy="383" r="3" fill="#3370FF"/>
+<text x="700.2" y="387.9" font-size="14" fill="#1F2329">Step 155 长度飙至 8,246</text>
+<circle cx="688.2" cy="405" r="3" fill="#3370FF"/>
+<text x="700.2" y="409.9" font-size="14" fill="#1F2329">KV 显存吃紧且真分回落</text>
+<circle cx="688.2" cy="427" r="3" fill="#3370FF"/>
+<text x="700.2" y="431.9" font-size="14" fill="#1F2329">靠软超长缓冲区间抑制</text>
+<polyline points="134.5,464 134.5,162" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="128.5,162 134.5,152 140.5,162" fill="#8F959E"/>
+<text x="134.5" y="142" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">不可逆坍塌速率</text>
+<text x="124.5" y="176" font-size="13" fill="#646A73" text-anchor="end">十步雪崩</text>
+<text x="124.5" y="456" font-size="13" fill="#646A73" text-anchor="end">百步渐进</text>
+<polyline points="156.5,484 1150,484" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1150,478 1160,484 1150,490" fill="#8F959E"/>
+<text x="156.5" y="506" font-size="13" fill="#646A73">显性退化</text>
+<text x="1160" y="506" font-size="13" fill="#646A73" text-anchor="end">隐蔽虚高</text>
+<text x="658.2" y="506" font-size="13" fill="#1F2329" font-weight="bold" text-anchor="middle">代理指标欺骗性（隐蔽度）</text>
+<text x="40" y="552" font-size="12" fill="#646A73" data-role="source">来源：RL-16 策略坍塌分类矩阵</text>
+</svg>

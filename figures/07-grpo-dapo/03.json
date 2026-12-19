@@ -1,0 +1,62 @@
+{
+  "type": "bars",
+  "title": "标准 GRPO 给短正确 8 倍单字权重，却对长错误惩罚缩水",
+  "subtitle": "每 1k Token 当量梯度权重绝对值对比：Dr.GRPO 与 DAPO 在 512 与 4,096 长度上完全等权",
+  "source": "来源：07-grpo-dapo/sim_grpo.py --scenario length-bias",
+  "series": [
+    {
+      "name": "GRPO |权重|",
+      "tone": "risk"
+    },
+    {
+      "name": "DAPO |权重|",
+      "tone": "main"
+    },
+    {
+      "name": "Dr.GRPO |权重|",
+      "tone": "good"
+    }
+  ],
+  "rows": [
+    {
+      "label": "中等题 短正确 (512)",
+      "values": [
+        1.953,
+        0.488,
+        0.122
+      ]
+    },
+    {
+      "label": "中等题 长正确 (4096)",
+      "values": [
+        0.244,
+        0.488,
+        0.122
+      ]
+    },
+    {
+      "label": "中等题 短错误 (512)",
+      "values": [
+        1.953,
+        0.488,
+        0.122
+      ]
+    },
+    {
+      "label": "中等题 长错误 (4096)",
+      "values": [
+        0.244,
+        0.488,
+        0.122
+      ]
+    },
+    {
+      "label": "极难题 短正确 (p=0.1)",
+      "values": [
+        5.859,
+        1.465,
+        0.22
+      ]
+    }
+  ]
+}

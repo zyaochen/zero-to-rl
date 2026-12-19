@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 574" width="1200" height="574">
+<rect x="0" y="0" width="1200" height="574" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">非对称截断加软超长缓冲，把熵半衰期拉长三倍到 230 步</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">对比标准对称 PPO 截断、硬截断、Clip-Higher 与软超长惩罚组合在 300 步时的多样性与截断率</text>
+<rect x="40" y="128" width="262" height="382" rx="12" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="71" cy="157" r="11" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="card-id"/>
+<text x="71" y="162" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">①</text>
+<text x="90" y="168.5" font-size="20" fill="#646A73" font-weight="bold" data-role="card-title">标准对称截断</text>
+<rect x="90" y="181" width="85.6" height="24" rx="12" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1" data-role="pill"/>
+<text x="132.8" y="197.2" font-size="12" fill="#646A73" text-anchor="middle" data-role="pill">熵快速枯竭</text>
+<line x1="60" y1="256" x2="282" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="290" font-size="14" fill="#646A73">截断区间</text>
+<text x="282" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.20 / 0.20</text>
+<line x1="60" y1="304" x2="282" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="328" font-size="14" fill="#646A73">熵半衰期</text>
+<rect x="218.5" y="313" width="63.5" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="274" y="328" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">72 步</text>
+<line x1="60" y1="342" x2="282" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="366" font-size="14" fill="#646A73">300 步残余熵</text>
+<text x="282" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.16</text>
+<line x1="60" y1="380" x2="282" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="404" font-size="14" fill="#646A73">超长截断率</text>
+<text x="282" y="404" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">18.4%</text>
+<line x1="60" y1="418" x2="282" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="442" font-size="14" fill="#646A73">Pass@1</text>
+<text x="282" y="442" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">61.2%</text>
+<line x1="60" y1="456" x2="282" y2="456" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="480" font-size="14" fill="#646A73">Pass@8</text>
+<text x="282" y="480" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">73.5%</text>
+<rect x="326" y="128" width="262" height="382" rx="12" fill="#FEF1F1" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="357" cy="157" r="11" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="card-id"/>
+<text x="357" y="162" font-size="13" fill="#D83931" font-weight="bold" text-anchor="middle">②</text>
+<text x="376" y="168.5" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">仅硬截断 8k</text>
+<rect x="376" y="181" width="98.3" height="24" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="pill"/>
+<text x="425.2" y="197.2" font-size="12" fill="#D83931" text-anchor="middle" data-role="pill">误罚有效推理</text>
+<line x1="346" y1="256" x2="568" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="290" font-size="14" fill="#646A73">截断区间</text>
+<text x="568" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.20 / 0.20</text>
+<line x1="346" y1="304" x2="568" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="328" font-size="14" fill="#646A73">熵半衰期</text>
+<text x="568" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">80 步</text>
+<line x1="346" y1="342" x2="568" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="366" font-size="14" fill="#646A73">300 步残余熵</text>
+<text x="568" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.19</text>
+<line x1="346" y1="380" x2="568" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="404" font-size="14" fill="#646A73">超长截断率</text>
+<rect x="492.7" y="389" width="75.3" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>
+<text x="560" y="404" font-size="14" fill="#D83931" font-weight="bold" text-anchor="end">24.6%</text>
+<line x1="346" y1="418" x2="568" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="442" font-size="14" fill="#646A73">Pass@1</text>
+<text x="568" y="442" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">58.8%</text>
+<line x1="346" y1="456" x2="568" y2="456" stroke="#EFF0F1" stroke-width="1"/>
+<text x="346" y="480" font-size="14" fill="#646A73">Pass@8</text>
+<text x="568" y="480" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">71.0%</text>
+<rect x="612" y="128" width="262" height="382" rx="12" fill="#FFF5EB" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<circle cx="643" cy="157" r="11" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="card-id"/>
+<text x="643" y="162" font-size="13" fill="#D46B08" font-weight="bold" text-anchor="middle">③</text>
+<text x="662" y="168.5" font-size="20" fill="#D46B08" font-weight="bold" data-role="card-title">Clip-Higher</text>
+<rect x="662" y="181" width="98.3" height="24" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1" data-role="pill"/>
+<text x="711.2" y="197.2" font-size="12" fill="#D46B08" text-anchor="middle" data-role="pill">释放低概率词</text>
+<line x1="632" y1="256" x2="854" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="290" font-size="14" fill="#646A73">截断区间</text>
+<text x="854" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.20 / 0.28</text>
+<line x1="632" y1="304" x2="854" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="328" font-size="14" fill="#646A73">熵半衰期</text>
+<text x="854" y="328" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">195 步</text>
+<line x1="632" y1="342" x2="854" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="366" font-size="14" fill="#646A73">300 步残余熵</text>
+<text x="854" y="366" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.58</text>
+<line x1="632" y1="380" x2="854" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="404" font-size="14" fill="#646A73">超长截断率</text>
+<text x="854" y="404" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">11.2%</text>
+<line x1="632" y1="418" x2="854" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="442" font-size="14" fill="#646A73">Pass@1</text>
+<text x="854" y="442" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">67.9%</text>
+<line x1="632" y1="456" x2="854" y2="456" stroke="#EFF0F1" stroke-width="1"/>
+<text x="632" y="480" font-size="14" fill="#646A73">Pass@8</text>
+<text x="854" y="480" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">84.2%</text>
+<rect x="898" y="128" width="262" height="382" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="910" y="127" width="238" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<circle cx="929" cy="157" r="11" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="card-id"/>
+<text x="929" y="162" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="middle">④</text>
+<text x="948" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">Clip-Higher +</text>
+<text x="948" y="199.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">软缓冲</text>
+<rect x="948" y="212" width="72.9" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="984.4" y="228.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">推荐配置</text>
+<line x1="918" y1="256" x2="1140" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="290" font-size="14" fill="#646A73">截断区间</text>
+<text x="1140" y="290" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.20 / 0.28</text>
+<line x1="918" y1="304" x2="1140" y2="304" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="328" font-size="14" fill="#646A73">熵半衰期</text>
+<rect x="1065.9" y="313" width="74.1" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="328" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">230 步</text>
+<line x1="918" y1="342" x2="1140" y2="342" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="366" font-size="14" fill="#646A73">300 步残余熵</text>
+<rect x="1082.3" y="351" width="57.7" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="366" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">0.66</text>
+<line x1="918" y1="380" x2="1140" y2="380" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="404" font-size="14" fill="#646A73">超长截断率</text>
+<rect x="1075.4" y="389" width="64.6" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="404" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">3.8%</text>
+<line x1="918" y1="418" x2="1140" y2="418" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="442" font-size="14" fill="#646A73">Pass@1</text>
+<rect x="1064.7" y="427" width="75.3" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="442" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">71.4%</text>
+<line x1="918" y1="456" x2="1140" y2="456" stroke="#EFF0F1" stroke-width="1"/>
+<text x="918" y="480" font-size="14" fill="#646A73">Pass@8</text>
+<rect x="1064.7" y="465" width="75.3" height="24" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="value-chip"/>
+<text x="1132" y="480" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="end">87.6%</text>
+<text x="40" y="550" font-size="12" fill="#646A73" data-role="source">来源：16-reward-hacking/sim_collapse_guard.py --scenario entropy</text>
+</svg>

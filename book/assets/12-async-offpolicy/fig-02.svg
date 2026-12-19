@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同步屏障让双池交替空等，异步流水把集群利用率推至 88%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">64 卡 H100（Qwen3.8-27B）同步交替模式与 40R:24T 异步解耦流水线对比</text>
+<rect x="40" y="137" width="14" height="14" rx="3" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5"/>
+<text x="62" y="149" font-size="13" fill="#646A73">生成有效计算</text>
+<rect x="176.7" y="137" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="198.7" y="149" font-size="13" fill="#646A73">训练有效更新</text>
+<rect x="313.4" y="137" width="14" height="14" rx="3" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="335.4" y="149" font-size="13" fill="#646A73">屏障与空转等待</text>
+<text x="193.7" y="200" font-size="14" fill="#1F2329" text-anchor="end">同步 64 卡全池</text>
+<rect x="208.7" y="178" width="264.5" height="34" rx="6" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1.5" data-role="span"/>
+<text x="341" y="199.5" font-size="13" fill="#245BDB" text-anchor="middle">满载生成</text>
+<rect x="475.2" y="178" width="424.4" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="687.5" y="199.5" font-size="13" fill="#646A73" text-anchor="middle">长尾空转气泡（48%）</text>
+<rect x="901.7" y="178" width="157.9" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="980.6" y="199.5" font-size="13" fill="#2EA121" text-anchor="middle">训练</text>
+<rect x="1061.6" y="178" width="33.5" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="1078.4" y="199.5" font-size="12" fill="#646A73" text-anchor="middle">同步</text>
+<text x="193.7" y="244" font-size="14" fill="#1F2329" text-anchor="end">异步生成池（40 卡）</text>
+<rect x="208.7" y="222" width="424.4" height="34" rx="6" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="span"/>
+<text x="420.9" y="243.5" font-size="13" fill="#245BDB" text-anchor="middle">连续批处理 97% 满载</text>
+<rect x="635.2" y="222" width="24.7" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<rect x="661.8" y="222" width="406.7" height="34" rx="6" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="span"/>
+<text x="865.1" y="243.5" font-size="13" fill="#245BDB" text-anchor="middle">连续批处理 97% 满载</text>
+<rect x="1070.5" y="222" width="24.7" height="34" rx="6" fill="#F5F6F7" stroke="#DEE0E3" stroke-width="1.5" data-role="span"/>
+<text x="193.7" y="288" font-size="14" fill="#1F2329" text-anchor="end">异步训练池（24 卡）</text>
+<rect x="208.7" y="266" width="317.8" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="367.6" y="287.5" font-size="13" fill="#2EA121" text-anchor="middle">消费步 t-1</text>
+<rect x="528.5" y="266" width="104.6" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="580.8" y="287.5" font-size="13" fill="#646A73" text-anchor="middle">等待</text>
+<rect x="635.2" y="266" width="326.7" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="798.5" y="287.5" font-size="13" fill="#2EA121" text-anchor="middle">消费步 t（利用 72.5%）</text>
+<rect x="963.9" y="266" width="131.3" height="34" rx="6" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" stroke-dasharray="6 4" data-role="span"/>
+<text x="1029.5" y="287.5" font-size="13" fill="#646A73" text-anchor="middle">等待</text>
+<polyline points="207.7,318 1114.1,318" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1114.1,312 1124.1,318 1114.1,324" fill="#8F959E"/>
+<line x1="207.7" y1="314" x2="207.7" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="207.7" y="338" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="385.4" y1="314" x2="385.4" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="385.4" y="338" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<line x1="563.1" y1="314" x2="563.1" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="563.1" y="338" font-size="12" fill="#646A73" text-anchor="middle">40</text>
+<line x1="740.8" y1="314" x2="740.8" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="740.8" y="338" font-size="12" fill="#646A73" text-anchor="middle">60</text>
+<line x1="918.4" y1="314" x2="918.4" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="918.4" y="338" font-size="12" fill="#646A73" text-anchor="middle">80</text>
+<line x1="1096.1" y1="314" x2="1096.1" y2="318" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1096.1" y="338" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<text x="1132.1" y="322.5" font-size="12" fill="#646A73">%</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：sim_async_rl.py --scenario split_balance</text>
+</svg>

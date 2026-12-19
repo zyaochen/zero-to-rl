@@ -1,0 +1,45 @@
+{
+  "type": "bars",
+  "title": "响应拉长至 16k 后 Rollout 占单步耗时 82.4% 成主瓶颈",
+  "subtitle": "64x H100 单步四阶段分解（B=512, G=8）：推理侧受 HBM 带宽约束，长度翻倍时占比持续抬升",
+  "source": "来源：08-hybrid-engine-arch/sim_arch.py --scenario step-profile",
+  "unit": "%",
+  "rows": [
+    {
+      "label": "Llama-3-70B（L=4k）",
+      "value": 48.0,
+      "tone": "base",
+      "note": "总 1287s，Rollout 617s"
+    },
+    {
+      "label": "Qwen3-8B（L=2k）",
+      "value": 52.2,
+      "tone": "main",
+      "note": "总 103s，Rollout 54s"
+    },
+    {
+      "label": "Qwen3.8-27B（L=4k）",
+      "value": 55.1,
+      "tone": "main",
+      "note": "总 574s，Rollout 317s"
+    },
+    {
+      "label": "Qwen3-8B（L=8k）",
+      "value": 73.3,
+      "tone": "contrast",
+      "note": "总 530s，Rollout 388s"
+    },
+    {
+      "label": "Qwen3.5-35B-A3B（L=8k）",
+      "value": 78.1,
+      "tone": "contrast",
+      "note": "总 253s，MoE 算力省"
+    },
+    {
+      "label": "Qwen3-8B（L=16k）",
+      "value": 82.4,
+      "tone": "risk",
+      "note": "总 1505s，Rollout 1241s"
+    }
+  ]
+}

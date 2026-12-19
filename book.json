@@ -1,0 +1,19 @@
+{
+  "title": "从 0 开始大模型后训练与 RL 系统",
+  "repo": "zero-to-rl",
+  "github_user": "zyaochen",
+  "author": "陈子瑶",
+  "description": "从单卡 SFT/LoRA 显存账到 512 卡 Agentic RL 集群：DPO、PPO、GRPO/DAPO、verl/OpenRLHF 异构分离、权重同步、长尾 Rollout 气泡与稳定性交付。",
+  "prefix": "RL",
+  "index_stage": "索引",
+  "index_assets": "00-index",
+  "stages": [
+    "基础",
+    "算法",
+    "系统",
+    "实战"
+  ],
+  "min_cjk": 6500,
+  "banned_phrases": [],
+  "require_colab": true
+}

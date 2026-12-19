@@ -1,0 +1,25 @@
+{
+  "type": "sequence",
+  "title": "透传原始 token_id 加词元级 TIS 阻断双引擎数值漂移",
+  "subtitle": "从 Rollout 生成到 Trainer 反传的四方协作时序，关键在于杜绝二次分词并核对权重版本号",
+  "source": "来源：RL-18 双引擎数值对齐协议",
+  "actors": [
+    {"name": "Rollout 引擎", "sub": "FP8/BF16 解码", "tone": "main"},
+    {"name": "轨迹缓冲池", "sub": "原始 token_id", "tone": "base"},
+    {"name": "Trainer 引擎", "sub": "BF16/FP32 反传", "tone": "contrast"},
+    {"name": "门禁审计器", "sub": "版本与漂移校验", "tone": "good"}
+  ],
+  "sections": [
+    {"at": 0, "label": "阶段一：采样与防篡改打包"},
+    {"at": 4, "label": "阶段二：重算对数概率与 TIS 纠偏"}
+  ],
+  "messages": [
+    {"from": "Rollout 引擎", "to": "轨迹缓冲池", "text": "写入 raw token_ids + old_logp + version"},
+    {"from": "轨迹缓冲池", "to": "门禁审计器", "text": "校验 loss_mask 与 weight_version 一致"},
+    {"from": "门禁审计器", "to": "轨迹缓冲池", "text": "放行合规微批", "reply": true},
+    {"from": "轨迹缓冲池", "to": "Trainer 引擎", "text": "零重分词直传 token_ids"},
+    {"from": "Trainer 引擎", "to": "Trainer 引擎", "text": "FP32 重算 log_softmax 并求 delta_logp"},
+    {"from": "Trainer 引擎", "to": "门禁审计器", "text": "上报 P99 |delta_logp| 与 IS 比值"},
+    {"from": "门禁审计器", "to": "Trainer 引擎", "text": "施加词元级 TIS (cap=2.0) 后更新", "reply": true}
+  ]
+}

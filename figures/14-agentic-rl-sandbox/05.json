@@ -1,0 +1,45 @@
+{
+  "type": "timeline",
+  "title": "异步超发 1.3 倍剪掉长尾，单步墙钟从 114 秒降至 53.5 秒",
+  "subtitle": "目标收集 512 条六轮轨迹时，同步栅栏被最慢单条拖死，异步超发凑满即截断尾部长尾",
+  "source": "来源：14-agentic-rl-sandbox/sim_sandbox_pool.py --scenario hetero",
+  "axis": {"min": 0, "max": 120, "ticks": [0, 30, 60, 90, 120], "unit": "s"},
+  "lanes": [
+    {
+      "label": "同步栅栏 1.00x",
+      "spans": [
+        {"start": 0, "end": 48, "text": "主体完成 48s", "tone": "main"},
+        {"start": 48, "end": 114.26, "text": "干等最慢长尾 66.3s", "tone": "risk", "emph": true}
+      ]
+    },
+    {
+      "label": "异步超发 1.15x",
+      "spans": [
+        {"start": 0, "end": 61.53, "text": "满 512 条即截断 (1.86x)", "tone": "contrast"},
+        {"start": 61.53, "end": 114.26, "text": "取消尾部", "tone": "base", "dashed": true}
+      ]
+    },
+    {
+      "label": "异步超发 1.30x",
+      "spans": [
+        {"start": 0, "end": 53.50, "text": "推荐拐点 53.5s (2.14x)", "tone": "good", "emph": true},
+        {"start": 53.50, "end": 114.26, "text": "节省 60.8s", "tone": "base", "dashed": true}
+      ]
+    },
+    {
+      "label": "异步超发 1.50x",
+      "spans": [
+        {"start": 0, "end": 47.34, "text": "47.3s 但废工具 45.4%", "tone": "contrast"}
+      ]
+    }
+  ],
+  "markers": [
+    {"at": 53.5, "label": "1.30x 截断点", "tone": "good"},
+    {"at": 114.26, "label": "同步最慢尾", "tone": "risk"}
+  ],
+  "legend": [
+    {"label": "有效采集窗口", "tone": "good"},
+    {"label": "长尾空转气泡", "tone": "risk"},
+    {"label": "剪除的无效等待", "tone": "base", "style": "dashed"}
+  ]
+}

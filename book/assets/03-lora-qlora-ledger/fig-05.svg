@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 446" width="1200" height="446">
+<rect x="0" y="0" width="1200" height="446" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四款加速卡单卡装配上限：QLoRA 让 70B 跑进 80G，B200 才装 BF16</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">r=32、微批 1、序列 4096、全层重算（MoE 仅挂 Attn QKV+O）；括号为每百万词元成本</text>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1" data-role="table"/>
+<rect x="41" y="129" width="1118" height="43" rx="11" fill="#F5F6F7"/>
+<rect x="41" y="160" width="1118" height="12" fill="#F5F6F7"/>
+<rect x="41" y="298" width="1118" height="42" fill="#F0FBEF"/>
+<line x1="40" y1="172" x2="1160" y2="172" stroke="#DEE0E3" stroke-width="1"/>
+<line x1="41" y1="214" x2="1159" y2="214" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="256" x2="1159" y2="256" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#EFF0F1" stroke-width="1"/>
+<line x1="41" y1="298" x2="1159" y2="298" stroke="#8EE085" stroke-width="1"/>
+<line x1="41" y1="340" x2="1159" y2="340" stroke="#8EE085" stroke-width="1"/>
+<rect x="40" y="128" width="1120" height="254" rx="12" fill="none" stroke="#DEE0E3" stroke-width="1"/>
+<text x="58" y="155" font-size="14" fill="#1F2329" font-weight="bold">模型 / 模式</text>
+<text x="409.8" y="155" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">显存占用</text>
+<text x="505.7" y="155" font-size="14" fill="#1F2329" font-weight="bold">RTX PRO 6000</text>
+<text x="692.9" y="155" font-size="14" fill="#1F2329" font-weight="bold">H100 80G</text>
+<text x="854.6" y="155" font-size="14" fill="#1F2329" font-weight="bold">H200 141G</text>
+<text x="1016.3" y="155" font-size="14" fill="#1F2329" font-weight="bold">B200 180G</text>
+<text x="58" y="197.9" font-size="14" fill="#1F2329">Qwen3-8B BF16</text>
+<text x="409.8" y="197.9" font-size="14" fill="#1F2329" text-anchor="middle">21.79 GiB</text>
+<text x="505.7" y="197.9" font-size="14" fill="#1F2329">OK ($0.094)</text>
+<text x="692.9" y="197.9" font-size="14" fill="#1F2329">OK ($0.095)</text>
+<text x="854.6" y="197.9" font-size="14" fill="#1F2329">OK ($0.122)</text>
+<text x="1016.3" y="197.9" font-size="14" fill="#1F2329">OK ($0.077)</text>
+<text x="58" y="239.9" font-size="14" fill="#1F2329">Qwen3.8-27B BF16</text>
+<text x="409.8" y="239.9" font-size="14" fill="#1F2329" text-anchor="middle">60.53 GiB</text>
+<text x="505.7" y="239.9" font-size="14" fill="#1F2329">OK ($0.307)</text>
+<text x="692.9" y="239.9" font-size="14" fill="#1F2329">OK ($0.310)</text>
+<text x="854.6" y="239.9" font-size="14" fill="#1F2329">OK ($0.399)</text>
+<text x="1016.3" y="239.9" font-size="14" fill="#1F2329">OK ($0.253)</text>
+<text x="58" y="281.9" font-size="14" fill="#1F2329">Qwen3.5-35B-A3B QLoRA</text>
+<text x="409.8" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">21.99 GiB</text>
+<text x="505.7" y="281.9" font-size="14" fill="#1F2329">OK ($0.039)</text>
+<text x="692.9" y="281.9" font-size="14" fill="#1F2329">OK ($0.039)</text>
+<text x="854.6" y="281.9" font-size="14" fill="#1F2329">OK ($0.049)</text>
+<text x="1016.3" y="281.9" font-size="14" fill="#2EA121" font-weight="bold">OK ($0.032)</text>
+<text x="58" y="323.9" font-size="14" fill="#2EA121" font-weight="bold">Llama-3-70B BF16</text>
+<text x="409.8" y="323.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">147.23 GiB</text>
+<text x="505.7" y="323.9" font-size="14" fill="#D83931" font-weight="bold">OOM</text>
+<text x="692.9" y="323.9" font-size="14" fill="#D83931" font-weight="bold">OOM</text>
+<text x="854.6" y="323.9" font-size="14" fill="#D83931" font-weight="bold">OOM</text>
+<text x="1016.3" y="323.9" font-size="14" fill="#2EA121" font-weight="bold">OK ($0.658)</text>
+<text x="58" y="365.9" font-size="14" fill="#1F2329">Llama-3-70B QLoRA</text>
+<text x="409.8" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">49.64 GiB</text>
+<text x="505.7" y="365.9" font-size="14" fill="#1F2329">OK ($0.903)</text>
+<text x="692.9" y="365.9" font-size="14" fill="#1F2329">OK ($0.919)</text>
+<text x="854.6" y="365.9" font-size="14" fill="#1F2329">OK ($1.138)</text>
+<text x="1016.3" y="365.9" font-size="14" fill="#1F2329">OK ($0.746)</text>
+<text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：sim_lora.py --scenario fit_matrix</text>
+</svg>

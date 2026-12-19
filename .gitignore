@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+site/
+
+figures/.preview/
+.ruff_cache/
+.pytest_cache/

@@ -1,0 +1,107 @@
+{
+  "type": "graph",
+  "title": "PPO 四模型在单步内串起采样、打分与双网络更新",
+  "subtitle": "Actor 与 Critic 须保留完整优化器状态，Ref 与 RM 只跑前向推理，共占 36 B/参数静态显存",
+  "source": "来源：本文整理（经典 RLHF PPO 架构）",
+  "stages": [
+    {
+      "name": "在线采样",
+      "nodes": [
+        {
+          "id": "actor_gen",
+          "title": "Actor 生成",
+          "sub": "输出 y 与 old logp",
+          "tone": "main"
+        }
+      ]
+    },
+    {
+      "name": "评价与约束",
+      "nodes": [
+        {
+          "id": "ref",
+          "title": "Reference 前向",
+          "sub": "计算 Token 级 KL",
+          "tone": "base"
+        },
+        {
+          "id": "rm",
+          "title": "Reward 打分",
+          "sub": "终端标量奖励 r",
+          "tone": "contrast"
+        },
+        {
+          "id": "crit_v",
+          "title": "Critic 估值",
+          "sub": "预测每步 V(s_t)",
+          "tone": "extra"
+        }
+      ]
+    },
+    {
+      "name": "优势估计",
+      "nodes": [
+        {
+          "id": "gae",
+          "title": "GAE 反向递推",
+          "sub": "生成优势 A 与回报 R",
+          "tone": "good",
+          "emph": true
+        }
+      ]
+    },
+    {
+      "name": "双网更新",
+      "nodes": [
+        {
+          "id": "actor_up",
+          "title": "Actor 裁剪更新",
+          "sub": "16 B/参数 (AdamW)",
+          "tone": "main"
+        },
+        {
+          "id": "crit_up",
+          "title": "Critic 回归更新",
+          "sub": "16 B/参数 (AdamW)",
+          "tone": "extra"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "actor_gen",
+      "to": "ref"
+    },
+    {
+      "from": "actor_gen",
+      "to": "rm"
+    },
+    {
+      "from": "actor_gen",
+      "to": "crit_v"
+    },
+    {
+      "from": "ref",
+      "to": "gae"
+    },
+    {
+      "from": "rm",
+      "to": "gae"
+    },
+    {
+      "from": "crit_v",
+      "to": "gae"
+    },
+    {
+      "from": "gae",
+      "to": "actor_up",
+      "label": "A_t"
+    },
+    {
+      "from": "gae",
+      "to": "crit_up",
+      "label": "R_t"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1300 525" width="1300" height="525">
+<rect x="0" y="0" width="1300" height="525" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">滞后 4 步下非对称裁剪兼顾低方差与正优势探索空间</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">tau=4 离策略分布漂移下四种重要性采样修正估计器的方差、偏差与梯度信噪比对比</text>
+<rect x="40" y="128" width="287" height="333" rx="12" fill="#FEF1F1" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="168.5" font-size="20" fill="#D83931" font-weight="bold" data-role="card-title">朴素重要性采样</text>
+<rect x="60" y="181" width="111" height="24" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="pill"/>
+<text x="115.5" y="197.2" font-size="12" fill="#D83931" text-anchor="middle" data-role="pill">方差失控易爆梯</text>
+<text x="60" y="223.6" font-size="13" fill="#646A73">无截断无裁剪</text>
+<line x1="60" y1="245" x2="307" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="279" font-size="14" fill="#646A73">有效样本量</text>
+<text x="307" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.692</text>
+<line x1="60" y1="293" x2="307" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="317" font-size="14" fill="#646A73">权重方差</text>
+<text x="307" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.4625</text>
+<line x1="60" y1="331" x2="307" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="355" font-size="14" fill="#646A73">裁剪/截断</text>
+<text x="307" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.0%</text>
+<line x1="60" y1="369" x2="307" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="393" font-size="14" fill="#646A73">偏差代理</text>
+<text x="307" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">2.00%</text>
+<line x1="60" y1="407" x2="307" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="431" font-size="14" fill="#646A73">梯度信噪比</text>
+<text x="307" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1.424</text>
+<rect x="351" y="128" width="287" height="333" rx="12" fill="#F0F4FF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="371" y="168.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">PPO 对称裁剪</text>
+<rect x="371" y="181" width="111" height="24" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1" data-role="pill"/>
+<text x="426.5" y="197.2" font-size="12" fill="#245BDB" text-anchor="middle" data-role="pill">极稳但压抑探索</text>
+<text x="371" y="223.6" font-size="13" fill="#646A73">区间 [0.8, 1.2]</text>
+<line x1="371" y1="245" x2="618" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="279" font-size="14" fill="#646A73">有效样本量</text>
+<text x="618" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.966</text>
+<line x1="371" y1="293" x2="618" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="317" font-size="14" fill="#646A73">权重方差</text>
+<text x="618" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.0319</text>
+<line x1="371" y1="331" x2="618" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="355" font-size="14" fill="#646A73">裁剪/截断</text>
+<text x="618" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">75.9%</text>
+<line x1="371" y1="369" x2="618" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="393" font-size="14" fill="#646A73">偏差代理</text>
+<text x="618" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">4.01%</text>
+<line x1="371" y1="407" x2="618" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="431" font-size="14" fill="#646A73">梯度信噪比</text>
+<text x="618" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">3.321</text>
+<rect x="662" y="128" width="287" height="333" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="674" y="127" width="263" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<text x="682" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">非对称高裁剪</text>
+<rect x="682" y="181" width="98.3" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="731.2" y="197.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">低偏稳梯首选</text>
+<text x="682" y="223.6" font-size="13" fill="#646A73">DAPO [0.8, 1.28]</text>
+<line x1="682" y1="245" x2="929" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="279" font-size="14" fill="#646A73">有效样本量</text>
+<text x="929" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.957</text>
+<line x1="682" y1="293" x2="929" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="317" font-size="14" fill="#646A73">权重方差</text>
+<text x="929" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.0436</text>
+<line x1="682" y1="331" x2="929" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="355" font-size="14" fill="#646A73">裁剪/截断</text>
+<text x="929" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">72.7%</text>
+<line x1="682" y1="369" x2="929" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="393" font-size="14" fill="#646A73">偏差代理</text>
+<text x="929" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1.84%</text>
+<line x1="682" y1="407" x2="929" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="431" font-size="14" fill="#646A73">梯度信噪比</text>
+<text x="929" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">3.203</text>
+<rect x="973" y="128" width="287" height="333" rx="12" fill="#FFF5EB" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="993" y="168.5" font-size="20" fill="#D46B08" font-weight="bold" data-role="card-title">截断 IS / V-trace</text>
+<rect x="993" y="181" width="111" height="24" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1" data-role="pill"/>
+<text x="1048.5" y="197.2" font-size="12" fill="#D46B08" text-anchor="middle" data-role="pill">重尾方差仍偏高</text>
+<text x="993" y="223.6" font-size="13" fill="#646A73">上界截断 c=2.0</text>
+<line x1="993" y1="245" x2="1240" y2="245" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="279" font-size="14" fill="#646A73">有效样本量</text>
+<text x="1240" y="279" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.776</text>
+<line x1="993" y1="293" x2="1240" y2="293" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="317" font-size="14" fill="#646A73">权重方差</text>
+<text x="1240" y="317" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.2681</text>
+<line x1="993" y1="331" x2="1240" y2="331" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="355" font-size="14" fill="#646A73">裁剪/截断</text>
+<text x="1240" y="355" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">8.6%</text>
+<line x1="993" y1="369" x2="1240" y2="369" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="393" font-size="14" fill="#646A73">偏差代理</text>
+<text x="1240" y="393" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">3.68%</text>
+<line x1="993" y1="407" x2="1240" y2="407" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="431" font-size="14" fill="#646A73">梯度信噪比</text>
+<text x="1240" y="431" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1.704</text>
+<text x="40" y="501" font-size="12" fill="#646A73" data-role="source">来源：sim_async_rl.py --scenario is_correction</text>
+</svg>

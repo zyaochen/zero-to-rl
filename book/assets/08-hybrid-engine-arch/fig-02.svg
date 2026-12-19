@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 564" width="1200" height="564">
+<rect x="0" y="0" width="1200" height="564" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">现代 RL 训练系统将控制面、调度层与双执行引擎解耦</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">控制流走轻量单控制器保证算法易写，数据流留在 SPMD Worker 组内走 NCCL 与显存共享</text>
+<rect x="40" y="128" width="948" height="72" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="160.8" font-size="18" fill="#245BDB" font-weight="bold">算法控制面</text>
+<text x="60" y="182.2" font-size="12" fill="#646A73">单进程描述数据流</text>
+<rect x="239.2" y="144" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="357.3" y="169" font-size="14" fill="#1F2329" text-anchor="middle">PPO / GRPO / DAPO 主循环</text>
+<rect x="487.5" y="144" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="605.6" y="169" font-size="14" fill="#1F2329" text-anchor="middle">动态采样与超长过滤</text>
+<rect x="735.7" y="144" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="853.9" y="169" font-size="14" fill="#1F2329" text-anchor="middle">KL 与优势计算编排</text>
+<polyline points="514,203 514,215" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="508,215 514,225 520,215" fill="#8F959E"/>
+<rect x="40" y="228" width="948" height="72" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="260.8" font-size="18" fill="#D46B08" font-weight="bold">分布式调度层</text>
+<text x="60" y="282.2" font-size="12" fill="#646A73">Ray 资源池与 RPC</text>
+<rect x="239.2" y="244" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="357.3" y="269" font-size="14" fill="#1F2329" text-anchor="middle">RayWorkerGroup SPMD 分发</text>
+<rect x="487.5" y="244" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="605.6" y="269" font-size="14" fill="#1F2329" text-anchor="middle">PlacementGroup 卡池绑定</text>
+<rect x="735.7" y="244" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="853.9" y="269" font-size="14" fill="#1F2329" text-anchor="middle">有界异步轨迹缓冲队列</text>
+<polyline points="514,303 514,315" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="508,315 514,325 520,315" fill="#8F959E"/>
+<rect x="40" y="328" width="948" height="72" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="360.8" font-size="18" fill="#2EA121" font-weight="bold">异构执行引擎</text>
+<text x="60" y="382.2" font-size="12" fill="#646A73">推训各用最优并行</text>
+<rect x="239.2" y="344" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="357.3" y="369" font-size="14" fill="#1F2329" text-anchor="middle">Rollout：vLLM / SGLang</text>
+<rect x="487.5" y="344" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="605.6" y="369" font-size="14" fill="#1F2329" text-anchor="middle">Train：FSDP / Megatron</text>
+<rect x="735.7" y="344" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="853.9" y="369" font-size="14" fill="#1F2329" text-anchor="middle">Verifier：CPU 沙箱池</text>
+<polyline points="514,403 514,415" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="508,415 514,425 520,415" fill="#8F959E"/>
+<rect x="40" y="428" width="948" height="72" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="460.8" font-size="18" fill="#646A73" font-weight="bold">硬件与通信底盘</text>
+<text x="60" y="482.2" font-size="12" fill="#646A73">零拷贝与集合通信</text>
+<rect x="239.2" y="444" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="357.3" y="469" font-size="14" fill="#1F2329" text-anchor="middle">NVLink / NVSwitch 机内重切</text>
+<rect x="487.5" y="444" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="605.6" y="469" font-size="14" fill="#1F2329" text-anchor="middle">IB / RoCE 跨机权重广播</text>
+<rect x="735.7" y="444" width="236.3" height="40" rx="8" fill="#FFFFFF" stroke="#C9CDD4" stroke-width="1" data-role="layer-chip"/>
+<text x="853.9" y="469" font-size="14" fill="#1F2329" text-anchor="middle">CuMemAllocator 显存池</text>
+<rect x="1000" y="128" width="160" height="372" rx="12" fill="#F6F1FE" stroke="#AD82F7" stroke-width="1.5" data-role="side"/>
+<text x="1080" y="162" font-size="18" fill="#6425D0" font-weight="bold" text-anchor="middle">旁路观测面</text>
+<rect x="1016" y="184" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#AD82F7" stroke-width="1"/>
+<text x="1080" y="211" font-size="14" fill="#1F2329" text-anchor="middle">步耗时拆解</text>
+<rect x="1016" y="238" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#AD82F7" stroke-width="1"/>
+<text x="1080" y="265" font-size="14" fill="#1F2329" text-anchor="middle">策略滞后监控</text>
+<rect x="1016" y="292" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#AD82F7" stroke-width="1"/>
+<text x="1080" y="319" font-size="14" fill="#1F2329" text-anchor="middle">ESS 与熵曲线</text>
+<rect x="1016" y="346" width="128" height="44" rx="8" fill="#FFFFFF" stroke="#AD82F7" stroke-width="1"/>
+<text x="1080" y="373" font-size="14" fill="#1F2329" text-anchor="middle">异常自动熔断</text>
+<text x="40" y="540" font-size="12" fill="#646A73" data-role="source">来源：verl HybridFlow / OpenRLHF / slime 架构共性抽象</text>
+</svg>

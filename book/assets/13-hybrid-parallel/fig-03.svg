@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1300 556" width="1300" height="556">
+<rect x="0" y="0" width="1300" height="556" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">64 卡 70B 训练：FSDP2 省显存，Megatron 重映射快三倍</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Llama-3-70B 16k 上下文映射到 vLLM TP8 时四套主流并行方案的综合账本</text>
+<rect x="40" y="128" width="287" height="364" rx="12" fill="#F0F4FF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="60" y="168.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">FSDP2 (TP4, CP2)</text>
+<rect x="60" y="181" width="72.9" height="24" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1" data-role="pill"/>
+<text x="96.4" y="197.2" font-size="12" fill="#245BDB" text-anchor="middle" data-role="pill">最省显存</text>
+<text x="60" y="223.6" font-size="13" fill="#646A73">DP=8 · ZeRO-3 全切</text>
+<line x1="60" y1="276" x2="307" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="310" font-size="14" fill="#646A73">单卡显存</text>
+<text x="307" y="310" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">22.7 GiB</text>
+<line x1="60" y1="324" x2="307" y2="324" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="348" font-size="14" fill="#646A73">PP 气泡</text>
+<text x="307" y="348" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.0%</text>
+<line x1="60" y1="362" x2="307" y2="362" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="386" font-size="14" fill="#646A73">训练步时</text>
+<text x="307" y="386" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">83.11 s</text>
+<line x1="60" y1="400" x2="307" y2="400" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="424" font-size="14" fill="#646A73">重映射耗时</text>
+<text x="307" y="424" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.90 s</text>
+<line x1="60" y1="438" x2="307" y2="438" stroke="#EFF0F1" stroke-width="1"/>
+<text x="60" y="462" font-size="14" fill="#646A73">单步合计</text>
+<text x="307" y="462" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">84.01 s</text>
+<rect x="351" y="128" width="287" height="364" rx="12" fill="#F0F4FF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="371" y="168.5" font-size="20" fill="#245BDB" font-weight="bold" data-role="card-title">FSDP2 (TP8, CP1)</text>
+<rect x="371" y="181" width="96.4" height="24" rx="12" fill="#E1EAFF" stroke="#82A7FC" stroke-width="1" data-role="pill"/>
+<text x="419.2" y="197.2" font-size="12" fill="#245BDB" text-anchor="middle" data-role="pill">省掉 TP 重切</text>
+<text x="371" y="223.6" font-size="13" fill="#646A73">DP=8 · TP 对齐推理</text>
+<line x1="371" y1="276" x2="618" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="310" font-size="14" fill="#646A73">单卡显存</text>
+<text x="618" y="310" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">22.7 GiB</text>
+<line x1="371" y1="324" x2="618" y2="324" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="348" font-size="14" fill="#646A73">PP 气泡</text>
+<text x="618" y="348" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.0%</text>
+<line x1="371" y1="362" x2="618" y2="362" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="386" font-size="14" fill="#646A73">训练步时</text>
+<text x="618" y="386" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">82.80 s</text>
+<line x1="371" y1="400" x2="618" y2="400" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="424" font-size="14" fill="#646A73">重映射耗时</text>
+<text x="618" y="424" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.43 s</text>
+<line x1="371" y1="438" x2="618" y2="438" stroke="#EFF0F1" stroke-width="1"/>
+<text x="371" y="462" font-size="14" fill="#646A73">单步合计</text>
+<text x="618" y="462" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">83.22 s</text>
+<rect x="662" y="128" width="287" height="364" rx="12" fill="#F0FBEF" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<rect x="674" y="127" width="263" height="3" rx="1.5" fill="#34C724" data-role="colorline"/>
+<text x="682" y="168.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">Megatron (TP8,</text>
+<text x="682" y="199.5" font-size="20" fill="#2EA121" font-weight="bold" data-role="card-title">PP2)</text>
+<rect x="682" y="212" width="85.6" height="24" rx="12" fill="#E4FAE1" stroke="#8EE085" stroke-width="1" data-role="pill"/>
+<text x="724.8" y="228.2" font-size="12" fill="#2EA121" text-anchor="middle" data-role="pill">端到端最快</text>
+<text x="682" y="254.6" font-size="13" fill="#646A73">DP=4 · 分布式优化器</text>
+<line x1="682" y1="276" x2="929" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="310" font-size="14" fill="#646A73">单卡显存</text>
+<text x="929" y="310" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">35.0 GiB</text>
+<line x1="682" y1="324" x2="929" y2="324" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="348" font-size="14" fill="#646A73">PP 气泡</text>
+<text x="929" y="348" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">1.5%</text>
+<line x1="682" y1="362" x2="929" y2="362" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="386" font-size="14" fill="#646A73">训练步时</text>
+<text x="929" y="386" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">82.72 s</text>
+<line x1="682" y1="400" x2="929" y2="400" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="424" font-size="14" fill="#646A73">重映射耗时</text>
+<text x="929" y="424" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.27 s</text>
+<line x1="682" y1="438" x2="929" y2="438" stroke="#EFF0F1" stroke-width="1"/>
+<text x="682" y="462" font-size="14" fill="#646A73">单步合计</text>
+<text x="929" y="462" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">82.99 s</text>
+<rect x="973" y="128" width="287" height="364" rx="12" fill="#FFF5EB" stroke="#C9CDD4" stroke-width="1.5" data-role="card"/>
+<text x="993" y="168.5" font-size="20" fill="#D46B08" font-weight="bold" data-role="card-title">Megatron (TP4,</text>
+<text x="993" y="199.5" font-size="20" fill="#D46B08" font-weight="bold" data-role="card-title">PP4)</text>
+<rect x="993" y="212" width="72.9" height="24" rx="12" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1" data-role="pill"/>
+<text x="1029.4" y="228.2" font-size="12" fill="#D46B08" text-anchor="middle" data-role="pill">气泡抬头</text>
+<text x="993" y="254.6" font-size="13" fill="#646A73">DP=4 · 深流水线</text>
+<line x1="993" y1="276" x2="1240" y2="276" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="310" font-size="14" fill="#646A73">单卡显存</text>
+<text x="1240" y="310" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">38.8 GiB</text>
+<line x1="993" y1="324" x2="1240" y2="324" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="348" font-size="14" fill="#646A73">PP 气泡</text>
+<text x="1240" y="348" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">4.5%</text>
+<line x1="993" y1="362" x2="1240" y2="362" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="386" font-size="14" fill="#646A73">训练步时</text>
+<text x="1240" y="386" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">84.66 s</text>
+<line x1="993" y1="400" x2="1240" y2="400" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="424" font-size="14" fill="#646A73">重映射耗时</text>
+<text x="1240" y="424" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">0.40 s</text>
+<line x1="993" y1="438" x2="1240" y2="438" stroke="#EFF0F1" stroke-width="1"/>
+<text x="993" y="462" font-size="14" fill="#646A73">单步合计</text>
+<text x="1240" y="462" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">85.06 s</text>
+<text x="40" y="532" font-size="12" fill="#646A73" data-role="source">来源：sim_parallel.py --scenario fsdp2_vs_megatron</text>
+</svg>

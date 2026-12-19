@@ -1,0 +1,94 @@
+{
+  "type": "graph",
+  "title": "RLVR 判定面通过快慢分级与沙箱隔离控制长尾风险",
+  "subtitle": "廉价正则先筛格式与直接匹配，高耗时符号等价与代码单测下沉至带超时熔断的 CPU 池",
+  "source": "来源：本文整理（对齐 verl / OpenRLHF 异步 Verifier 架构）",
+  "stages": [
+    {
+      "name": "生成输出",
+      "nodes": [
+        {
+          "id": "roll",
+          "title": "Rollout 批量回复",
+          "sub": "4,096 条/步",
+          "tone": "main"
+        }
+      ]
+    },
+    {
+      "name": "快路径筛选",
+      "nodes": [
+        {
+          "id": "fmt",
+          "title": "格式与正则提取",
+          "sub": "＜1 ms 零容器开销",
+          "tone": "good"
+        },
+        {
+          "id": "route",
+          "title": "任务类型路由",
+          "sub": "数学 / 代码 / 工具",
+          "tone": "base"
+        }
+      ]
+    },
+    {
+      "name": "隔离判定池",
+      "nodes": [
+        {
+          "id": "sympy",
+          "title": "SymPy 符号核验",
+          "sub": "P50 4.1 ms, τ=2 s",
+          "tone": "good"
+        },
+        {
+          "id": "box",
+          "title": "暖池代码沙箱",
+          "sub": "超时熔断 τ=5 s",
+          "tone": "contrast",
+          "emph": true
+        }
+      ]
+    },
+    {
+      "name": "训练回传",
+      "nodes": [
+        {
+          "id": "rew",
+          "title": "标量奖励与掩码",
+          "sub": "0/1 真值 + 软长度罚",
+          "tone": "main"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "roll",
+      "to": "fmt"
+    },
+    {
+      "from": "roll",
+      "to": "route"
+    },
+    {
+      "from": "fmt",
+      "to": "sympy",
+      "label": "提取答案"
+    },
+    {
+      "from": "route",
+      "to": "box",
+      "label": "派发单测"
+    },
+    {
+      "from": "sympy",
+      "to": "rew"
+    },
+    {
+      "from": "box",
+      "to": "rew",
+      "tone": "contrast"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">IPO 超过靶心 5.0 反向回拉，DPO 与 SimPO 持续正向外推</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">隐式差值 h 从 -4 增至 +10 时的有效梯度推动力（-dL/dh）；IPO 设为 tau=0.1（靶心 5.0）</text>
+<text x="40" y="140" font-size="12" fill="#646A73">梯度推动力（IPO 原值 / DPO与SimPO×100）</text>
+<line x1="79.8" y1="452" x2="952" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="69.8" y="456" font-size="12" fill="#646A73" text-anchor="end">-20</text>
+<line x1="79.8" y1="377" x2="952" y2="377" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.8" y="381" font-size="12" fill="#646A73" text-anchor="end">-10</text>
+<line x1="79.8" y1="302" x2="952" y2="302" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.8" y="306" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="79.8" y1="227" x2="952" y2="227" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.8" y="231" font-size="12" fill="#646A73" text-anchor="end">10</text>
+<line x1="79.8" y1="152" x2="952" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="69.8" y="156" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<text x="79.8" y="474" font-size="12" fill="#646A73" text-anchor="middle">-4.0</text>
+<text x="225.2" y="474" font-size="12" fill="#646A73" text-anchor="middle">-2.0</text>
+<text x="370.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">0.0</text>
+<text x="515.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">+2.0</text>
+<text x="661.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">+5.0</text>
+<text x="806.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">+8.0</text>
+<text x="952" y="474" font-size="12" fill="#646A73" text-anchor="middle">+10.0</text>
+<text x="515.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">隐式对数似然差 h</text>
+<polyline points="79.8,167 225.2,197 370.6,227 515.9,257 661.3,302 806.6,347 952,377" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="79.8" cy="167" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="225.2" cy="197" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="225.2" y="219" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">14</text>
+<circle cx="370.6" cy="227" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="370.6" y="215" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">10</text>
+<circle cx="515.9" cy="257" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="515.9" y="245" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">6</text>
+<circle cx="661.3" cy="302" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="661.3" y="290" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">0</text>
+<circle cx="806.6" cy="347" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<text x="806.6" y="335" font-size="12" fill="#2EA121" font-weight="bold" text-anchor="middle">-6</text>
+<circle cx="952" cy="377" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="79.8,173 225.2,182 370.6,192.5 515.9,205.2 661.3,227 806.6,248.8 952,261.5" fill="none" stroke="#BBBFC4" stroke-width="2.5"/>
+<circle cx="79.8" cy="173" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="225.2" cy="182" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="370.6" cy="192.5" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="515.9" cy="205.2" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="661.3" cy="227" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="806.6" cy="248.8" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<circle cx="952" cy="261.5" r="4" fill="#FFFFFF" stroke="#BBBFC4" stroke-width="2" data-role="series-point"/>
+<polyline points="79.8,257 225.2,260.8 370.6,264.5 515.9,268.2 661.3,273.5 806.6,278.8 952,281.8" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="79.8" cy="257" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="87.8" y="247" font-size="12" fill="#D83931" font-weight="bold">6</text>
+<circle cx="225.2" cy="260.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="225.2" y="248.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">5.5</text>
+<circle cx="370.6" cy="264.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="370.6" y="252.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">5</text>
+<circle cx="515.9" cy="268.2" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="515.9" y="290.2" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">4.5</text>
+<circle cx="661.3" cy="273.5" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="661.3" y="261.5" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">3.8</text>
+<circle cx="806.6" cy="278.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="806.6" y="266.8" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">3.1</text>
+<circle cx="952" cy="281.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="964" y="266" font-size="13" fill="#646A73" font-weight="bold">SimPO 推动力×100</text>
+<text x="964" y="296.5" font-size="13" fill="#D83931" font-weight="bold">DPO 推动力×100</text>
+<text x="964" y="312.5" font-size="12" fill="#D83931">2.7</text>
+<text x="964" y="378" font-size="13" fill="#2EA121" font-weight="bold">IPO 推动力（tau=0.1）</text>
+<text x="964" y="394" font-size="12" fill="#2EA121">-10</text>
+<text x="653.3" y="322" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">h=5.0 归零停止</text>
+<text x="944" y="397" font-size="13" fill="#2EA121" font-weight="bold" text-anchor="end">越界后变负回拉</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_dpo.py --scenario dynamics（为同轴展示将 DPO 与 SimPO 推动力放大 100 倍）</text>
+</svg>

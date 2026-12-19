@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 488" width="1200" height="488">
+<rect x="0" y="0" width="1200" height="488" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">8 卡 H100 跑 27B：DPO 因词表峰值爆显存，PPO 超上限 50 GiB</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">ZeRO-3 分片、序列长度 2560、未分块 FP32 Logits；红色虚线为单卡 H100 80 GiB HBM 上限</text>
+<rect x="166.8" y="130" width="12" height="12" rx="3" fill="#3370FF"/>
+<text x="184.8" y="141" font-size="13" fill="#646A73">Qwen3-8B（8卡）</text>
+<rect x="332.7" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="350.7" y="141" font-size="13" fill="#646A73">Qwen3.8-27B（8卡）</text>
+<text x="152.8" y="186.9" font-size="14" fill="#1F2329" text-anchor="end">SFT（微批 2）</text>
+<rect x="166.8" y="160" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="160" width="181.3" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="356" y="174.5" font-size="13" fill="#646A73">26.62 GiB</text>
+<rect x="166.8" y="184" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="184" width="457.7" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="632.5" y="198.5" font-size="13" fill="#646A73">67.22 GiB</text>
+<text x="152.8" y="250.9" font-size="14" fill="#1F2329" text-anchor="end">GRPO（G=8）</text>
+<rect x="166.8" y="224" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="224" width="194.3" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="369" y="238.5" font-size="13" fill="#646A73">28.53 GiB</text>
+<rect x="166.8" y="248" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="248" width="500.5" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="675.3" y="262.5" font-size="13" fill="#646A73">73.51 GiB</text>
+<text x="152.8" y="314.9" font-size="14" fill="#1F2329" text-anchor="end">DPO（双倍批）</text>
+<rect x="166.8" y="288" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="288" width="247.8" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="422.5" y="302.5" font-size="13" fill="#646A73">36.39 GiB</text>
+<rect x="166.8" y="312" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="312" width="591.9" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="766.7" y="326.5" font-size="13" fill="#646A73">86.93 GiB</text>
+<text x="152.8" y="378.9" font-size="14" fill="#1F2329" text-anchor="end">PPO（四角色）</text>
+<rect x="166.8" y="352" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="352" width="311.1" height="20" rx="4" fill="#3370FF" data-role="bar"/>
+<text x="485.9" y="366.5" font-size="13" fill="#646A73">45.69 GiB</text>
+<rect x="166.8" y="376" width="993.2" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="166.8" y="376" width="885.7" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1060.5" y="390.5" font-size="13" fill="#646A73">130.08 GiB</text>
+<line x1="711.5" y1="154" x2="711.5" y2="246" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="711.5" y1="270" x2="711.5" y2="402" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="711.5" y="420" font-size="12" fill="#646A73" text-anchor="middle">H100 80 GiB 上限</text>
+<text x="40" y="464" font-size="12" fill="#646A73" data-role="source">来源：sim_ledger.py --scenario memory（Qwen3-8B 与 Qwen3.8-27B @ 8x H100）</text>
+</svg>

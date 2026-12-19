@@ -1,0 +1,41 @@
+{
+  "type": "timeline",
+  "title": "同步屏障让双池交替空等，异步流水把集群利用率推至 88%",
+  "subtitle": "64 卡 H100（Qwen3.8-27B）同步交替模式与 40R:24T 异步解耦流水线对比",
+  "source": "来源：sim_async_rl.py --scenario split_balance",
+  "axis": {"min": 0, "max": 100, "ticks": [0, 20, 40, 60, 80, 100], "unit": "%"},
+  "legend": [
+    {"label": "生成有效计算", "tone": "main"},
+    {"label": "训练有效更新", "tone": "good"},
+    {"label": "屏障与空转等待", "tone": "base", "style": "dashed"}
+  ],
+  "lanes": [
+    {
+      "label": "同步 64 卡全池",
+      "spans": [
+        {"start": 0, "end": 30, "text": "满载生成", "tone": "main"},
+        {"start": 30, "end": 78, "text": "长尾空转气泡（48%）", "tone": "base", "dashed": true},
+        {"start": 78, "end": 96, "text": "训练", "tone": "good"},
+        {"start": 96, "end": 100, "text": "同步", "tone": "base"}
+      ]
+    },
+    {
+      "label": "异步生成池（40 卡）",
+      "spans": [
+        {"start": 0, "end": 48, "text": "连续批处理 97% 满载", "tone": "main", "emph": true},
+        {"start": 48, "end": 51, "text": "热更", "tone": "base"},
+        {"start": 51, "end": 97, "text": "连续批处理 97% 满载", "tone": "main", "emph": true},
+        {"start": 97, "end": 100, "text": "热更", "tone": "base"}
+      ]
+    },
+    {
+      "label": "异步训练池（24 卡）",
+      "spans": [
+        {"start": 0, "end": 36, "text": "消费步 t-1", "tone": "good"},
+        {"start": 36, "end": 48, "text": "等待", "tone": "base", "dashed": true},
+        {"start": 48, "end": 85, "text": "消费步 t（利用 72.5%）", "tone": "good"},
+        {"start": 85, "end": 100, "text": "等待", "tone": "base", "dashed": true}
+      ]
+    }
+  ]
+}

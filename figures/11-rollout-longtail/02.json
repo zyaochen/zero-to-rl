@@ -1,0 +1,15 @@
+{
+  "type": "line",
+  "title": "批次从 64 扩到 2048，极值比由 11.7 倍拉升至 14.6 倍",
+  "subtitle": "重尾长度分布（截断帕累托 alpha=1.65，上限 32k）下批次规模对最长与均值比及槽位气泡的影响",
+  "source": "来源：sim_rollout_tail.py --scenario tail_stats",
+  "x": {"title": "单步生成轨迹总数 N = B × G", "labels": ["64", "128", "256", "512", "1024", "2048"]},
+  "y": {"title": "最长/均值比（倍）", "min": 10, "max": 16},
+  "series": [
+    {"name": "Max/Mean 极值比（倍）", "values": [11.68, 11.73, 14.12, 13.12, 14.51, 14.58], "tone": "risk", "labels": true}
+  ],
+  "notes": [
+    {"series": 0, "index": 0, "text": "64 条即出现 91.4% 槽位空置"},
+    {"series": 0, "index": 5, "text": "2048 条时槽位气泡达 93.1%"}
+  ]
+}

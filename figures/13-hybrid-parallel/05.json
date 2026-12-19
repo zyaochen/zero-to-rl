@@ -1,0 +1,17 @@
+{
+  "type": "table",
+  "title": "TP 对齐且 PP 为 1 时重映射仅 0.059 秒，错配放大 16 倍",
+  "subtitle": "Llama-3-70B BF16（64 卡 H100）六组训练到推理并行切分组合的重映射代价实算",
+  "source": "来源：sim_parallel.py --scenario reshard_matrix",
+  "columns": ["训练到推理拓扑组合", "机内 NVLink", "跨机 IB", "HBM 重排", "总耗时", "主导瓶颈"],
+  "highlight_row": 0,
+  "tone": "good",
+  "rows": [
+    ["Meg(TP8,PP1) 到 vLLM(TP8)", "0.0 GiB", "0.0 GiB", "14.0 ms", {"text": "0.059 s", "tone": "good", "bold": true}, "HBM 张量重排"],
+    ["Meg(TP4,PP2) 到 vLLM(TP8)", "57.5 GiB", "8.2 GiB", "14.0 ms", "0.317 s", "IB 跨机汇聚"],
+    ["Meg(TP4,PP1) 到 vLLM(TP8)", "115.1 GiB", "0.0 GiB", "14.0 ms", "0.402 s", "NVLink 重切"],
+    ["FSDP2(TP8,DP8) 到 vLLM(TP8)", "0.0 GiB", "14.4 GiB", "3.5 ms", "0.425 s", "IB 跨机聚合"],
+    ["Meg(TP2,PP4) 到 vLLM(TP4)", "24.7 GiB", "24.7 GiB", "28.1 ms", {"text": "0.737 s", "tone": "contrast"}, "IB 跨机汇聚"],
+    ["FSDP2(TP4,DP16) 到 vLLM(TP8)", "115.1 GiB", "30.8 GiB", "14.0 ms", {"text": "0.952 s", "tone": "risk", "bold": true}, "IB + NVLink 双挤"]
+  ]
+}

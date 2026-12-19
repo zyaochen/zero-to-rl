@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 672" width="1200" height="672">
+<rect x="0" y="0" width="1200" height="672" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">PPO 四模型静态显存是 GRPO 两倍，27B 八卡击穿 H100</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">ZeRO-3 单卡静态显存（GiB，不含激活与 KV Cache）；虚线为 H100 80 GiB 物理红线</text>
+<rect x="225.1" y="130" width="12" height="12" rx="3" fill="#F54A45"/>
+<text x="243.1" y="141" font-size="13" fill="#646A73">PPO 四模型</text>
+<rect x="344.9" y="130" width="12" height="12" rx="3" fill="#FF8800"/>
+<text x="362.9" y="141" font-size="13" fill="#646A73">PPO-RLVR 三模型</text>
+<rect x="508.1" y="130" width="12" height="12" rx="3" fill="#34C724"/>
+<text x="526.1" y="141" font-size="13" fill="#646A73">GRPO 双模型</text>
+<text x="211.1" y="198.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3-8B（8 卡）</text>
+<rect x="225.1" y="160" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="160" width="258.7" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="491.8" y="174.5" font-size="13" fill="#646A73">34.3 G</text>
+<rect x="225.1" y="184" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="184" width="244.4" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="477.5" y="198.5" font-size="13" fill="#646A73">32.4 G</text>
+<rect x="225.1" y="208" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="208" width="129.7" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="362.9" y="222.5" font-size="13" fill="#646A73">17.2 G</text>
+<text x="211.1" y="286.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（8 卡）</text>
+<rect x="225.1" y="248" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="248" width="853.8" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="1086.9" y="262.5" font-size="13" fill="#646A73">113.2 G</text>
+<rect x="225.1" y="272" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="272" width="806.3" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="1039.4" y="286.5" font-size="13" fill="#646A73">106.9 G</text>
+<rect x="225.1" y="296" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="296" width="426.9" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="660" y="310.5" font-size="13" fill="#646A73">56.6 G</text>
+<text x="211.1" y="374.9" font-size="14" fill="#1F2329" text-anchor="end">Qwen3.8-27B（32 卡）</text>
+<rect x="225.1" y="336" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="336" width="213.4" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="446.6" y="350.5" font-size="13" fill="#646A73">28.3 G</text>
+<rect x="225.1" y="360" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="360" width="201.4" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="434.5" y="374.5" font-size="13" fill="#646A73">26.7 G</text>
+<rect x="225.1" y="384" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="384" width="106.3" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="339.5" y="398.5" font-size="13" fill="#646A73">14.1 G</text>
+<text x="211.1" y="462.9" font-size="14" fill="#1F2329" text-anchor="end">Llama-3-70B（32 卡）</text>
+<rect x="225.1" y="424" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="424" width="558.1" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="791.3" y="438.5" font-size="13" fill="#646A73">74 G</text>
+<rect x="225.1" y="448" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="448" width="527.2" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="760.3" y="462.5" font-size="13" fill="#646A73">69.9 G</text>
+<rect x="225.1" y="472" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="472" width="279.1" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="512.2" y="486.5" font-size="13" fill="#646A73">37 G</text>
+<text x="211.1" y="550.9" font-size="14" fill="#1F2329" text-anchor="end">Llama-3-70B（64 卡）</text>
+<rect x="225.1" y="512" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="512" width="279.1" height="20" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="512.2" y="526.5" font-size="13" fill="#646A73">37 G</text>
+<rect x="225.1" y="536" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="536" width="263.2" height="20" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="496.4" y="550.5" font-size="13" fill="#646A73">34.9 G</text>
+<rect x="225.1" y="560" width="934.9" height="20" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="225.1" y="560" width="139.5" height="20" rx="4" fill="#34C724" data-role="bar"/>
+<text x="372.7" y="574.5" font-size="13" fill="#646A73">18.5 G</text>
+<line x1="828.5" y1="154" x2="828.5" y2="586" stroke="#8F959E" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="828.5" y="604" font-size="12" fill="#646A73" text-anchor="middle">H100 80 GiB</text>
+<text x="40" y="648" font-size="12" fill="#646A73" data-role="source">来源：06-ppo-clip-gae/sim_ppo.py --scenario memory</text>
+</svg>

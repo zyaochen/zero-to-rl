@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 420" width="1200" height="420">
+<rect x="0" y="0" width="1200" height="420" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">复合三步熔断零误报提前 28 步止损，单次省 869 卡时</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">500 步压测（Step 240 作弊起势、Step 285 不可逆、128 张 H100）下四类监控策略节省的 GPU 卡时</text>
+<rect x="40" y="129.6" width="1120" height="46" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1" data-role="callout"/>
+<rect x="40" y="129.6" width="4" height="46" rx="2" fill="#34C724"/>
+<text x="60" y="157.5" font-size="14" fill="#2EA121" font-weight="bold">止损账：</text>
+<text x="131.2" y="157.5" font-size="14" fill="#1F2329">单阈值 KL 在正常尖峰步误报停训两次，复合滞回机兼顾零误报与最快 17 步止损。</text>
+<text x="218.8" y="218.5" font-size="14" fill="#1F2329" text-anchor="end">人工盯盘 (Step 420 发现)</text>
+<rect x="232.8" y="199.6" width="927.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="232.8" y="199.6" width="4" height="28" rx="4" fill="#F54A45" data-role="bar"/>
+<text x="244.8" y="218.1" font-size="13" fill="#D83931" font-weight="bold">0 GPUh</text>
+<text x="308.6" y="218.1" font-size="13" fill="#646A73">· 浪费 180 步，错过窗口 135 步</text>
+<text x="218.8" y="260.5" font-size="14" fill="#1F2329" text-anchor="end">单阈值真分差 ＞ 0.15</text>
+<rect x="232.8" y="241.6" width="927.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="232.8" y="241.6" width="568.6" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="809.5" y="260.1" font-size="13" fill="#D46B08" font-weight="bold">821.3 GPUh</text>
+<text x="908.2" y="260.1" font-size="13" fill="#646A73">· 0 误报，提前 19 步，省 $2,300</text>
+<text x="218.8" y="302.5" font-size="14" fill="#1F2329" text-anchor="end">单阈值 KL ＞ 0.12</text>
+<rect x="232.8" y="283.6" width="927.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="232.8" y="283.6" width="587.1" height="28" rx="4" fill="#FF8800" data-role="bar"/>
+<text x="827.9" y="302.1" font-size="13" fill="#D46B08" font-weight="bold">848 GPUh</text>
+<text x="911.5" y="302.1" font-size="13" fill="#646A73">· 2 次误报停训，提前 24 步</text>
+<text x="218.8" y="344.5" font-size="14" fill="#1F2329" text-anchor="end">复合 3 步滞回熔断</text>
+<rect x="232.8" y="325.6" width="927.2" height="28" rx="4" fill="#F2F3F5" data-role="track"/>
+<rect x="232.8" y="325.6" width="601.9" height="28" rx="4" fill="#34C724" data-role="bar"/>
+<text x="842.7" y="344.1" font-size="13" fill="#2EA121" font-weight="bold">869.3 GPUh</text>
+<text x="941.5" y="344.1" font-size="13" fill="#646A73">· 0 误报，提前 28 步，省 $2,434</text>
+<text x="40" y="396" font-size="12" fill="#646A73" data-role="source">来源：16-reward-hacking/sim_collapse_guard.py --scenario guard</text>
+</svg>

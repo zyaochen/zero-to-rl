@@ -1,0 +1,96 @@
+{
+  "type": "compare",
+  "title": "verl、OpenRLHF 与 slime 围绕共置重切与异步解耦分道扬镳",
+  "subtitle": "64x H100 Qwen3-8B L=16k 基准下的三类代表拓扑对比",
+  "source": "来源：08-hybrid-engine-arch/sim_arch.py --scenario topology",
+  "cards": [
+    {
+      "id": "①",
+      "title": "verl (HybridEngine)",
+      "subtitle": "单控制器 + 同卡 3D 重切分",
+      "tone": "main",
+      "verdict": "通用均衡",
+      "rows": [
+        [
+          "卡池布局",
+          "64 卡全共置分时复用"
+        ],
+        [
+          "单步耗时",
+          "1,507.1 秒"
+        ],
+        [
+          "有效吞吐",
+          "696 tok/s/GPU"
+        ],
+        [
+          "GPU 利用率",
+          "78.3%"
+        ],
+        [
+          "策略滞后",
+          "0 步（严格同策略）"
+        ]
+      ]
+    },
+    {
+      "id": "②",
+      "title": "OpenRLHF (Ray 同步)",
+      "subtitle": "多 Ray Actor 同步分离池",
+      "tone": "base",
+      "verdict": "模块清晰",
+      "rows": [
+        [
+          "卡池布局",
+          "48 Rollout + 16 Train"
+        ],
+        [
+          "单步耗时",
+          "2,704.1 秒"
+        ],
+        [
+          "有效吞吐",
+          "388 tok/s/GPU"
+        ],
+        [
+          "GPU 利用率",
+          "43.7%（跨池互等）"
+        ],
+        [
+          "策略滞后",
+          "0 步（严格同策略）"
+        ]
+      ]
+    },
+    {
+      "id": "③",
+      "title": "slime (异步缓冲)",
+      "subtitle": "分离池 + 连续采样轨迹队列",
+      "tone": "good",
+      "primary": true,
+      "verdict": "长推理提速",
+      "rows": [
+        [
+          "卡池布局",
+          "48 Rollout + 16 Train"
+        ],
+        [
+          "单步耗时",
+          "1,300.8 秒（最快）"
+        ],
+        [
+          "有效吞吐",
+          "806 tok/s/GPU (+16%)"
+        ],
+        [
+          "GPU 利用率",
+          "90.7%（消除尾气泡）"
+        ],
+        [
+          "策略滞后",
+          "1 步（有界离策略）"
+        ]
+      ]
+    }
+  ]
+}

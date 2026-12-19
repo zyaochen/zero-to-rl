@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 628" width="1200" height="628">
+<rect x="0" y="0" width="1200" height="628" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">四层隔离防线阻断逃逸、句柄泄漏与僵尸进程堆积</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">面向不可信生成代码执行的生产级沙箱纵深防御栈，每层对应独立硬配额与熔断阈值</text>
+<rect x="40" y="128" width="917" height="88" rx="12" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="168.8" font-size="18" fill="#245BDB" font-weight="bold">L4 调度与配额层</text>
+<text x="60" y="190.2" font-size="12" fill="#646A73">控制面防洪</text>
+<rect x="280" y="144" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="386.2" y="167" font-size="14" fill="#1F2329" text-anchor="middle">单轮 20s 硬超时</text>
+<text x="386.2" y="187" font-size="12" fill="#646A73" text-anchor="middle">防死循环锁死槽位</text>
+<rect x="504.3" y="144" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="610.5" y="167" font-size="14" fill="#1F2329" text-anchor="middle">租户并发上限</text>
+<text x="610.5" y="187" font-size="12" fill="#646A73" text-anchor="middle">隔离异常提示洪峰</text>
+<rect x="728.7" y="144" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#82A7FC" stroke-width="1" data-role="layer-chip"/>
+<text x="834.8" y="167" font-size="14" fill="#1F2329" text-anchor="middle">最大 VM 存活 TTL</text>
+<text x="834.8" y="187" font-size="12" fill="#646A73" text-anchor="middle">到期强制销毁重建</text>
+<polyline points="498.5,219 498.5,231" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="492.5,231 498.5,241 504.5,231" fill="#8F959E"/>
+<rect x="40" y="244" width="917" height="88" rx="12" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="284.8" font-size="18" fill="#2EA121" font-weight="bold">L3 运行时与快照层</text>
+<text x="60" y="306.2" font-size="12" fill="#646A73">内核级边界</text>
+<rect x="280" y="260" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="386.2" y="283" font-size="14" fill="#1F2329" text-anchor="middle">KVM 微虚机快照</text>
+<text x="386.2" y="303" font-size="12" fill="#646A73" text-anchor="middle">独立 Guest 内核</text>
+<rect x="504.3" y="260" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="610.5" y="283" font-size="14" fill="#1F2329" text-anchor="middle">只读根文件系统</text>
+<text x="610.5" y="303" font-size="12" fill="#646A73" text-anchor="middle">写操作限 tmpfs 覆盖层</text>
+<rect x="728.7" y="260" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#8EE085" stroke-width="1" data-role="layer-chip"/>
+<text x="834.8" y="283" font-size="14" fill="#1F2329" text-anchor="middle">无特权 Seccomp 过滤</text>
+<text x="834.8" y="303" font-size="12" fill="#646A73" text-anchor="middle">阻断危险系统调用</text>
+<polyline points="498.5,335 498.5,347" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="492.5,347 498.5,357 504.5,347" fill="#8F959E"/>
+<rect x="40" y="360" width="917" height="88" rx="12" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="400.8" font-size="18" fill="#D46B08" font-weight="bold">L2 cgroup v2 资源层</text>
+<text x="60" y="422.2" font-size="12" fill="#646A73">防邻里噪声</text>
+<rect x="280" y="376" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="386.2" y="399" font-size="14" fill="#1F2329" text-anchor="middle">pids.max 进程上限</text>
+<text x="386.2" y="419" font-size="12" fill="#646A73" text-anchor="middle">阻断 Fork 炸弹</text>
+<rect x="504.3" y="376" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="610.5" y="399" font-size="14" fill="#1F2329" text-anchor="middle">memory.max 硬顶</text>
+<text x="610.5" y="419" font-size="12" fill="#646A73" text-anchor="middle">单容器 OOM 不伤宿主机</text>
+<rect x="728.7" y="376" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#FFBA6B" stroke-width="1" data-role="layer-chip"/>
+<text x="834.8" y="399" font-size="14" fill="#1F2329" text-anchor="middle">io.max 带宽限制</text>
+<text x="834.8" y="419" font-size="12" fill="#646A73" text-anchor="middle">防止日志刷爆磁盘</text>
+<polyline points="498.5,451 498.5,463" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="492.5,463 498.5,473 504.5,463" fill="#8F959E"/>
+<rect x="40" y="476" width="917" height="88" rx="12" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="layer"/>
+<text x="60" y="516.8" font-size="18" fill="#D83931" font-weight="bold">L1 宿主机与网络层</text>
+<text x="60" y="538.2" font-size="12" fill="#646A73">零出网默认</text>
+<rect x="280" y="492" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="386.2" y="515" font-size="14" fill="#1F2329" text-anchor="middle">默认禁外网出站</text>
+<text x="386.2" y="535" font-size="12" fill="#646A73" text-anchor="middle">仅白名单本地代理</text>
+<rect x="504.3" y="492" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="610.5" y="515" font-size="14" fill="#1F2329" text-anchor="middle">独立回收守护进程</text>
+<text x="610.5" y="535" font-size="12" fill="#646A73" text-anchor="middle">清理孤儿进程与挂载</text>
+<rect x="728.7" y="492" width="212.3" height="56" rx="8" fill="#FFFFFF" stroke="#F98E8B" stroke-width="1" data-role="layer-chip"/>
+<text x="834.8" y="515" font-size="14" fill="#1F2329" text-anchor="middle">镜像校验与只读缓存</text>
+<text x="834.8" y="535" font-size="12" fill="#646A73" text-anchor="middle">杜绝跨轨迹状态污染</text>
+<rect x="969" y="128" width="191" height="436" rx="12" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="side"/>
+<text x="1064.5" y="162" font-size="18" fill="#646A73" font-weight="bold" text-anchor="middle">持续观测指标</text>
+<rect x="985" y="184" width="159" height="44" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1064.5" y="211" font-size="14" fill="#1F2329" text-anchor="middle">僵尸进程率 ＜ 0.1%</text>
+<rect x="985" y="238" width="159" height="44" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1064.5" y="265" font-size="14" fill="#1F2329" text-anchor="middle">热池命中率 ＞ 98%</text>
+<rect x="985" y="292" width="159" height="44" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1064.5" y="319" font-size="14" fill="#1F2329" text-anchor="middle">冷启动 P99 ＜ 150ms</text>
+<rect x="985" y="346" width="159" height="44" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1"/>
+<text x="1064.5" y="373" font-size="14" fill="#1F2329" text-anchor="middle">FD 句柄零增长</text>
+<text x="40" y="604" font-size="12" fill="#646A73" data-role="source">来源：RL-14 沙箱安全与稳定性工程清单</text>
+</svg>

@@ -1,0 +1,52 @@
+{
+  "type": "line",
+  "title": "单步异步把气泡砍去四成且 ESS 保在 82%，滞后 4 步则腰斩",
+  "subtitle": "同步屏障 k=0 到深度异步 k=4 的双指标权衡：k=1 是吞吐翻倍与统计健康的最佳甜点",
+  "source": "来源：08-hybrid-engine-arch/sim_arch.py --scenario async-staleness",
+  "x": {
+    "title": "最大策略滞后步数 k",
+    "labels": [
+      "k=0 同步",
+      "k=1 单步",
+      "k=2 有界",
+      "k=4 深度"
+    ]
+  },
+  "y": {
+    "title": "比例（%）",
+    "min": 0,
+    "max": 105,
+    "unit": "%"
+  },
+  "series": [
+    {
+      "name": "有效样本比 ESS (%)",
+      "values": [
+        100.0,
+        82.2,
+        68.7,
+        47.1
+      ],
+      "tone": "good",
+      "labels": true
+    },
+    {
+      "name": "集群空闲气泡 (%)",
+      "values": [
+        42.6,
+        25.3,
+        21.6,
+        17.3
+      ],
+      "tone": "risk",
+      "labels": true
+    }
+  ],
+  "notes": [
+    {
+      "series": 0,
+      "index": 1,
+      "text": "吞吐 6118 tok/s (+87%)"
+    }
+  ]
+}

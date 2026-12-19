@@ -1,0 +1,16 @@
+{
+  "type": "line",
+  "title": "分桶超过 16 之后延迟收益收敛，但峰值缓冲持续减半",
+  "subtitle": "Llama-3-70B 64 卡跨机广播下分桶数对端到端耗时与单卡峰值缓冲的影响",
+  "source": "来源：sim_weight_sync.py --scenario bucket",
+  "x": {"title": "分桶数量（Buckets）", "labels": ["1", "2", "4", "8", "16", "32", "64"]},
+  "y": {"title": "数值（秒 / GiB）", "min": 0, "max": 24},
+  "series": [
+    {"name": "峰值显存缓冲（GiB）", "values": [22.19, 11.10, 5.55, 2.77, 1.39, 0.69, 0.35], "tone": "contrast", "labels": true},
+    {"name": "端到端同步耗时（s）", "values": [1.40, 1.40, 1.23, 1.14, 1.10, 1.08, 1.07], "tone": "main", "labels": true}
+  ],
+  "notes": [
+    {"series": 0, "index": 4, "text": "16 桶仅占 1.39 GiB"},
+    {"series": 1, "index": 4, "text": "16 桶起延迟趋平"}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "type": "tree",
+  "title": "512 卡推理 RL 全周期账单中，不稳定回滚税最高吃掉 21%",
+  "subtitle": "512xH200 250 小时上线战役（提升 14 点 Pass@1）的五项全口径 TCO 拆解（标准运维 12% 回滚税）",
+  "source": "来源：17-cluster-capacity/sim_cluster_cost.py --scenario tco",
+  "root": {
+    "label": "512 卡活动总账 $568,132",
+    "sub": "每涨 +1% Pass@1 耗资 $40,581",
+    "tone": "main",
+    "children": [
+      {
+        "label": "GPU 训练与推理 $460,800",
+        "sub": "占 81.1%（128k 卡时 x $3.6）",
+        "tone": "main"
+      },
+      {
+        "label": "回滚与失败税 $57,312",
+        "sub": "12% 税率；失稳 28% 时飙至 $133,728",
+        "tone": "risk",
+        "emph": true
+      },
+      {
+        "label": "评测与沙箱辅助 $50,020",
+        "sub": "占 8.8% 隐性基础设施",
+        "tone": "contrast",
+        "children": [
+          {"label": "独立评测集群 $18,720", "sub": "32xH200 异步跟踪真分"},
+          {"label": "CPU 沙箱池 $16,800", "sub": "16 台 128C 宿主机"},
+          {"label": "存储与网络 $14,500", "sub": "200 份 671B 快照轮转"}
+        ]
+      }
+    ]
+  }
+}

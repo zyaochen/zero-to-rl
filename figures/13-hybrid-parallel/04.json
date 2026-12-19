@@ -1,0 +1,40 @@
+{
+  "type": "graph",
+  "title": "Actor 到 Rollout 重映射须跨越分片聚合、层汇聚与融合重排",
+  "subtitle": "训练侧 5D 切分向推理侧大 TP 切分转换时的三类物理数据搬运与格式对齐",
+  "source": "来源：verl Megatron/FSDP2 权重桥接器实现整理",
+  "stages": [
+    {
+      "name": "训练侧分片状态",
+      "nodes": [
+        {"id": "meg_pp", "title": "Megatron PP 级", "sub": "各机仅持 1/PP 层", "tone": "contrast"},
+        {"id": "fsdp", "title": "FSDP2 DTensor", "sub": "跨 DP 参数分片", "tone": "main"},
+        {"id": "meg_ep", "title": "MoE 专家分片", "sub": "专家按 EP 离散分布", "tone": "extra"}
+      ]
+    },
+    {
+      "name": "重映射桥接转换",
+      "nodes": [
+        {"id": "collapse", "title": "PP 跨机塌缩", "sub": "汇聚全部层到 PP=1", "tone": "risk", "emph": true},
+        {"id": "gather", "title": "跨卡分片聚合", "sub": "NVLink/IB AllGather", "tone": "main"},
+        {"id": "permute", "title": "融合张量重排", "sub": "QKV 交错转连续切片", "tone": "contrast"}
+      ]
+    },
+    {
+      "name": "推理侧就绪权重",
+      "nodes": [
+        {"id": "vllm", "title": "vLLM / SGLang", "sub": "TP=8, PP=1 连续显存", "tone": "good", "emph": true},
+        {"id": "moe_inf", "title": "推理 MoE 路由", "sub": "EP_infer 目标卡就位", "tone": "good"}
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "meg_pp", "to": "collapse", "label": "远端拉层", "tone": "risk", "weight": "heavy"},
+    {"from": "fsdp", "to": "gather", "label": "解分片"},
+    {"from": "meg_ep", "to": "permute", "label": "专家路由"},
+    {"from": "gather", "to": "permute", "label": "重切 TP"},
+    {"from": "collapse", "to": "vllm", "label": "按层写入"},
+    {"from": "permute", "to": "vllm", "label": "布局对齐"},
+    {"from": "permute", "to": "moe_inf", "label": "专家搬运"}
+  ]
+}

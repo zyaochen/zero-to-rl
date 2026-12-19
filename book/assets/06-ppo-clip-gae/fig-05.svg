@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">20 步 Critic 预热将解释方差拉至 0.62 并稳住策略熵</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">冷启动前 10 步 Critic 解释方差为负（-0.32），放任 Actor 更新会直接把策略熵压垮至 0.15</text>
+<text x="40" y="140" font-size="12" fill="#646A73">指标数值（EV / 策略熵）</text>
+<line x1="83.7" y1="452" x2="907.6" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="73.7" y="456" font-size="12" fill="#646A73" text-anchor="end">-0.5</text>
+<line x1="83.7" y1="352" x2="907.6" y2="352" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.7" y="356" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="83.7" y1="252" x2="907.6" y2="252" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.7" y="256" font-size="12" fill="#646A73" text-anchor="end">0.5</text>
+<line x1="83.7" y1="152" x2="907.6" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="73.7" y="156" font-size="12" fill="#646A73" text-anchor="end">1</text>
+<text x="83.7" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="221" y="474" font-size="12" fill="#646A73" text-anchor="middle">5</text>
+<text x="358.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">10</text>
+<text x="495.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">20</text>
+<text x="633" y="474" font-size="12" fill="#646A73" text-anchor="middle">40</text>
+<text x="770.3" y="474" font-size="12" fill="#646A73" text-anchor="middle">80</text>
+<text x="907.6" y="474" font-size="12" fill="#646A73" text-anchor="middle">120</text>
+<text x="495.6" y="498" font-size="12" fill="#646A73" text-anchor="middle">训练步数（Step）</text>
+<polyline points="83.7,351.6 221,310 358.3,272.2 495.6,227.2 633,194.4 770.3,184.6 907.6,184" fill="none" stroke="#34C724" stroke-width="2.5"/>
+<circle cx="83.7" cy="351.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="221" cy="310" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="358.3" cy="272.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="495.6" cy="227.2" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="633" cy="194.4" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="770.3" cy="184.6" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<circle cx="907.6" cy="184" r="4" fill="#FFFFFF" stroke="#34C724" stroke-width="2" data-role="series-point"/>
+<polyline points="83.7,416.4 221,395.6 358.3,372.4 495.6,334.4 633,282.6 770.3,234 907.6,217" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="83.7" cy="416.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="221" cy="395.6" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="358.3" cy="372.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="495.6" cy="334.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="633" cy="282.6" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="770.3" cy="234" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<circle cx="907.6" cy="217" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="83.7,172 221,172 358.3,172 495.6,172 633,201.2 770.3,235.8 907.6,252.4" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="83.7" cy="172" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="221" cy="172" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="358.3" cy="172" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="495.6" cy="172" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="633" cy="201.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="770.3" cy="235.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="907.6" cy="252.4" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<polyline points="83.7,177.8 221,198.6 358.3,220.6 495.6,253.6 633,291.4 770.3,317 907.6,322.4" fill="none" stroke="#F54A45" stroke-width="2.5"/>
+<circle cx="83.7" cy="177.8" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="221" cy="198.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="358.3" cy="220.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="495.6" cy="253.6" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="633" cy="291.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="770.3" cy="317" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<circle cx="907.6" cy="322.4" r="4" fill="#FFFFFF" stroke="#F54A45" stroke-width="2" data-role="series-point"/>
+<text x="919.6" y="188.5" font-size="13" fill="#2EA121" font-weight="bold">EV（20 步预热）</text>
+<text x="919.6" y="221.5" font-size="13" fill="#D46B08" font-weight="bold">EV（无预热冷启动）</text>
+<text x="919.6" y="256.9" font-size="13" fill="#245BDB" font-weight="bold">策略熵（20 步预热）</text>
+<text x="919.6" y="326.9" font-size="13" fill="#D83931" font-weight="bold">策略熵（无预热冷启动）</text>
+<text x="503.6" y="247.2" font-size="13" fill="#2EA121" font-weight="bold">预热结束 EV=0.62</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：06-ppo-clip-gae/sim_ppo.py --scenario kl-ctrl</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
+<rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">分桶超过 16 之后延迟收益收敛，但峰值缓冲持续减半</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Llama-3-70B 64 卡跨机广播下分桶数对端到端耗时与单卡峰值缓冲的影响</text>
+<text x="40" y="140" font-size="12" fill="#646A73">数值（秒 / GiB）</text>
+<line x1="72.4" y1="452" x2="981.5" y2="452" stroke="#C9CDD4" stroke-width="1"/>
+<text x="62.4" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>
+<line x1="72.4" y1="392" x2="981.5" y2="392" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="396" font-size="12" fill="#646A73" text-anchor="end">5</text>
+<line x1="72.4" y1="332" x2="981.5" y2="332" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="336" font-size="12" fill="#646A73" text-anchor="end">10</text>
+<line x1="72.4" y1="272" x2="981.5" y2="272" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="276" font-size="12" fill="#646A73" text-anchor="end">15</text>
+<line x1="72.4" y1="212" x2="981.5" y2="212" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="216" font-size="12" fill="#646A73" text-anchor="end">20</text>
+<line x1="72.4" y1="152" x2="981.5" y2="152" stroke="#EFF0F1" stroke-width="1"/>
+<text x="62.4" y="156" font-size="12" fill="#646A73" text-anchor="end">25</text>
+<text x="72.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">1</text>
+<text x="223.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">2</text>
+<text x="375.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">4</text>
+<text x="526.9" y="474" font-size="12" fill="#646A73" text-anchor="middle">8</text>
+<text x="678.4" y="474" font-size="12" fill="#646A73" text-anchor="middle">16</text>
+<text x="830" y="474" font-size="12" fill="#646A73" text-anchor="middle">32</text>
+<text x="981.5" y="474" font-size="12" fill="#646A73" text-anchor="middle">64</text>
+<text x="526.9" y="498" font-size="12" fill="#646A73" text-anchor="middle">分桶数量（Buckets）</text>
+<polyline points="72.4,185.7 223.9,318.8 375.4,385.4 526.9,418.8 678.4,435.3 830,443.7 981.5,447.8" fill="none" stroke="#FF8800" stroke-width="2.5"/>
+<circle cx="72.4" cy="185.7" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="80.4" y="175.7" font-size="12" fill="#D46B08" font-weight="bold">22.19</text>
+<circle cx="223.9" cy="318.8" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="231.9" y="308.8" font-size="12" fill="#D46B08" font-weight="bold">11.1</text>
+<circle cx="375.4" cy="385.4" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="375.4" y="407.4" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">5.55</text>
+<circle cx="526.9" cy="418.8" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="526.9" y="406.8" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">2.77</text>
+<circle cx="678.4" cy="435.3" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="678.4" y="423.3" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">1.39</text>
+<circle cx="830" cy="443.7" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<text x="830" y="431.7" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">0.69</text>
+<circle cx="981.5" cy="447.8" r="4" fill="#FFFFFF" stroke="#FF8800" stroke-width="2" data-role="series-point"/>
+<polyline points="72.4,435.2 223.9,435.2 375.4,437.2 526.9,438.3 678.4,438.8 830,439 981.5,439.2" fill="none" stroke="#3370FF" stroke-width="2.5"/>
+<circle cx="72.4" cy="435.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="80.4" y="425.2" font-size="12" fill="#245BDB" font-weight="bold">1.4</text>
+<circle cx="223.9" cy="435.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="223.9" y="423.2" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">1.4</text>
+<circle cx="375.4" cy="437.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="375.4" y="425.2" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">1.23</text>
+<circle cx="526.9" cy="438.3" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="678.4" cy="438.8" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="830" cy="439" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<circle cx="981.5" cy="439.2" r="4" fill="#FFFFFF" stroke="#3370FF" stroke-width="2" data-role="series-point"/>
+<text x="993.5" y="440.2" font-size="13" fill="#245BDB" font-weight="bold">端到端同步耗时（s）</text>
+<text x="993.5" y="456.2" font-size="12" fill="#245BDB">1.07</text>
+<text x="993.5" y="474.2" font-size="13" fill="#D46B08" font-weight="bold">峰值显存缓冲（GiB）</text>
+<text x="993.5" y="490.2" font-size="12" fill="#D46B08">0.35</text>
+<text x="40" y="544" font-size="12" fill="#646A73" data-role="source">来源：sim_weight_sync.py --scenario bucket</text>
+</svg>

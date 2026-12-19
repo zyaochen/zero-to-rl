@@ -1,0 +1,16 @@
+{
+  "type": "line",
+  "title": "滞后 4 步时序列级有效样本量跌至 0.21，词元级仍保 0.91",
+  "subtitle": "L=2048、单步单词元 KL=1.5e-3 下策略滞后步数 tau 与 Kish 有效样本量比例对比",
+  "source": "来源：sim_async_rl.py --scenario staleness_ess",
+  "x": {"title": "策略滞后步数（tau）", "labels": ["0", "1", "2", "4", "8", "16"]},
+  "y": {"title": "有效样本量比例（ESS/N）", "min": 0, "max": 1.05},
+  "series": [
+    {"name": "词元级重要性采样", "values": [1.0, 0.976, 0.954, 0.906, 0.823, 0.678], "tone": "good", "labels": true},
+    {"name": "序列级重要性采样", "values": [1.0, 0.647, 0.472, 0.210, 0.084, 0.018], "tone": "risk", "labels": true}
+  ],
+  "notes": [
+    {"series": 1, "index": 3, "text": "tau=4 序列级崩至 0.21"},
+    {"series": 1, "index": 5, "text": "tau=16 仅剩 1.8% 有效"}
+  ]
+}

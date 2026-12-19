@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 422" width="1200" height="422">
+<rect x="0" y="0" width="1200" height="422" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">同步批次 96% 样本四成时间即完，最后 4% 拖出六成气泡</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">Qwen3.8-27B TP4 H100 跑 512 条重尾轨迹（最长 32k）的并发衰落过程</text>
+<rect x="40" y="129" width="14" height="14" rx="3" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5"/>
+<text x="62" y="141" font-size="13" fill="#646A73">满载连续批处理阶段</text>
+<rect x="218" y="129" width="14" height="14" rx="3" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5"/>
+<text x="240" y="141" font-size="13" fill="#646A73">半载排空阶段</text>
+<rect x="354.7" y="129" width="14" height="14" rx="3" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5"/>
+<text x="376.7" y="141" font-size="13" fill="#646A73">极低并发长尾空转</text>
+<line x1="557.9" y1="186" x2="557.9" y2="322" stroke="#FF8800" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="557.9" y="180" font-size="12" fill="#D46B08" font-weight="bold" text-anchor="middle">39.9% 时刻已完成 95.9%</text>
+<line x1="1086.4" y1="186" x2="1086.4" y2="322" stroke="#F54A45" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="1086.4" y="180" font-size="12" fill="#D83931" font-weight="bold" text-anchor="middle">总计 472.4s，气泡 69.2%</text>
+<text x="194" y="214" font-size="14" fill="#1F2329" text-anchor="end">高并发段（128 槽）</text>
+<rect x="209" y="192" width="217.6" height="34" rx="6" fill="#E4FAE1" stroke="#8EE085" stroke-width="1.5" data-role="span"/>
+<text x="194" y="258" font-size="14" fill="#1F2329" text-anchor="end">中度衰减（72-＞21）</text>
+<rect x="428.6" y="236" width="128.3" height="34" rx="6" fill="#FFF1E0" stroke="#FFBA6B" stroke-width="1.5" data-role="span"/>
+<text x="421.6" y="257.5" font-size="12" fill="#646A73" text-anchor="end">完至 95.9%（降至 436）</text>
+<text x="194" y="302" font-size="14" fill="#1F2329" text-anchor="end">长尾清零（21-＞1）</text>
+<rect x="558.9" y="280" width="526.5" height="34" rx="6" fill="#FEF1F1" stroke="#F54A45" stroke-width="2" data-role="span"/>
+<text x="822.1" y="301.5" font-size="13" fill="#D83931" text-anchor="middle">最后 4.1% 轨迹独占 284s，单卡跌至 36.6 tok/s</text>
+<polyline points="208,332 1119.3,332" fill="none" stroke="#8F959E" stroke-width="1.5"/>
+<polygon points="1119.3,326 1129.3,332 1119.3,338" fill="#8F959E"/>
+<line x1="208" y1="328" x2="208" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="208" y="352" font-size="12" fill="#646A73" text-anchor="middle">0</text>
+<line x1="394.1" y1="328" x2="394.1" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="394.1" y="352" font-size="12" fill="#646A73" text-anchor="middle">100</text>
+<line x1="557.9" y1="328" x2="557.9" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="557.9" y="352" font-size="12" fill="#646A73" text-anchor="middle">188</text>
+<line x1="766.3" y1="328" x2="766.3" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="766.3" y="352" font-size="12" fill="#646A73" text-anchor="middle">300</text>
+<line x1="952.4" y1="328" x2="952.4" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="952.4" y="352" font-size="12" fill="#646A73" text-anchor="middle">400</text>
+<line x1="1086.4" y1="328" x2="1086.4" y2="332" stroke="#8F959E" stroke-width="1.5"/>
+<text x="1086.4" y="352" font-size="12" fill="#646A73" text-anchor="middle">472</text>
+<text x="1137.3" y="336.5" font-size="12" fill="#646A73">s</text>
+<text x="40" y="398" font-size="12" fill="#646A73" data-role="source">来源：sim_rollout_tail.py --scenario drain_bubble</text>
+</svg>

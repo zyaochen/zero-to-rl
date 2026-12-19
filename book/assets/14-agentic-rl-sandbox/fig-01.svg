@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 547.5" width="1200" height="547.5">
+<rect x="0" y="0" width="1200" height="547.5" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">沙箱调度把推理与工具执行解耦，消除串行等待气泡</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">GPU 推理引擎通过异步任务队列与千并发预热沙箱池交互，超时实例由回收守护进程强制清理</text>
+<text x="144" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">轨迹编排层</text>
+<text x="448" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">GPU 推理层</text>
+<text x="752" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">沙箱环境池</text>
+<text x="1056" y="143" font-size="13" fill="#646A73" font-weight="bold" text-anchor="middle">回收与验证</text>
+<polyline points="252,248.5 330,248.5" fill="none" stroke="#3370FF" stroke-width="3.5"/>
+<polygon points="330,242.5 340,248.5 330,254.5" fill="#3370FF"/>
+<polyline points="556,248.5 634,248.5" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="634,242.5 644,248.5 634,254.5" fill="#8F959E"/>
+<polyline points="860,347.5 901,347.5 901,298 938,298" fill="none" stroke="#F54A45" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="938,292 948,298 938,304" fill="#F54A45"/>
+<polyline points="860,347.5 901,347.5 901,397 938,397" fill="none" stroke="#34C724" stroke-width="3.5"/>
+<polygon points="938,391 948,397 938,403" fill="#34C724"/>
+<polyline points="181.4,311 181.4,190 714.6,190 714.6,301" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="708.6,301 714.6,311 720.6,301" fill="#8F959E"/>
+<polyline points="1018.6,433.5 1018.6,455.5 181.4,455.5 181.4,295" fill="none" stroke="#8F959E" stroke-width="2" stroke-dasharray="6 4"/>
+<polygon points="175.4,295 181.4,285 187.4,295" fill="#8F959E"/>
+<polyline points="448,285 448,301" fill="none" stroke="#8F959E" stroke-width="2"/>
+<polygon points="442,301 448,311 454,301" fill="#8F959E"/>
+<polyline points="752,285 752,301" fill="none" stroke="#34C724" stroke-width="2"/>
+<polygon points="746,301 752,311 758,301" fill="#34C724"/>
+<rect x="40" y="216" width="208" height="65" rx="8" fill="#E1EAFF" stroke="#3370FF" stroke-width="2" data-role="node"/>
+<text x="144" y="243.9" font-size="14" fill="#245BDB" font-weight="bold" text-anchor="middle">异步调度器</text>
+<text x="144" y="263.7" font-size="12" fill="#646A73" text-anchor="middle">超发 1.15x 到 1.30x</text>
+<rect x="40" y="315" width="208" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="144" y="342.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">工具请求队列</text>
+<text x="144" y="362.7" font-size="12" fill="#646A73" text-anchor="middle">按租户限流与超时标记</text>
+<rect x="344" y="216" width="208" height="65" rx="8" fill="#F0F4FF" stroke="#82A7FC" stroke-width="1.5" data-role="node"/>
+<text x="448" y="243.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">Rollout 引擎</text>
+<text x="448" y="263.7" font-size="12" fill="#646A73" text-anchor="middle">连续批处理解码</text>
+<rect x="344" y="315" width="208" height="65" rx="8" fill="#FFFFFF" stroke="#DEE0E3" stroke-width="1.5" data-role="node"/>
+<text x="448" y="342.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">前缀 KV 缓存</text>
+<text x="448" y="362.7" font-size="12" fill="#646A73" text-anchor="middle">等待期换出或保活</text>
+<rect x="648" y="216" width="208" height="65" rx="8" fill="#E4FAE1" stroke="#34C724" stroke-width="2" data-role="node"/>
+<text x="752" y="243.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">预热镜像池</text>
+<text x="752" y="263.7" font-size="12" fill="#646A73" text-anchor="middle">12 ms 瞬时分配</text>
+<rect x="648" y="315" width="208" height="65" rx="8" fill="#FFF5EB" stroke="#FFBA6B" stroke-width="1.5" data-role="node"/>
+<text x="752" y="342.9" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">隔离执行实例</text>
+<text x="752" y="362.7" font-size="12" fill="#646A73" text-anchor="middle">KVM 快照 + cgroup v2</text>
+<rect x="952" y="265.5" width="208" height="65" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1.5" data-role="node"/>
+<text x="1056" y="293.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">超时强杀回收</text>
+<text x="1056" y="313.2" font-size="12" fill="#646A73" text-anchor="middle">20 秒硬超时防僵尸</text>
+<rect x="952" y="364.5" width="208" height="65" rx="8" fill="#F0FBEF" stroke="#8EE085" stroke-width="1.5" data-role="node"/>
+<text x="1056" y="392.4" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="middle">测试验证打分</text>
+<text x="1056" y="412.2" font-size="12" fill="#646A73" text-anchor="middle">输出写入轨迹缓冲</text>
+<text x="291" y="239.5" font-size="12" fill="#245BDB" font-weight="bold" text-anchor="middle">提示</text>
+<text x="595" y="239.5" font-size="12" fill="#646A73" text-anchor="middle">调用</text>
+<text x="448" y="181" font-size="12" fill="#646A73" text-anchor="middle">命令</text>
+<text x="909" y="326.8" font-size="12" fill="#D83931" font-weight="bold">超时</text>
+<text x="909" y="376.2" font-size="12" fill="#2EA121" font-weight="bold">结果</text>
+<text x="600" y="446.5" font-size="12" fill="#646A73" text-anchor="middle">下轮</text>
+<text x="40" y="523.5" font-size="12" fill="#646A73" data-role="source">来源：RL-14 系统架构整理</text>
+</svg>

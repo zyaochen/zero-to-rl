@@ -1,0 +1,15 @@
+{
+  "type": "cycle",
+  "title": "四态熔断机在不可逆崩塌前 28 步自动回滚并重设超参",
+  "subtitle": "围绕 KL、熵、真分差与截断率四维正交指标，连续 3 步命中两项以上才触发回滚，避免瞬时抖动误杀",
+  "source": "来源：RL-16 自动止损状态机设计",
+  "center": "自动止损与恢复",
+  "numbered": true,
+  "steps": [
+    {"title": "GREEN 稳态巡航", "sub": "四维指标均在安全带", "tone": "good"},
+    {"title": "YELLOW 连续计数", "sub": "同歩命中 >= 2 项预警", "tone": "contrast", "emph": true},
+    {"title": "RED 冻结触发", "sub": "连续 3 步未消退即停训", "tone": "risk", "emph": true},
+    {"title": "ROLLBACK 回退快照", "sub": "切回崩塌前健康权重", "tone": "main"},
+    {"title": "降学习率与调 KL", "sub": "LR 减半 + beta 上调恢复", "tone": "main"}
+  ]
+}

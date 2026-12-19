@@ -1,0 +1,24 @@
+{
+  "type": "line",
+  "title": "过程奖励低于 80% 精度时，误奖率飙升至 35.5% 反噬训练",
+  "subtitle": "2,000 条六轮轨迹上的步骤归因 F1、误奖率（把错步判对）与每千步评测增益对比",
+  "source": "来源：15-multiturn-credit/sim_multiturn_credit.py --scenario prm",
+  "x": {
+    "title": "奖励归因机制",
+    "labels": ["纯 ORM", "PRM 65%", "PRM 80%", "PRM 90%", "混合验证 96%"]
+  },
+  "y": {
+    "title": "比例（%）",
+    "min": 0,
+    "max": 100,
+    "unit": "%"
+  },
+  "series": [
+    {"name": "归因 F1 (x100)", "values": [54.46, 70.97, 83.96, 92.25, 93.56], "tone": "main", "labels": true},
+    {"name": "错步误奖率 FP(%)", "values": [14.33, 35.53, 20.68, 9.44, 5.04], "tone": "risk", "labels": true}
+  ],
+  "notes": [
+    {"series": 1, "index": 1, "text": "噪声 PRM 误奖飙至 35.5%"},
+    {"series": 0, "index": 4, "text": "混合验证千步增 +6.54%"}
+  ]
+}

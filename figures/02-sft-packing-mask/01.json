@@ -1,0 +1,17 @@
+{
+  "type": "bars",
+  "title": "静态补齐浪费 86% 词元，BFD 打包把有效占比拉到 99.85%",
+  "subtitle": "4,000 条重尾 SFT 语料（均值 1151、P50=683、max=8192，批大小 16）；虚线为 95% 工程目标",
+  "source": "来源：sim_packing.py --scenario padding（seed=42）",
+  "unit": "%",
+  "ref": {
+    "value": 95,
+    "label": "目标 95%"
+  },
+  "rows": [
+    { "label": "Static Max-Pad（250 批）", "value": 14.05, "tone": "risk", "note": "1.00x · 注意力 22.95x" },
+    { "label": "Dynamic Batch-Pad（250 批）", "value": 25.90, "tone": "contrast", "note": "1.84x · 长尾拖累整批" },
+    { "label": "Sorted Bucketing（250 批）", "value": 98.68, "tone": "main", "note": "7.02x · 有分布漂移风险" },
+    { "label": "BFD Pack + Varlen（36 批）", "value": 99.85, "tone": "good", "note": "7.10x · 零跨样本污染" }
+  ]
+}

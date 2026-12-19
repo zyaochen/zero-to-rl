@@ -1,0 +1,51 @@
+{
+  "type": "flow",
+  "title": "无污染打包流水线：四步将碎片样本压成满载变长张量",
+  "subtitle": "每步只传递一维展平词元与前缀索引，全程不物化二维掩码矩阵",
+  "source": "来源：RL-02 SFT 数据打包流水线整理",
+  "numbered": true,
+  "steps": [
+    {
+      "title": "BFD 降序装箱",
+      "lines": [
+        "按长度降序装入最紧箱",
+        "8K 窗口填充率 99.85%"
+      ],
+      "metric": "563 箱",
+      "tone": "main"
+    },
+    {
+      "title": "一维展平拼接",
+      "lines": [
+        "拼接 input_ids 去补齐",
+        "构造前缀和 cu_seqlens"
+      ],
+      "metric": "0.06 MiB",
+      "tone": "base"
+    },
+    {
+      "title": "位置与标签重置",
+      "lines": [
+        "每样本重置 position_ids",
+        "提示词 labels 置 -100"
+      ],
+      "metric": "保留 EOS",
+      "tone": "contrast"
+    },
+    {
+      "title": "Varlen 前反向",
+      "lines": [
+        "分块对角因果注意力",
+        "全局有效词元归一化"
+      ],
+      "metric": "7.10x",
+      "tone": "good",
+      "emph": true
+    }
+  ],
+  "labels": [
+    "去零填充",
+    "写边界偏移",
+    "隔离位置与梯度"
+  ]
+}

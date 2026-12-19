@@ -1,0 +1,55 @@
+{
+  "type": "bars",
+  "title": "512 卡下 Driver 传张量耗时 62 秒，SPMD 元数据仅 0.3 秒",
+  "subtitle": "对数坐标（单位：秒/步）：把张量留在 GPU Worker 组内可提速 205.8 倍并避免 358 GiB 内存溢出",
+  "source": "来源：08-hybrid-engine-arch/sim_arch.py --scenario control-plane",
+  "unit": " s",
+  "log": true,
+  "series": [
+    {
+      "name": "Driver 经手张量",
+      "tone": "risk"
+    },
+    {
+      "name": "SPMD 纯元数据 RPC",
+      "tone": "good"
+    }
+  ],
+  "rows": [
+    {
+      "label": "8 卡集群",
+      "values": [
+        1.05,
+        0.054
+      ]
+    },
+    {
+      "label": "32 卡集群",
+      "values": [
+        3.96,
+        0.086
+      ]
+    },
+    {
+      "label": "64 卡集群",
+      "values": [
+        7.84,
+        0.109
+      ]
+    },
+    {
+      "label": "256 卡集群",
+      "values": [
+        31.13,
+        0.201
+      ]
+    },
+    {
+      "label": "512 卡集群",
+      "values": [
+        62.19,
+        0.302
+      ]
+    }
+  ]
+}
