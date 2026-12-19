@@ -4,14 +4,14 @@
 >
 > **阅读地图**：第 1 章确立参数高效微调的显存压缩动机与三大工程决策变量；第 2 章推导低秩旁路参数量、NF4 与双重量化精确位宽、基座跳过权重梯度的算力公式及三档梯度检查点下的反量化流量方程；第 3 章拆解 PEFT、bitsandbytes、rsLoRA、DoRA 与 Unsloth 的内核实现和 MoE 专家适配陷阱；第 4 章用 CPU 模拟器实算秩扫描、反量化步时拆解、三档重算反转拐点与四款 GPU 单卡成本矩阵；第 5 章给出超参配置红线与高频故障排查表；第 6 章提供上线核对清单、代码练习与自测题。
 >
-> **代码与 Colab**：配套目录 [`../03-lora-qlora-ledger/`](../03-lora-qlora-ledger/) 包含纯 Python 标准库模拟器 [`sim_lora.py`](../03-lora-qlora-ledger/sim_lora.py)、11 个单元测试 [`test_lora.py`](../03-lora-qlora-ledger/test_lora.py) 及运行说明 [`README.md`](../03-lora-qlora-ledger/README.md)。点击 [在 Colab 打开](https://colab.research.google.com/github/zyaochen/zero-to-rl/blob/main/colab/03-lora-qlora-ledger.ipynb) 可直接在 CPU 运行时复现本章全部表格。
+> **代码与 Colab**：配套目录 [`../03-lora-qlora-ledger/`](../03-lora-qlora-ledger/) 包含纯 Python 标准库模拟器 [`sim_lora.py`](../03-lora-qlora-ledger/sim_lora.py)、12 个单元测试 [`test_lora.py`](../03-lora-qlora-ledger/test_lora.py) 及运行说明 [`README.md`](../03-lora-qlora-ledger/README.md)。点击 [在 Colab 打开](https://colab.research.google.com/github/zyaochen/zero-to-rl/blob/main/colab/03-lora-qlora-ledger.ipynb) 可直接在 CPU 运行时复现本章全部表格。
 
 ## 导读：五条量化结论
 
-1. **QLoRA 双重量化将 70B 静态显存压缩 26.2 倍，单卡 80G 即可装下**。Llama-3-70B 全量微调的未分片静态状态达 1,052.02 GiB，BF16 LoRA（全线性层 `r=32`）压至 137.67 GiB，而 QLoRA 采用 4.127 bit 有效位宽（NF4 搭配 256 块 FP8 二级缩放）后仅占 40.09 GiB，叠加梯度检查点激活与系统开销后总峰值 49.64 GiB，在单张 H100 80G 或 RTX PRO 6000 96G 上均能平稳训练。
+1. **QLoRA 双重量化将 70B 静态显存压缩 26.2 倍，单卡 80G 即可装下**。Llama-3-70B 全量微调的未分片静态状态达 1,052.02 GiB，BF16 LoRA（全 7 线性层 `r=32`）压至 137.67 GiB，而 QLoRA 采用 4.127 bit 有效位宽（NF4 搭配 256 块 FP8 二级缩放）后仅占 40.09 GiB，叠加梯度检查点激活与系统开销后总峰值 49.64 GiB，在单张 H100 80G 或 RTX PRO 6000 96G 上均能平稳训练。
 2. **MoE 架构盲目挂满全线性层会让 LoRA 参数爆炸百倍并撑爆显存**。在 Qwen3.5-35B-A3B（256 专家）上设秩 `r=64`，仅挂注意力投影（`attn_qkv_o`）只有 44.56M 可训练参数（占总参 0.127%，QLoRA 静态 17.48 GiB）；若照搬稠密模型习惯挂满 256 个专家的全部 MLP 投影（`all_linear`），可训练参数瞬间暴涨 114 倍至 5,077.73M（14.51%），光适配器优化器状态就吞掉 75 GiB，把 QLoRA 静态显存倒挂推高至 92.48 GiB。
-3. **冻结基座省去了权重梯度矩阵乘，使全重算下 BF16 LoRA 比全量微调快 30%**。对冻结基座线性层而言，反向传播只需计算对输入的梯度 $`dX`$，无需计算庞大的基座权重梯度 $`dW`$，全层重算时基座算力由全量微调的 $`8N`$ 降至 $`6N`$。在 Qwen3.8-27B 单步仿真中，BF16 LoRA 步时为 13,063.3 ms，显著快于全量微调的 17,039.5 ms；同条件下 QLoRA 因触发 3 次 NF4 反量化多耗 907.1 ms，步时为 13,970.4 ms（相对 BF16 LoRA 约慢 6% 至 7%）。
-4. **单卡显存紧约束下会出现反直觉拐点：QLoRA 选择性重算反超 BF16 LoRA 全重算近两成**。在单张 H100 80G 上以微批 2、序列 4096 训练 Qwen3.8-27B 时，BF16 LoRA 仅基座权重就占 50.29 GiB，无重算（143.31 GiB）与选择性重算（93.31 GiB）全部 OOM，被迫开启全层重算（64.64 GiB，步时 13,063.3 ms）；QLoRA 基座仅占 12.97 GiB，省出的 37.32 GiB 空间刚好装下选择性重算（总显存 55.99 GiB，仅做 2 次反量化与 $`4.5N`$ 算力），步时压低至 10,473.1 ms，比 BF16 LoRA 快 19.8%。
+3. **冻结基座省去了权重梯度矩阵乘，使全重算下 BF16 LoRA 比全量微调快 30%**。对冻结基座线性层而言，反向传播只需计算对输入的梯度 $`dX`$，无需计算庞大的基座权重梯度 $`dW`$，全层重算时基座算力由全量微调的 $`8N`$ 降至 $`6N`$。在 Qwen3.8-27B 单步仿真中，BF16 LoRA 步时为 13,063.3 ms，显著快于全量微调的 17,039.5 ms；同条件下 QLoRA 在片上寄存器与 SRAM 中在线反量化（仅读 0.516 B/参数的 NF4 与缩放因子，不重复读写完整 BF16 权重），3 次反量化仅多耗 103.6 ms，步时为 13,166.9 ms（相对 BF16 LoRA 仅慢 0.8%；若退回非融合 HBM 临时落盘实现则多耗 505.4 ms）。
+4. **单卡显存紧约束下会出现反直觉拐点：QLoRA 选择性重算反超 BF16 LoRA 全重算逾两成**。在单张 H100 80G 上以微批 2、序列 4096 训练 Qwen3.8-27B 时，BF16 LoRA 仅基座权重就占 50.29 GiB，无重算（143.31 GiB）与选择性重算（93.31 GiB）全部 OOM，被迫开启全层重算（64.64 GiB，步时 13,063.3 ms）；QLoRA 基座仅占 12.97 GiB，省出的 37.32 GiB 空间刚好装下选择性重算（总显存 55.99 GiB，仅做 2 次反量化与 $`4.5N`$ 算力），步时压低至 9,937.4 ms，比 BF16 LoRA 快 23.9%。
 5. **双重量化在 70B 模型上白省 3.07 GiB 显存且反量化耗时更低**。标准 64 块 NF4 每参数需 4.50 bit（0.5625 字节），双重量化将其压缩至 4.127 bit（0.5159 字节），使 Llama-3-70B 基座权重从 36.99 GiB 降至 33.92 GiB，同时减少了反量化阶段从 HBM 读取的缩放因子字节数。
 
 ## 第 1 章 参数高效微调的问题域与显存转移
@@ -48,7 +48,7 @@ $$
 N_{\text{lora}} = L \cdot r \cdot \begin{cases} (H + D_q) + (H + D_{\text{kv}}), & \text{Attn Q+V} \\ 2(H + D_q) + 2(H + D_{\text{kv}}), & \text{Attn QKV+O} \\ 2(H + D_q) + 2(H + D_{\text{kv}}) + 3 E (H + I), & \text{All-Linear} \end{cases}
 $$
 
-其中稠密模型专家数 $`E = 1`$，而 MoE 模型若无差别挂满全部路由专家则 $`E = N_{\text{experts}}`$（如 256）。可以看到，由于 SwiGLU 包含 `gate_proj`、`up_proj`、`down_proj` 三个宽矩阵，在稠密模型上 `All-Linear` 的参数量大约是 `Attn QKV+O` 的 3 至 4 倍，而一旦套用到 256 专家 MoE 上，系数 $`3E = 768`$ 会瞬间让低秩参数失去“轻量”属性。
+其中稠密模型专家数 $`E = 1`$，全线性层（`all_linear`）精确覆盖每层全部 **7 个线性投影**：注意力的 `q_proj`、`k_proj`、`v_proj`、`o_proj` 加 SwiGLU 的 `gate_proj`、`up_proj`、`down_proj`（以 Llama-3-70B、$`r = 64`$ 为例，$`80 \times 64 \times [2(8192+8192) + 2(8192+1024) + 3(8192+28672)] = 828{,}375{,}040`$，即精确 828.38M，全书第 10 章权重同步均采用同一全 7 投影口径）；而 MoE 模型若无差别挂满全部路由专家则 $`E = N_{\text{experts}}`$（如 256），系数 $`3E = 768`$ 会瞬间让低秩参数失去“轻量”属性。
 
 ### 2.2 NF4 与双重量化的精确位宽账
 
@@ -82,14 +82,16 @@ $$
 - **选择性重算（`selective`）**：只重算注意力 Softmax、Dropout 与归一化层，保留线性层输入激活，总基座算力约 $`4.5\, N_{\text{active}}`$；
 - **全层梯度检查点（`full`）**：反向阶段需要完整重跑一次基座前向 $`2N_{\text{active}}`$，总基座算力升至 $`6.0\, N_{\text{active}}`$（仍比全量微调全重算的 $`8.0\, N_{\text{active}}`$ 少 25%！）。
 
-第二看反量化带宽账。在 QLoRA 中，Tensor Core 无法直接对 NF4 码字执行矩阵乘，必须通过 `dequantize_blockwise` 核函数查表还原为 BF16 权重矩阵后再送入 cuBLAS。在常规非融合 bitsandbytes 实现中，每次反量化需要从 HBM 读取 $`b_{\text{base}}`$ 字节 NF4 权重、向 HBM 写出 2 字节临时 BF16 权重，随后 cuBLAS 再从 HBM 读入这 2 字节 BF16 权重（每参数合计约 $`b_{\text{base}} + 4.0`$ 字节的 HBM 流量，叠加小核启动与查表折损因子约 1.35 倍）。更重要的是，**梯度检查点层级直接决定每个微批要执行几次反量化**：
+第二看反量化带宽账。在 QLoRA 中，Tensor Core 无法直接对 NF4 码字执行矩阵乘，必须在加载权重块时查表还原为 BF16 再送入矩阵乘单元。在现代融合内核（片上寄存器与 SRAM 在线反量化，`fused_dequant=True`）中，每次反量化只需从 HBM 读取压缩后的 NF4 权重加分块缩放因子 $`b_{\text{base}}`$（约 0.516 至 0.563 字节每参数），直接在片上解压并喂给 Tensor Core，不向 HBM 回写或重复读取完整 BF16 权重（叠加查表与解包指令折损系数约 1.35 倍）；如果退回早期非融合 `bitsandbytes` 路径（`fused_dequant=False`），`dequantize_blockwise` 会把临时 BF16 权重额外落盘回 HBM，使增量 HBM 流量增加 $`2.0`$ 字节每参数（注意不再重复计入已在 `base_gemm_ms` 中核算的 cuBLAS 读 BF16 流量）。更重要的是，**梯度检查点层级直接决定每个微批要执行几次反量化**：
 
 - `none` 与 `selective` 模式下，前向做 1 次反量化、反向求 $`dX`$ 做 1 次反量化，每微批共 **2 次**；
 - `full` 模式下，反向阶段为了重建被丢弃的线性层激活必须重跑前向，导致每微批触发 **3 次**完整反量化，反量化耗时暴涨 50%！
 
 $$
-T_{\text{dequant}} = G_a \cdot k_{\text{deq}} \cdot \frac{1.35 \cdot N_{\text{active}} \cdot (b_{\text{base}} + 4.0)}{BW_{\text{hbm}} \cdot \eta_{\text{bw}}}, \qquad k_{\text{deq}} = \begin{cases} 2, & \text{none / selective} \\ 3, & \text{full} \end{cases}
+T_{\text{dequant}} = G_a \cdot k_{\text{deq}} \cdot \frac{1.35 \cdot N_{\text{active}} \cdot (b_{\text{base}} + b_{\text{temp}})}{BW_{\text{hbm}} \cdot \eta_{\text{bw}}}, \qquad k_{\text{deq}} = \begin{cases} 2, & \text{none / selective} \\ 3, & \text{full} \end{cases}
 $$
+
+其中在线片上反量化取 $`b_{\text{temp}} = 0`$（仅计 NF4 0.5 字节与缩放因子读取），非融合 HBM 临时落盘路径取 $`b_{\text{temp}} = 2.0`$ 字节每参数。
 
 ### 2.4 低秩旁路矩阵乘的算术强度与 Roofline 剖析
 
@@ -117,7 +119,7 @@ QLoRA 的标准底层栈由 Hugging Face PEFT 与 `bitsandbytes` 构成。除了
 - **保留矩阵乘输出**：`aten.mm`、`aten.bmm`、`aten.addmm` 占用了绝大部分算力和 QLoRA 反量化开销，保留它们的输入或关键输出即可避免第 3 次 NF4 反量化；
 - **重算逐元素与注意力轻量态**：RMSNorm、SiLU、Dropout 与 Softmax 中间概率矩阵占用大量显存（约占总激活的 55% 至 60%），但重算浮点成本极低（只增加约 10% 至 12% 的总算力）。
 
-正是这种精准切割，让第 4 章的模拟器算出了 QLoRA 加选择性重算反超 BF16 LoRA 全重算的惊艳拐点。
+正是这种精准切割，让第 4 章的模拟器算出了 QLoRA 加选择性重算反超 BF16 LoRA 全重算的反直觉拐点。
 
 ### 3.3 DoRA、多适配器服务与推理零开销合并
 
@@ -185,23 +187,23 @@ Mode        Deq#  Base(G)  State(G)  Act(G)   Tot(G)  GEMM(ms)  Deq(ms)  Step(ms
 -----------------------------------------------------------------------------------------
 full_ft        0     0.00    402.33    8.22   413.55   17039.5      0.0   17039.5   0.77x
 bf16_lora      0    50.29      3.12    8.22    64.64   12779.7      0.0   13063.3   1.00x
-qlora_nf4      3    14.14      3.12    8.22    28.49   12779.7    916.5   13979.8   0.93x
-qlora_dq       3    12.97      3.12    8.22    27.32   12779.7    907.1   13970.4   0.94x
+qlora_nf4      3    14.14      3.12    8.22    28.49   12779.7    113.0   13176.3   0.99x
+qlora_dq       3    12.97      3.12    8.22    27.32   12779.7    103.6   13166.9   0.99x
 
 === Scenario 2: Full-FT vs BF16 LoRA vs QLoRA Overhead (Llama-3-70B on H200 SXM 141G, r=32, B=2, L=4096, GA=4, full ckpt) ===
 Mode        Deq#  Base(G)  State(G)  Act(G)   Tot(G)  GEMM(ms)  Deq(ms)  Step(ms)  RelSpd
 -----------------------------------------------------------------------------------------
 full_ft        0     0.00   1052.02   13.10  1068.13   44555.3      0.0   44555.3   0.76x
 bf16_lora      0   131.50      6.17   13.10   153.78   33416.4      0.0   33976.6   1.00x
-qlora_nf4      3    36.99      6.17   13.10    59.26   33416.4   1672.5   35649.1   0.95x
-qlora_dq       3    33.92      6.17   13.10    56.19   33416.4   1655.4   35632.0   0.95x
+qlora_nf4      3    36.99      6.17   13.10    59.26   33416.4    206.2   34182.8   0.99x
+qlora_dq       3    33.92      6.17   13.10    56.19   33416.4    189.1   34165.7   0.99x
 ```
 
-![全重算下 LoRA 省去基座 dW 快过全量微调，QLoRA 反量化慢 6%](assets/03-lora-qlora-ledger/fig-06.svg)
+![全重算下 LoRA 省去基座 dW 快过全量微调，片上反量化仅增 0.8%](assets/03-lora-qlora-ledger/fig-06.svg)
 
 注意两组关键对照：
 - 同样在全层重算下，BF16 LoRA 凭借跳过基座 `dW` 矩阵乘，将 Qwen3.8-27B 的主 GEMM 时间从 17,039.5 ms 压降至 12,779.7 ms（加上 283.6 ms 旁路耗时共 13,063.3 ms），相对全量微调提速 30.4%！
-- 在 H100 3.35 TB/s 与 H200 4.80 TB/s 的高带宽卡上，如果采用大微批大序列（每微批 8,192 词元），基座 GEMM 处于深算力受限区，3 次 NF4 反量化的纯 HBM 流量占比（907.1 ms 对比 12,779.7 ms）仅占步时的 6.5%；但在中小微批（如 `B=1, L=1024`）或带宽较低的消费级卡上，由于反量化耗时与词元数无关（每微批固定搬一遍权重），而 GEMM 耗时随词元数线性缩小，反量化占比就会急剧放大到 30% 至 45%！这正是线上小批跑 QLoRA 感觉变慢一倍的物理真相——**提高每微批的打包词元数，是摊薄 QLoRA 反量化开销最立竿见影的杠杆**。
+- 在 H100 3.35 TB/s 与 H200 4.80 TB/s 的高带宽卡上，如果采用大微批大序列（每微批 8,192 词元）配合片上寄存器与 SRAM 在线反量化，基座 GEMM 处于深算力受限区，3 次 NF4+DQ 反量化的增量 HBM 流量（103.6 ms 对比 12,779.7 ms）仅占步时的 0.8%（若使用早期非融合临时落盘实现 `fused_dequant=False`，反量化耗时增至 505.4 ms，约占 3.7%）；但在中小微批（如 `B=1, L=1024`）或低带宽卡叠加非融合内核时，由于反量化耗时与词元数无关（每微批固定搬一遍权重），而 GEMM 耗时随词元数线性缩小，反量化占比就会急剧放大！这正是线上小批跑 QLoRA 感觉明显变慢的物理真相——**提高每微批的打包词元数并启用融合反量化内核，是摊薄 QLoRA 反量化开销最立竿见影的杠杆**。
 
 ### 4.3 场景三：三档梯度检查点的反直觉反转拐点
 
@@ -214,14 +216,14 @@ Mode       Ckpt       Deq#   Act(G)   Tot(G)  GEMM(ms)  Deq(ms)  Step(ms) Status
 bf16_lora  none          0    86.89   143.31    8519.8      0.0    8803.4    OOM
 bf16_lora  selective     0    36.89    93.31    9584.7      0.0    9868.4    OOM
 bf16_lora  full          0     8.22    64.64   12779.7      0.0   13063.3     OK
-qlora_dq   none          2    86.89   105.99    8519.8    604.7    9408.1    OOM
-qlora_dq   selective     2    36.89    55.99    9584.7    604.7   10473.1     OK
-qlora_dq   full          3     8.22    27.32   12779.7    907.1   13970.4     OK
+qlora_dq   none          2    86.89   105.99    8519.8     69.1    8872.5    OOM
+qlora_dq   selective     2    36.89    55.99    9584.7     69.1    9937.4     OK
+qlora_dq   full          3     8.22    27.32   12779.7    103.6   13166.9     OK
 ```
 
-![27B 单卡 H100 反直觉拐点：QLoRA 选择性重算比 BF16 LoRA 快两成](assets/03-lora-qlora-ledger/fig-04.svg)
+![27B 单卡 H100 反直觉拐点：QLoRA 选择性重算比 BF16 LoRA 快 24%](assets/03-lora-qlora-ledger/fig-04.svg)
 
-这张表浓缩了本章最具工程价值的洞见。离开显存约束空谈“BF16 LoRA 比 QLoRA 快”会得出错误决策：当单卡显存被锁在 80 GiB 时，BF16 LoRA 被 50.29 GiB 基座权重死死压住，无重算（143.31 GiB）和选择性重算（93.31 GiB）全部出局，只能退而求其次开全层重算，硬吞 33% 额外前向算力，步时 13,063.3 ms；反观 QLoRA，仅占 12.97 GiB 的基座留出了整整 67 GiB 动态余量，不仅轻松装下选择性重算（55.99 GiB，余量 24 GiB），还顺带把反量化从 3 次减到 2 次（604.7 ms），最终单步仅需 10,473.1 ms，比单卡可跑的最快 BF16 LoRA 方案还快了 19.8%！
+这张表浓缩了本章最具工程价值的洞见。离开显存约束空谈“BF16 LoRA 比 QLoRA 快”会得出错误决策：当单卡显存被锁在 80 GiB 时，BF16 LoRA 被 50.29 GiB 基座权重死死压住，无重算（143.31 GiB）和选择性重算（93.31 GiB）全部出局，只能退而求其次开全层重算，硬吞 33% 额外前向算力，步时 13,063.3 ms；反观 QLoRA，仅占 12.97 GiB 的基座留出了整整 67 GiB 动态余量，不仅轻松装下选择性重算（55.99 GiB，余量 24 GiB），还顺带把反量化从 3 次减到 2 次（69.1 ms），最终单步仅需 9,937.4 ms，比单卡可跑的最快 BF16 LoRA 方案还快了 23.9%！
 
 ### 4.4 场景四：四款 GPU 单卡装配边界与每百万词元成本
 
@@ -232,44 +234,44 @@ qlora_dq   full          3     8.22    27.32   12779.7    907.1   13970.4     OK
 GPU                Model            Mode        Mem(GiB)    HBM  Fit  Step(ms)  $/1M tok
 ----------------------------------------------------------------------------------------
 RTX PRO 6000 96G   Qwen3-8B         bf16_lora      21.79     96  YES    3950.6 $   0.094
-RTX PRO 6000 96G   Qwen3-8B         qlora_dq       10.47     96  YES    4465.0 $   0.106
+RTX PRO 6000 96G   Qwen3-8B         qlora_dq       10.47     96  YES    4009.4 $   0.095
 RTX PRO 6000 96G   Qwen3.8-27B      bf16_lora      60.53     96  YES   12919.6 $   0.307
-RTX PRO 6000 96G   Qwen3.8-27B      qlora_dq       23.21     96  YES   14615.4 $   0.347
+RTX PRO 6000 96G   Qwen3.8-27B      qlora_dq       23.21     96  YES   13113.3 $   0.311
 RTX PRO 6000 96G   Qwen3.5-35B-A3B  bf16_lora      70.36     96  YES    1434.1 $   0.034
-RTX PRO 6000 96G   Qwen3.5-35B-A3B  qlora_dq       21.99     96  YES    1622.6 $   0.039
+RTX PRO 6000 96G   Qwen3.5-35B-A3B  qlora_dq       21.99     96  YES    1455.7 $   0.035
 RTX PRO 6000 96G   Llama-3-70B      bf16_lora     147.23     96  OOM   33602.8 $   0.798
-RTX PRO 6000 96G   Llama-3-70B      qlora_dq       49.64     96  YES   38037.0 $   0.903
+RTX PRO 6000 96G   Llama-3-70B      qlora_dq       49.64     96  YES   34109.4 $   0.810
 H100 SXM 80G       Qwen3-8B         bf16_lora      21.79     80  YES    1997.3 $   0.095
-H100 SXM 80G       Qwen3-8B         qlora_dq       10.47     80  YES    2272.4 $   0.108
+H100 SXM 80G       Qwen3-8B         qlora_dq       10.47     80  YES    2028.7 $   0.096
 H100 SXM 80G       Qwen3.8-27B      bf16_lora      60.53     80  YES    6531.6 $   0.310
-H100 SXM 80G       Qwen3.8-27B      qlora_dq       23.21     80  YES    7438.7 $   0.353
+H100 SXM 80G       Qwen3.8-27B      qlora_dq       23.21     80  YES    6635.3 $   0.315
 H100 SXM 80G       Qwen3.5-35B-A3B  bf16_lora      70.36     80  YES     725.0 $   0.034
-H100 SXM 80G       Qwen3.5-35B-A3B  qlora_dq       21.99     80  YES     825.8 $   0.039
+H100 SXM 80G       Qwen3.5-35B-A3B  qlora_dq       21.99     80  YES     736.6 $   0.035
 H100 SXM 80G       Llama-3-70B      bf16_lora     147.23     80  OOM   16988.3 $   0.806
-H100 SXM 80G       Llama-3-70B      qlora_dq       49.64     80  YES   19360.2 $   0.919
+H100 SXM 80G       Llama-3-70B      qlora_dq       49.64     80  YES   17259.2 $   0.819
 H200 SXM 141G      Qwen3-8B         bf16_lora      21.79    141  YES    1997.3 $   0.122
-H200 SXM 141G      Qwen3-8B         qlora_dq       10.47    141  YES    2189.3 $   0.134
+H200 SXM 141G      Qwen3-8B         qlora_dq       10.47    141  YES    2019.2 $   0.123
 H200 SXM 141G      Qwen3.8-27B      bf16_lora      60.53    141  YES    6531.6 $   0.399
-H200 SXM 141G      Qwen3.8-27B      qlora_dq       23.21    141  YES    7164.7 $   0.437
+H200 SXM 141G      Qwen3.8-27B      qlora_dq       23.21    141  YES    6604.0 $   0.403
 H200 SXM 141G      Qwen3.5-35B-A3B  bf16_lora      70.36    141  YES     725.0 $   0.044
-H200 SXM 141G      Qwen3.5-35B-A3B  qlora_dq       21.99    141  YES     795.4 $   0.049
+H200 SXM 141G      Qwen3.5-35B-A3B  qlora_dq       21.99    141  YES     733.1 $   0.045
 H200 SXM 141G      Llama-3-70B      bf16_lora     147.23    141  OOM   16988.3 $   1.037
-H200 SXM 141G      Llama-3-70B      qlora_dq       49.64    141  YES   18643.7 $   1.138
+H200 SXM 141G      Llama-3-70B      qlora_dq       49.64    141  YES   17177.4 $   1.048
 B200 SXM 180G      Qwen3-8B         bf16_lora      21.79    180  YES     877.9 $   0.077
-B200 SXM 180G      Qwen3-8B         qlora_dq       10.47    180  YES     993.1 $   0.088
+B200 SXM 180G      Qwen3-8B         qlora_dq       10.47    180  YES     891.1 $   0.079
 B200 SXM 180G      Qwen3.8-27B      bf16_lora      60.53    180  YES    2871.0 $   0.253
-B200 SXM 180G      Qwen3.8-27B      qlora_dq       23.21    180  YES    3250.9 $   0.287
+B200 SXM 180G      Qwen3.8-27B      qlora_dq       23.21    180  YES    2914.4 $   0.257
 B200 SXM 180G      Qwen3.5-35B-A3B  bf16_lora      70.36    180  YES     318.7 $   0.028
-B200 SXM 180G      Qwen3.5-35B-A3B  qlora_dq       21.99    180  YES     360.9 $   0.032
+B200 SXM 180G      Qwen3.5-35B-A3B  qlora_dq       21.99    180  YES     323.5 $   0.029
 B200 SXM 180G      Llama-3-70B      bf16_lora     147.23    180  YES    7467.3 $   0.658
-B200 SXM 180G      Llama-3-70B      qlora_dq       49.64    180  YES    8460.5 $   0.746
+B200 SXM 180G      Llama-3-70B      qlora_dq       49.64    180  YES    7580.8 $   0.668
 ```
 
 ![四款加速卡单卡装配上限：QLoRA 让 70B 跑进 80G，B200 才装 BF16](assets/03-lora-qlora-ledger/fig-05.svg)
 
 跨卡对照揭示了清晰的选卡法则：
-- **单卡 70B 装机线**：RTX PRO 6000 96G、H100 80G 与 H200 141G 全部装不下 Llama-3-70B 的 BF16 LoRA（147.23 GiB），必须走 QLoRA（49.64 GiB）；B200 180G 是唯一能单卡直接跑通 70B BF16 LoRA 的卡型，且以 $0.658 每百万词元击败所有竞品（比 H100 QLoRA 便宜 28.4%，速度快 2.6 倍）。
-- **MoE 性价比王者**：挂上 `attn_qkv_o` 避开专家膨胀后，Qwen3.5-35B-A3B 在单张 RTX PRO 6000 96G 或 H100 80G 上每百万词元训练成本仅需 $0.034 至 $0.039，比同级别稠密 27B 模型便宜近九成。
+- **单卡 70B 装机线**：RTX PRO 6000 96G、H100 80G 与 H200 141G 全部装不下 Llama-3-70B 的 BF16 LoRA（147.23 GiB），必须走 QLoRA（49.64 GiB）；B200 180G 是唯一能单卡直接跑通 70B BF16 LoRA 的卡型，且以 $0.658 每百万词元击败所有竞品（比 H100 QLoRA 的 $0.819 便宜 19.7%，速度快 2.3 倍）。
+- **MoE 性价比王者**：挂上 `attn_qkv_o` 避开专家膨胀后，Qwen3.5-35B-A3B 在单张 RTX PRO 6000 96G 或 H100 80G 上每百万词元训练成本仅需 $0.034 至 $0.035，比同级别稠密 27B 模型便宜近九成。
 
 ## 第 5 章 超参配置指南与常见故障排查
 
@@ -329,7 +331,7 @@ python3 sim_lora.py --scenario fit_matrix
 **2. 为什么在单张 H100 80G 上微调 Qwen3.8-27B（微批 2，序列 4096）时，QLoRA 反而可以跑得比 BF16 LoRA 更快？**
 
 - BF16 LoRA 基座就占掉 50.29 GiB 显存，仅剩不到 30 GiB 给激活和框架开销，选择性重算（总计 93.31 GiB）直接 OOM，只能被迫开启全层重算（64.64 GiB，步时 13,063.3 ms）。
-- QLoRA 双重量化把基座压到 12.97 GiB，释放出 37.32 GiB 宝贵显存，刚好能开启选择性重算（总计 55.99 GiB），不仅将基座算力从 $`6.0N`$ 降回 $`4.5N`$，还把反量化次数从 3 次减到 2 次（604.7 ms），总步时降至 10,473.1 ms，比单卡可运行的 BF16 LoRA 快 19.8%。
+- QLoRA 双重量化把基座压到 12.97 GiB，释放出 37.32 GiB 宝贵显存，刚好能开启选择性重算（总计 55.99 GiB），不仅将基座算力从 $`6.0N`$ 降回 $`4.5N`$，还把反量化次数从 3 次减到 2 次（69.1 ms），总步时降至 9,937.4 ms，比单卡可运行的 BF16 LoRA 快 23.9%。
 
 **3. 解释为什么对 Qwen3.5-35B-A3B 这类 MoE 模型挂 `all_linear`（`r=64`）会导致 QLoRA 静态显存反超单卡 H100 80G 上限？**
 

@@ -31,9 +31,16 @@ class ModelSpec:
     is_moe: bool = False
     num_experts: int = 1
     top_k: int = 1
+    kv_latent_dim: int | None = None  # MLA per-layer cached dim (e.g. 512 latent + 64 RoPE = 576)
 
     def kv_bytes_per_token(self, dtype_bytes: float = 2.0) -> float:
-        """Exact KV cache bytes per token across all layers (K + V)."""
+        """Exact KV cache bytes per token across all layers.
+
+        For standard MHA/GQA models: 2 * L * n_kv * head_dim * dtype_bytes.
+        For MLA models (kv_latent_dim set): L * kv_latent_dim * dtype_bytes.
+        """
+        if self.kv_latent_dim is not None:
+            return float(self.layers * self.kv_latent_dim) * dtype_bytes
         return 2.0 * self.layers * self.num_kv_heads * self.head_dim * dtype_bytes
 
     def weight_gib(self, bytes_per_param: float = 2.0) -> float:
@@ -134,6 +141,7 @@ MODELS: dict[str, ModelSpec] = {
         is_moe=True,
         num_experts=256,
         top_k=8,
+        kv_latent_dim=576,  # MLA: d_c=512 + d_R=64 per layer (70,272 B/tok = 68.625 KiB/tok in BF16)
     ),
 }
 
@@ -144,6 +152,7 @@ GPUS: dict[str, GpuSpec] = {
         hbm_bw_tb_s=1.792,
         bf16_tflops=500.0,
         fp8_tflops=1000.0,
+        # Workstation PCIe Gen5 x16 intra-node interconnect (no NVLink bridge)
         nvlink_bw_gb_s=64.0,
         ib_bw_gb_s=25.0,
         hourly_usd=1.40,

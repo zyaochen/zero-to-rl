@@ -297,19 +297,22 @@ def eval_attention_mask_costs(
     subseq_len: int = 1024,
     micro_batch: int = 2,
     train_mfu: float = 0.42,
+    checkpointing: bool = True,
 ) -> list[AttnCostRow]:
     """Compare 2D dense causal mask, 2D block-diagonal mask, and FlashAttention varlen.
 
-    Causal attention training FLOPs (forward + backward) ~ 6 * L * H_q * d * sum(T_i^2)
-    (half of full non-causal 12 * L * H_q * d * T^2).
+    Causal attention FLOPs per layer: forward = 2 * H_q * d * T^2, backward = 4 * H_q * d * T^2.
+    Without activation checkpointing (3x forward): 6 * L * H_q * d * sum(T_i^2).
+    With full activation checkpointing (4x forward, matching 8 * N_active linear FLOPs):
+    8 * L * H_q * d * sum(T_i^2) (2 fwd + 2 recompute fwd + 4 bwd).
     """
     num_subseqs = pack_len // subseq_len
-    # Dense linear training FLOPs with checkpointing: 8 * N_active per token.
-    mlp_flops = micro_batch * pack_len * model.training_flops_per_token(checkpointing=True)
+    # Dense linear training FLOPs: 8 * N_active (4x fwd) with checkpointing, else 6 * N_active (3x fwd).
+    mlp_flops = micro_batch * pack_len * model.training_flops_per_token(checkpointing=checkpointing)
 
-    # Causal attention FLOPs across all layers (forward + backward = 3x forward;
-    # forward causal = 2 * H_q * d * T^2 per layer -> total 6 * L * H_q * d * T^2).
-    attn_coeff = 6.0 * model.layers * model.num_q_heads * model.head_dim
+    # Causal attention FLOPs across all layers, using the same checkpointing multiplier as linear layers.
+    attn_mult = 8.0 if checkpointing else 6.0
+    attn_coeff = attn_mult * model.layers * model.num_q_heads * model.head_dim
     full_causal_attn_flops = micro_batch * attn_coeff * (pack_len * pack_len)
     varlen_causal_attn_flops = (
         micro_batch * attn_coeff * (num_subseqs * subseq_len * subseq_len)

@@ -1,13 +1,13 @@
 {
   "type": "bars",
-  "title": "全重算下 LoRA 省去基座 dW 快过全量微调，QLoRA 反量化慢 6%",
-  "subtitle": "Qwen3.8-27B @ H100（r=32，B=2，L=4096，GA=4，全层重算）；步时单位毫秒",
+  "title": "全重算下 LoRA 省去基座 dW 快过全量微调，片上反量化仅增 0.8%",
+  "subtitle": "Qwen3.8-27B @ H100（r=32，B=2，L=4096，GA=4，全层重算，片上反量化）；步时单位毫秒",
   "source": "来源：sim_lora.py --scenario qlora_overhead（Qwen3.8-27B @ H100）",
   "unit": " ms",
   "rows": [
     { "label": "Full-FT（8N，413.6 GiB）", "value": 17039.5, "tone": "risk", "note": "0.77x（算完整 dW）" },
-    { "label": "QLoRA NF4（3 次反量化）", "value": 13979.8, "tone": "contrast", "note": "0.93x（反量化 917 ms）" },
-    { "label": "QLoRA NF4+DQ（3 次反量化）", "value": 13970.4, "tone": "main", "note": "0.94x（反量化 907 ms）" },
+    { "label": "QLoRA NF4（3 次反量化）", "value": 13176.3, "tone": "contrast", "note": "0.99x（反量化 113 ms）" },
+    { "label": "QLoRA NF4+DQ（3 次反量化）", "value": 13166.9, "tone": "main", "note": "0.99x（反量化 104 ms）" },
     { "label": "BF16 LoRA（6N，64.6 GiB）", "value": 13063.3, "tone": "good", "note": "1.00x（基准最快）" }
   ]
 }

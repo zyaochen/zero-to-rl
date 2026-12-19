@@ -350,50 +350,89 @@ def simulate_replica_imbalance(
     gpu: GpuSpec,
     *,
     num_replicas: int = 16,
-    seqs_per_replica: int = 16,
+    seqs_per_replica: int = 64,
     tp: int = 4,
+    group_size: int = 8,
+    prompt_len: int = 1024,
+    step_stride: int = 128,
     seed: int = 7,
 ) -> dict[str, float]:
-    """Compare static shard assignment vs dynamic work-stealing pull queue across replicas.
+    """Compare static shard assignment vs online FIFO dynamic pull queue across replicas.
 
-    In a real RL step (e.g. 256 sequences across 16 replicas = 16 seq/replica,
-    concurrency=8 per replica), static sharding traps unlucky replicas behind
-    multiple long traces while lucky replicas finish early and sit idle. A central
-    dynamic pull queue dispatches each queued sequence to whichever replica frees
-    a slot next, flattening cross-replica skew.
+    Models a realistic GRPO workload where each prompt generates `group_size` (default 8)
+    trajectories sharing prompt difficulty (Lomax heavy-tail base length with +/-25% jitter).
+    Static sharding pins contiguous prompt groups to fixed replicas; an online dynamic pull
+    queue dispatches trajectories strictly in FIFO arrival order (no clairvoyant LPT sorting)
+    whenever any replica frees a concurrency slot. For 1 replica, both schedules are identical
+    (exact 1.00x baseline).
     """
     total_seqs = num_replicas * seqs_per_replica
-    lengths = sample_heavy_tail_lengths(total_seqs, max_len=32768, seed=seed)
+    rng = random.Random(seed)
+    lengths: list[int] = []
+    while len(lengths) < total_seqs:
+        u = max(1e-9, rng.random())
+        base_len = 256.0 + 1600.0 * (u ** (-1.0 / 1.65) - 1.0)
+        for _ in range(min(group_size, total_seqs - len(lengths))):
+            jitter = rng.uniform(0.75, 1.25)
+            lengths.append(min(32768, max(256, round(base_len * jitter))))
+
     conc = 8
 
-    # Static assignment: contiguous slices per replica; slowest replica sets barrier.
+    # Static assignment: contiguous prompt-group slices per replica; slowest replica sets barrier.
     static_times: list[float] = []
     for r in range(num_replicas):
         shard = lengths[r * seqs_per_replica : (r + 1) * seqs_per_replica]
-        t_r, _ = simulate_sync_drain(shard, model, gpu, tp=tp, max_concurrency=conc)
+        t_r, _ = simulate_sync_drain(
+            shard,
+            model,
+            gpu,
+            tp=tp,
+            prompt_len=prompt_len,
+            max_concurrency=conc,
+            step_stride=step_stride,
+        )
         static_times.append(t_r)
     static_max = max(static_times)
     static_mean = sum(static_times) / len(static_times)
     static_skew_pct = 100.0 * (1.0 - static_mean / static_max)
 
-    # Dynamic pull queue + length-aware LPT dispatch (or continuous work-stealing):
-    # Whenever a replica's active batch drops below concurrency, it pulls from the
-    # shared queue; approximated by assigning each sequence to the replica with the
-    # smallest projected finish time (greedy longest-first balancing on top of pull).
-    ordered = sorted(lengths, reverse=True)
-    replica_buckets: list[list[int]] = [[] for _ in range(num_replicas)]
-    replica_load = [0] * num_replicas
-    for length in ordered:
-        idx = min(range(num_replicas), key=lambda i: replica_load[i])
-        replica_buckets[idx].append(length)
-        replica_load[idx] += length
+    # Online FIFO dynamic pull queue (zero clairvoyance):
+    # All replicas pull strictly from the head of the shared arrival queue whenever a slot opens.
+    t_prefill_one = (prompt_len * model.prefill_flops_per_token() / tp) / (
+        gpu.bf16_tflops * 1e12 * COMPUTE_DECODE_EFF
+    )
+    waiting = list(lengths)
+    active: list[list[list[int]]] = [[] for _ in range(num_replicas)]
+    clocks = [0.0 for _ in range(num_replicas)]
+    for _ in range(conc):
+        for r in range(num_replicas):
+            if waiting:
+                active[r].append([waiting.pop(0), 0])
+                clocks[r] += t_prefill_one
 
-    dyn_times: list[float] = []
-    for bucket in replica_buckets:
-        t_r, _ = simulate_sync_drain(bucket, model, gpu, tp=tp, max_concurrency=conc)
-        dyn_times.append(t_r)
-    dyn_max = max(dyn_times)
-    dyn_mean = sum(dyn_times) / len(dyn_times)
+    while any(active):
+        r = min((i for i in range(num_replicas) if active[i]), key=lambda i: clocks[i])
+        b = len(active[r])
+        total_kv = sum(prompt_len + gen for _, gen in active[r])
+        dt_per_tok = decode_step_time_s(
+            model, gpu, active_batch=b, total_kv_tokens=total_kv, tp=tp
+        )
+        min_rem = min(rem for rem, _ in active[r])
+        adv = min(step_stride, min_rem)
+        clocks[r] += dt_per_tok * adv
+
+        next_active: list[list[int]] = []
+        for rem, gen in active[r]:
+            new_rem = rem - adv
+            if new_rem > 0:
+                next_active.append([new_rem, gen + adv])
+        while waiting and len(next_active) < conc:
+            next_active.append([waiting.pop(0), 0])
+            clocks[r] += t_prefill_one
+        active[r] = next_active
+
+    dyn_max = max(clocks)
+    dyn_mean = sum(clocks) / len(clocks)
     dyn_skew_pct = 100.0 * (1.0 - dyn_mean / dyn_max)
 
     return {
@@ -477,7 +516,7 @@ def scenario_replica_imbalance() -> list[dict[str, float]]:
     """Scenario 4: Static sharding vs dynamic pull queue across 1..16 replicas."""
     model = MODELS["qwen3.8-27b"]
     gpu = GPUS["h100-80g"]
-    print("\n=== Scenario 4: Multi-Replica Straggler Imbalance (Static Shard vs Dynamic Pull Queue) ===")
+    print("\n=== Scenario 4: Multi-Replica Straggler Imbalance (Static Shard vs Online FIFO Dynamic Pull Queue) ===")
     header = (
         f"{'Replicas':>8} {'StaticMean':>11} {'StaticMax':>10} {'StaticSkew':>11} "
         f"{'DynMax':>8} {'DynSkew':>9} {'Speedup':>8}"
@@ -486,7 +525,7 @@ def scenario_replica_imbalance() -> list[dict[str, float]]:
     print("-" * len(header))
     rows: list[dict[str, float]] = []
     for rep in (1, 4, 8, 16):
-        r = simulate_replica_imbalance(model, gpu, num_replicas=rep, seqs_per_replica=16, tp=4, seed=7)
+        r = simulate_replica_imbalance(model, gpu, num_replicas=rep, seqs_per_replica=64, tp=4, seed=7)
         rows.append(r)
         print(
             f"{rep:>8d} {r['static_mean_s']:>10.1f}s {r['static_max_s']:>9.1f}s "

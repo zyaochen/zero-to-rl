@@ -290,32 +290,55 @@ class GaeHorizonRow:
     turn1_weight_k6: float
     turn1_weight_k12: float
     turn1_weight_k20: float
-    long_seq_grad_bias: float
+    per_token_weight_ratio: float
+    full_traj_grad_ratio: float
 
 
-def simulate_gae_and_norm() -> list[GaeHorizonRow]:
-    """Quantify discount horizon attenuation across turn depths K=6, 12, 20 and length bias."""
-    # For a terminal reward R_K at turn K, credit reaching turn 1 under GAE is (gamma * lam)^(K-1).
-    # Long-sequence gradient bias ratio = weight of a 2048-tok traj vs a 256-tok traj (8x length).
+def simulate_gae_and_norm(
+    tokens_per_turn: int = 64,
+    long_len: int = 2048,
+    short_len: int = 256,
+) -> list[GaeHorizonRow]:
+    """Quantify discount horizon attenuation across turn depths K=6, 12, 20 and length bias.
+
+    For a terminal reward R_K at turn K, credit reaching turn 1 under GAE is (gamma * lam)^steps.
+    To avoid mixing per-token and full-trajectory definitions, both ratios are reported for
+    a `long_len` (2048) vs `short_len` (256) trajectory (length ratio L_ratio = long_len / short_len = 8):
+      - per_token_weight_ratio: gradient weight of one token in the long traj / one token in the short traj
+      - full_traj_grad_ratio:   total summed gradient weight of the long traj / short traj
+                                (= per_token_weight_ratio * L_ratio identically for every row).
+    """
+    if tokens_per_turn < 1 or long_len < 1 or short_len < 1:
+        raise ValueError("lengths must be >= 1")
+    len_ratio = long_len / short_len
+    # (name, gamma, lam, is_token_gae, norm_kind: "token_mean" | "seq_mean")
     configs = [
-        ("Token-Level GAE (g=0.99, l=0.95)", 0.99, 0.95, 8.00),
-        ("Turn-Level GAE (g=0.95, l=0.90)", 0.95, 0.90, 1.00),
-        ("Turn-Level GAE (g=0.99, l=0.95)", 0.99, 0.95, 1.00),
-        ("GRPO Seq-Mean (g=1.00, l=1.00)", 1.00, 1.00, 0.125),
-        ("DAPO Token-Mean (g=1.00, l=1.00)", 1.00, 1.00, 1.00),
-        ("Dr.GRPO Unbiased (g=1.00, l=1.00)", 1.00, 1.00, 1.00),
+        ("Token-Level GAE (g=0.99, l=0.95)", 0.99, 0.95, True, "token_mean"),
+        ("Turn-Level GAE (g=0.95, l=0.90)", 0.95, 0.90, False, "token_mean"),
+        ("Turn-Level GAE (g=0.99, l=0.95)", 0.99, 0.95, False, "token_mean"),
+        ("GRPO Seq-Mean (g=1.00, l=1.00)", 1.00, 1.00, False, "seq_mean"),
+        ("DAPO Token-Mean (g=1.00, l=1.00)", 1.00, 1.00, False, "token_mean"),
+        ("Dr.GRPO Unbiased (g=1.00, l=1.00)", 1.00, 1.00, False, "token_mean"),
     ]
     rows: list[GaeHorizonRow] = []
-    for name, g, lam, len_bias in configs:
-        if "Token-Level" in name:
-            # 256 assistant tokens per turn -> 5*256, 11*256, 19*256 steps
-            w6 = (g * lam) ** (5 * 64)
-            w12 = (g * lam) ** (11 * 64)
-            w20 = (g * lam) ** (19 * 64)
+    for name, g, lam, is_token_gae, norm_kind in configs:
+        if is_token_gae:
+            # Conservative 64 assistant tokens per turn -> 5*64, 11*64, 19*64 token steps
+            w6 = (g * lam) ** (5 * tokens_per_turn)
+            w12 = (g * lam) ** (11 * tokens_per_turn)
+            w20 = (g * lam) ** (19 * tokens_per_turn)
         else:
             w6 = (g * lam) ** 5
             w12 = (g * lam) ** 11
             w20 = (g * lam) ** 19
+
+        if norm_kind == "seq_mean":
+            per_tok = short_len / long_len
+            full_traj = 1.0
+        else:
+            per_tok = 1.0
+            full_traj = len_ratio
+
         rows.append(
             GaeHorizonRow(
                 method=name,
@@ -324,7 +347,8 @@ def simulate_gae_and_norm() -> list[GaeHorizonRow]:
                 turn1_weight_k6=round(w6, 4),
                 turn1_weight_k12=round(w12, 4),
                 turn1_weight_k20=round(w20, 4),
-                long_seq_grad_bias=round(len_bias, 3),
+                per_token_weight_ratio=round(per_tok, 3),
+                full_traj_grad_ratio=round(full_traj, 3),
             )
         )
     return rows
@@ -371,12 +395,13 @@ def _print_prm(rows: list[PrmComparisonRow]) -> None:
 def _print_gae(rows: list[GaeHorizonRow]) -> None:
     print("\n=== Scenario 4: Credit Attenuation Across Turn Horizon (K=6, 12, 20) & Length Bias ===")
     print(
-        f"{'Method':<36} {'W(K=6)':>8} {'W(K=12)':>8} {'W(K=20)':>8} {'2k/256 Bias':>12}"
+        f"{'Method':<36} {'W(K=6)':>8} {'W(K=12)':>8} {'W(K=20)':>8} "
+        f"{'PerTok(2k/256)':>15} {'FullTraj(2k/256)':>17}"
     )
     for r in rows:
         print(
             f"{r.method:<36} {r.turn1_weight_k6:>8.4f} {r.turn1_weight_k12:>8.4f} "
-            f"{r.turn1_weight_k20:>8.4f} {r.long_seq_grad_bias:>11.3f}x"
+            f"{r.turn1_weight_k20:>8.4f} {r.per_token_weight_ratio:>14.3f}x {r.full_traj_grad_ratio:>16.3f}x"
         )
 
 

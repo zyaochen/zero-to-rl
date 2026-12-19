@@ -33,7 +33,7 @@
 <text x="523.3" y="197.2" font-size="12" fill="#D46B08" text-anchor="middle" data-role="pill">NO-GO 待收尾</text>
 <line x1="441.3" y1="225" x2="758.7" y2="225" stroke="#EFF0F1" stroke-width="1"/>
 <text x="441.3" y="259" font-size="14" fill="#646A73">门禁通过率</text>
-<text x="758.7" y="259" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">14 / 16</text>
+<text x="758.7" y="259" font-size="14" fill="#1F2329" font-weight="bold" text-anchor="end">13 / 16</text>
 <line x1="441.3" y1="273" x2="758.7" y2="273" stroke="#EFF0F1" stroke-width="1"/>
 <text x="441.3" y="297" font-size="14" fill="#646A73">P0 阻断项</text>
 <rect x="705.9" y="282" width="52.8" height="24" rx="8" fill="#FEF1F1" stroke="#F98E8B" stroke-width="1" data-role="value-chip"/>

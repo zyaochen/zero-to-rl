@@ -70,9 +70,9 @@ $$M_{\text{act}} = \max(1, \text{PP}) \cdot L_{\text{loc}} \cdot \frac{c_{\text{
 
 $$\text{Bubble}_{\text{PP}} = \frac{\text{PP} - 1}{\text{PP} - 1 + M}$$
 
-为了进一步压缩深流水线的空转气泡，Megatron-Core 引入了**交错虚拟流水线**（Interleaved 1F1B / Virtual Pipeline Parallelism，记虚拟阶段数为 $`V`$）：将原本连续分配给某一张卡的 $`L / \text{PP}`$ 层拆分成 $`V`$ 个不连续的层块交错排布，使理论气泡率同步缩小 $`V`$ 倍：
+为了进一步压缩深流水线的空转气泡，Megatron-Core 引入了**交错虚拟流水线**（Interleaved 1F1B / Virtual Pipeline Parallelism，记虚拟阶段数为 $`V`$）：将原本连续分配给某一张卡的 $`L / \text{PP}`$ 层拆分成 $`V`$ 个不连续的层块交错排布，使流水线启停空转时间缩小为原来的 $`1 / V`$（即 $`(\text{PP} - 1) / V`$ 对比有效计算 $`M`$），理论气泡率随之降至：
 
-$$\text{Bubble}_{\text{VPP}} = \frac{\text{PP} - 1}{V \cdot (\text{PP} - 1) + M}$$
+$$\text{Bubble}_{\text{VPP}} = \frac{\text{PP} - 1}{\text{PP} - 1 + V \cdot M}$$
 
 但虚拟流水线是一把典型的双刃剑：一方面，层间点对点激活通信频次也随之放大 $`V`$ 倍，在跨机 IB 带宽吃紧时容易把暴露通信拉高；另一方面，它让权重重映射的路由表变得更碎片化——推理侧按连续层号 0 至 79 加载权重时，桥接器不再是从单个 PP 阶段连续拉取一块整段层，而是需要跨所有 PP 阶段反复来回跳跃收集交错层，增加了元数据对齐与分桶打包的复杂度。因此，在 64 卡 70B 级别（PP 等于 2，气泡仅 1.5%）通常完全不必开启 VPP；只有到了 256 卡以上、PP 等于 4 至 8 且微批数受限的超大模型场景，才值得启用 $`V = 2`$ 的交错流水线来压平气泡。
 
@@ -219,7 +219,7 @@ Meg(TP4,PP2,EP16)->vLLM(TP8,EP16)   134.5G  OOM  36.3%   27.04s      1.344s
 这四行 671B MoE 数据是超大规模 RL 架构师的必读账本：
 - **PP 为 2 直接撞穿 H200 显存安全线**：`Meg(TP4, PP2, EP16)` 单卡静态加激活达 134.5 GiB，突破 141 GiB 的 92% 安全阈值（129.7 GiB）触发 OOM，必须切至 `PP = 4`（122.0 GiB）才可稳跑。
 - **过度加深 PP 换显存会让训练步时劣化 19.5%**：`Meg(TP2, PP8, EP16)` 虽把单卡显存压低至 73.9 GiB，但深流水线气泡叠加跨机 EP 16 All-to-All 通信，使有效 MFU 从 38.4% 跌至 32.2%，单步训练从 25.52 s 慢到 30.50 s。
-- **推理端 EP 错配配单轨 `TP = 1` 是重映射黑洞**：同样是 `Meg(TP4, PP4, EP8)` 训练配置，若推理端对齐专家并行度为 `vLLM(TP8, EP8)`，重映射借助 8 轨 IB 仅需 **1.761 s**（占步时 6.5%）；若推理端盲目改成 `vLLM(TP1, EP32)`，不仅触发大规模跨机专家重新路由，而且每个推理实例仅有 `TP = 1` 可并发接收远端 PP 层，重映射耗时直接飙升至 **13.394 s**（高达训练步时的 52.5%！）。若业务确需高 EP 推理（如 DeepEP 32 卡大专家解码），必须在桥接层显式打通跨机多卡协同接收通道或提高训练侧 EP 与之匹配，绝不可走单卡单轨串行拉层。
+- **推理端 EP 错配叠加单轨 `TP = 1` 是重映射黑洞**：同样是 `Meg(TP4, PP4, EP8)` 训练配置，若推理端对齐专家并行度为 `vLLM(TP8, EP8)`，重映射借助 8 轨 IB 仅需 **1.761 s**（占步时 6.5%）；若推理端盲目改成 `vLLM(TP1, EP32)`，不仅触发大规模跨机专家重新路由，而且每个推理实例仅有 `TP = 1` 可并发接收远端 PP 层，重映射耗时直接飙升至 **13.394 s**（高达训练步时的 52.5%！）。若业务确需高 EP 推理（如 DeepEP 32 卡大专家解码），必须在桥接层显式打通跨机多卡协同接收通道或提高训练侧 EP 与之匹配，绝不可走单卡单轨串行拉层。
 
 ## 第 5 章 引擎选型决策象限与排障实践
 
@@ -261,4 +261,4 @@ Meg(TP4,PP2,EP16)->vLLM(TP8,EP16)   134.5G  OOM  36.3%   27.04s      1.344s
 
 ---
 
-[在 Colab 打开](https://colab.research.google.com/github/zyaochen/zero-to-rl/blob/main/colab/13-hybrid-parallel.ipynb) · 上一章：[RL-12｜系统｜异步 Off-policy RL 系统](./12-async-offpolicy.md) · [目录](./README.md) · 下一章：[RL-14｜系统｜Agentic RL 与代码沙盒执行系统](./14-agentic-rl-sandbox.md)
+[在 Colab 打开](https://colab.research.google.com/github/zyaochen/zero-to-rl/blob/main/colab/13-hybrid-parallel.ipynb) · 上一章：[RL-12｜系统｜异步 Off-policy RL 系统](./12-async-offpolicy.md) · [目录](./README.md) · 下一章：[RL-14｜实战｜Agentic RL 沙箱并发调度](./14-agentic-rl-sandbox.md)

@@ -44,6 +44,7 @@ class ParallelConfig:
     pp: int = 1
     cp: int = 1
     ep: int = 1
+    vpp: int = 1  # Virtual pipeline stages per rank (Interleaved 1F1B; 1 = standard 1F1B)
     zero_stage: int = 3  # FSDP2 default=3; Megatron DistOpt ~ stage 1/2
     checkpointing: str = "full"  # "none" | "selective" | "full"
 
@@ -156,8 +157,16 @@ def analyze_train_parallel(
     fits = total_gib <= gpu.hbm_gib * 0.92
 
     # --- 3. Step time, PP bubble, and communication overhead ---
+    if cfg.vpp < 1:
+        raise ValueError("vpp must be >= 1")
     num_microbatches = max(1, global_batch_seqs // max(1, dp * micro_batch))
-    pp_bubble = (cfg.pp - 1.0) / (cfg.pp - 1.0 + num_microbatches) if cfg.pp > 1 else 0.0
+    # Interleaved 1F1B (VPP): bubble_time = (PP-1)/V, useful_time = M
+    # -> bubble_fraction = (PP - 1) / (PP - 1 + V * M). Reduces to (PP - 1)/(PP - 1 + M) when V = 1.
+    pp_bubble = (
+        (cfg.pp - 1.0) / (cfg.pp - 1.0 + cfg.vpp * num_microbatches)
+        if cfg.pp > 1
+        else 0.0
+    )
 
     # Communication overhead fraction (exposed after overlap):
     # - TP within 8-GPU NVLink node: ~3.5% for TP=4, ~6% for TP=8; >8 crosses IB (+18%)
@@ -181,7 +190,8 @@ def analyze_train_parallel(
     base_mfu = 0.50 if cfg.checkpointing == "full" else 0.54
     eff_mfu = base_mfu * (1.0 - pp_bubble) * (1.0 - comm_oh)
 
-    # Total training FLOPs for global_batch_seqs (1 PPO/GRPO update step + ref logp)
+    # Total Actor training FLOPs for global_batch_seqs (1 forward + backward pass:
+    # 8 * N_active with full activation checkpointing, 6 * N_active otherwise).
     total_tokens = global_batch_seqs * seq_len
     flops_per_tok = model.training_flops_per_token(checkpointing=(cfg.checkpointing == "full"))
     total_flops = total_tokens * flops_per_tok

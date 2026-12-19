@@ -100,12 +100,14 @@ class TestRolloutTail(unittest.TestCase):
         self.assertLessEqual(r["dynamic_max_s"], r["static_max_s"])
         self.assertLessEqual(r["dynamic_skew_pct"], r["static_skew_pct"])
 
-    def test_single_replica_has_zero_skew(self) -> None:
+    def test_single_replica_has_zero_skew_and_exact_unit_speedup(self) -> None:
         m = MODELS["qwen3.8-27b"]
         g = GPUS["h100-80g"]
         r = simulate_replica_imbalance(m, g, num_replicas=1, seqs_per_replica=64, tp=4, seed=7)
         self.assertAlmostEqual(r["static_skew_pct"], 0.0, places=5)
         self.assertAlmostEqual(r["dynamic_skew_pct"], 0.0, places=5)
+        self.assertAlmostEqual(r["dynamic_max_s"], r["static_max_s"], places=5)
+        self.assertAlmostEqual(r["speedup"], 1.0, places=5)
 
     def test_invalid_inputs_raise(self) -> None:
         with self.assertRaises(ValueError):

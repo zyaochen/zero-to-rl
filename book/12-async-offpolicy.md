@@ -180,7 +180,7 @@ $ python3 sim_async_rl.py --scenario staleness_ess
 
 ### 场景三：四种离策略修正估计器的量化对照
 
-在滞后 4 步与 8 步的强离策略漂移区间，比较朴素 IS、PPO 对称裁剪、DAPO 非对称裁剪与 V-trace 截断 IS 的统计健康度：
+在滞后 4 步与 8 步的强离策略漂移区间（按推理短步段落等效关联长度 $`L_{\text{eff}} = 32`$ 词元构造重尾比率压力场景，对应模拟器常量 `SEGMENT_CORR_LEN = 32`），比较朴素 IS、PPO 对称裁剪、DAPO 非对称裁剪与 V-trace 截断 IS 的统计健康度：
 
 ```bash
 $ python3 sim_async_rl.py --scenario is_correction
@@ -203,7 +203,7 @@ $ python3 sim_async_rl.py --scenario is_correction
 
 ### 场景四：滞后上限 $`\tau_{\max}`$ 扫描与有效吞吐峰顶
 
-将 `40R : 24T` 的硬件队列吞吐模型与滞后 ESS 衰减模型耦合，扫描允许最大滞后 $`\tau_{\max}`$ 从 0（同步基线）到 16：
+将 `40R : 24T` 的硬件队列吞吐模型与滞后 ESS 衰减模型耦合（按有界异步微批等效关联长度 $`L_{\text{eff}} = 28`$ 词元，对应模拟器常量 `BOUNDED_CHUNK_CORR_LEN = 28`；平均滞后取 $`\bar{\tau} = 0.65\,\tau_{\max}`$，代入 $`\mathrm{ESS}/N = \exp(-2 \cdot 1.5\times 10^{-3} \cdot \bar{\tau} \cdot 28)`$），扫描允许最大滞后 $`\tau_{\max}`$ 从 0（同步基线）到 16：
 
 ```bash
 $ python3 sim_async_rl.py --scenario staleness_control

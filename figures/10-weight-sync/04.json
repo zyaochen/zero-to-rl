@@ -13,27 +13,27 @@
     {
       "label": "单桶串行（22.2G）",
       "spans": [
-        {"start": 0.0, "end": 0.796, "text": "整模聚合 0.80s", "tone": "main"},
-        {"start": 0.796, "end": 1.345, "text": "整模广播 0.55s", "tone": "contrast"},
-        {"start": 1.345, "end": 1.404, "text": "切换", "tone": "good"}
+        {"start": 0.0, "end": 0.688, "text": "整模聚合 0.69s", "tone": "main"},
+        {"start": 0.688, "end": 1.237, "text": "整模广播 0.55s", "tone": "contrast"},
+        {"start": 1.237, "end": 1.297, "text": "切换", "tone": "good"}
       ]
     },
     {
       "label": "16 桶：聚合通道",
       "spans": [
-        {"start": 0.0, "end": 0.996, "text": "桶 1 至 16 流式聚合与转精度（含网卡竞争）", "tone": "main"}
+        {"start": 0.0, "end": 0.861, "text": "桶 1 至 16 流式聚合与转精度（含网卡竞争）", "tone": "main"}
       ]
     },
     {
       "label": "16 桶：广播通道",
       "spans": [
-        {"start": 0.06, "end": 1.039, "text": "桶 1 至 16 紧跟广播重叠（1.04s 收尾）", "tone": "contrast", "emph": true},
-        {"start": 1.039, "end": 1.099, "text": "切换", "tone": "good"}
+        {"start": 0.05, "end": 0.904, "text": "桶 1 至 16 紧跟广播重叠（0.90s 收尾）", "tone": "contrast", "emph": true},
+        {"start": 0.904, "end": 0.964, "text": "切换", "tone": "good"}
       ]
     }
   ],
   "markers": [
-    {"at": 1.099, "label": "16 桶总计 1.10s", "tone": "good"},
-    {"at": 1.404, "label": "单桶总计 1.40s", "tone": "risk"}
+    {"at": 0.964, "label": "16 桶总计 0.96s", "tone": "good"},
+    {"at": 1.297, "label": "单桶总计 1.30s", "tone": "risk"}
   ]
 }

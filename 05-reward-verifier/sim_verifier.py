@@ -86,6 +86,7 @@ class CostSizingRow:
     verifier_type: str
     target_rate_rps: float
     unit_capacity_rps: float
+    replicas: int
     units_needed: int
     hbm_or_ram_gib: float
     hourly_usd: float
@@ -297,6 +298,7 @@ def simulate_throughput_cost(
                 verifier_type=label,
                 target_rate_rps=target_rps,
                 unit_capacity_rps=unit_rps,
+                replicas=replicas,
                 units_needed=gpus_needed,
                 hbm_or_ram_gib=m.weight_gib(2.0) * replicas,
                 hourly_usd=hourly,
@@ -320,6 +322,7 @@ def simulate_throughput_cost(
                 verifier_type=label,
                 target_rate_rps=target_rps,
                 unit_capacity_rps=unit_rps,
+                replicas=nodes,
                 units_needed=nodes,
                 hbm_or_ram_gib=nodes * 128.0,
                 hourly_usd=hourly,
@@ -392,12 +395,12 @@ def run_sandbox() -> None:
 
 def run_throughput() -> None:
     print("=== 场景 4：GPU 标量 RM vs CPU RLVR 判定集群配比与成本（目标 256 条/秒，序列 3072） ===")
-    print(f"{'判定器方案':<36} {'单单元RPS':>10} {'需GPU/节点':>10} {'显存/内存GiB':>12} {'$/小时':>8} {'$/百万条':>9}")
-    print("-" * 92)
+    print(f"{'判定器方案':<36} {'单副本RPS':>10} {'副本数':>6} {'总GPU/节点':>10} {'显存/内存GiB':>12} {'$/小时':>8} {'$/百万条':>9}")
+    print("-" * 99)
     for r in simulate_throughput_cost():
         print(
-            f"{r.verifier_type:<36} {r.unit_capacity_rps:>10.1f} {r.units_needed:>10d} "
-            f"{r.hbm_or_ram_gib:>12.1f} {r.hourly_usd:>8.2f} {r.cost_per_1m_verifications_usd:>9.2f}"
+            f"{r.verifier_type:<36} {r.unit_capacity_rps:>10.2f} {r.replicas:>6d} "
+            f"{r.units_needed:>10d} {r.hbm_or_ram_gib:>12.1f} {r.hourly_usd:>8.2f} {r.cost_per_1m_verifications_usd:>9.2f}"
         )
     print()
 

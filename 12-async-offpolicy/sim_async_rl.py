@@ -27,6 +27,17 @@ TRAIN_MFU = 0.42
 DECODE_HBM_EFF = 0.72
 SYNC_OVERHEAD_S = 1.8  # Pipelined NCCL weight broadcast across disaggregated pools
 
+# Effective token-correlation length constants (in tokens) mapping per-token KL drift
+# k_tok = kl_per_token_per_step * tau to effective local KL (K_eff = k_tok * L_eff):
+#   - TOKEN_CORR_LEN = 8: local autoregressive correlation neighborhood around one token
+#   - SEQ_BLOCK_DIVISOR = 16: within-sequence correlation block size (L_eff = seq_len / 16)
+#   - SEGMENT_CORR_LEN = 32: multi-token reasoning-step segment used in IS estimator stress-test
+#   - BOUNDED_CHUNK_CORR_LEN = 28: effective chunk correlation length under bounded-staleness micro-batching
+TOKEN_CORR_LEN = 8.0
+SEQ_BLOCK_DIVISOR = 16.0
+SEGMENT_CORR_LEN = 32.0
+BOUNDED_CHUNK_CORR_LEN = 28.0
+
 
 @dataclass(frozen=True)
 class PoolThroughputResult:
@@ -183,9 +194,9 @@ def _sample_log_ratios(
     rng = random.Random(seed + tau * 31)
     k_tok = kl_per_token_per_step * tau
     if granularity == "token":
-        k_eff = k_tok * 8.0
+        k_eff = k_tok * TOKEN_CORR_LEN
     elif granularity == "sequence":
-        k_eff = k_tok * max(1.0, seq_len / 16.0)
+        k_eff = k_tok * max(1.0, seq_len / SEQ_BLOCK_DIVISOR)
     else:
         raise ValueError(f"unsupported granularity: {granularity}")
 
@@ -246,9 +257,10 @@ def compare_is_estimators(
     seed: int = 42,
 ) -> list[EstimatorMetrics]:
     """Compare Naive IS, PPO Clip, Asymmetric DAPO Clip, and Truncated IS (V-trace/TIS)."""
-    # Multi-token segment granularity (effective correlation ~32 tokens) where lag causes heavy tail.
+    # Multi-token reasoning-step segment granularity (SEGMENT_CORR_LEN = 32 tokens)
+    # where policy lag produces heavy-tailed ratios to stress-test IS estimators.
     rng = random.Random(seed + tau * 97)
-    k_eff = kl_per_token_per_step * tau * 32.0
+    k_eff = kl_per_token_per_step * tau * SEGMENT_CORR_LEN
     mu = -k_eff
     sigma = math.sqrt(2.0 * k_eff) if k_eff > 0 else 0.0
     raw = [math.exp(max(-30.0, min(30.0, rng.gauss(mu, sigma)))) if tau > 0 else 1.0 for _ in range(num_samples)]
@@ -317,8 +329,8 @@ def simulate_staleness_control(
             queue_eff = tau_max / (tau_max + 0.85)
             raw_seq_s = sync_seq_s + (max_async_seq_s - sync_seq_s) * queue_eff
             tau_avg = 0.65 * tau_max
-            # Effective chunk ESS under bounded staleness (kl/tok/step=1.5e-3, 28-token window).
-            k_eff = 1.5e-3 * tau_avg * 28.0
+            # Effective chunk ESS under bounded staleness (kl/tok/step=1.5e-3, BOUNDED_CHUNK_CORR_LEN=28).
+            k_eff = 1.5e-3 * tau_avg * BOUNDED_CHUNK_CORR_LEN
             ess = math.exp(-2.0 * k_eff)
 
         eff_goodput = raw_seq_s * ess

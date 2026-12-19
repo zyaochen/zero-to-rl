@@ -39,7 +39,7 @@
         "仅对 A、B 算梯度",
         "AdamW 更新 3.12 GiB"
       ],
-      "metric": "907 ms 反量",
+      "metric": "104 ms 反量",
       "tone": "good"
     }
   ],

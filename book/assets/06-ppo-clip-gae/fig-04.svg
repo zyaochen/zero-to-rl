@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, &quot;PingFang SC&quot;, &quot;Hiragino Sans GB&quot;, &quot;Microsoft YaHei&quot;, &quot;Noto Sans CJK SC&quot;, &quot;Source Han Sans SC&quot;, Helvetica, Arial, sans-serif" viewBox="0 0 1200 568" width="1200" height="568">
 <rect x="0" y="0" width="1200" height="568" rx="16" fill="#FAFBFD" stroke="#DEE0E3" stroke-width="1" data-role="frame"/>
-<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Schulman k3 保持无偏且标准差比 k1 降低六成以上</text>
-<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">不同真实 KL 下三种估计器的蒙特卡洛标准差对比（N=8,000）：k1 噪声最大且可为负</text>
+<text x="40" y="58" font-size="28" fill="#1F2329" font-weight="bold" data-role="title">Schulman k3 无偏恒非负，标准差较 k1 降低 28% 至 93%</text>
+<text x="40" y="92" font-size="14" fill="#646A73" data-role="subtitle">不同真实 KL 下三种估计器的蒙特卡洛标准差（N=8,000）：KL≤0.125 降 64%–93%，KL=0.320 降 28%</text>
 <text x="40" y="140" font-size="12" fill="#646A73">估计器样本标准差</text>
 <line x1="76.2" y1="452" x2="912.1" y2="452" stroke="#C9CDD4" stroke-width="1"/>
 <text x="66.2" y="456" font-size="12" fill="#646A73" text-anchor="end">0</text>

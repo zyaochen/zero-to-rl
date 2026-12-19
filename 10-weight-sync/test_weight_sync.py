@@ -38,11 +38,21 @@ class TestWeightSync(unittest.TestCase):
         self.assertAlmostEqual(p.total_gib, expected_full_gib, places=4)
         self.assertGreater(p.total_gib, active_only_gib * 10.0)
 
-    def test_lora_payload_much_smaller_than_full(self) -> None:
+    def test_lora_payload_matches_ch03_all_linear_formula(self) -> None:
         m = MODELS["llama3-70b"]
         bf16 = compute_payload(m, "bf16")
         lora = compute_payload(m, "lora", lora_rank=64)
         self.assertLess(lora.total_bytes / bf16.total_bytes, 0.02)
+        h = m.hidden_size
+        q_dim = m.num_q_heads * m.head_dim
+        kv_dim = m.num_kv_heads * m.head_dim
+        expected_params = m.layers * (
+            64 * (h + q_dim)
+            + 2 * 64 * (h + kv_dim)
+            + 64 * (q_dim + h)
+            + 3 * 64 * (h + m.intermediate_size)
+        )
+        self.assertAlmostEqual(lora.total_bytes, expected_params * 2.0, places=1)
 
     def test_colocate_ipc_faster_than_disagg_bcast_and_disk(self) -> None:
         m = MODELS["llama3-70b"]
@@ -92,6 +102,7 @@ class TestWeightSync(unittest.TestCase):
         bcast = simulate_weight_sync(m, g, transport="disagg_nccl_bcast", train_gpus=16, infer_gpus=48, tp_train=4, tp_infer=8)
         p2p = simulate_weight_sync(m, g, transport="disagg_p2p_reshard", train_gpus=16, infer_gpus=48, tp_train=4, tp_infer=8)
         self.assertLess(bcast.t_transport_s, p2p.t_transport_s)
+        self.assertLess(bcast.t_total_s, p2p.t_total_s)
 
     def test_tp_aligned_colocate_faster_than_mismatched(self) -> None:
         m = MODELS["qwen3.8-27b"]

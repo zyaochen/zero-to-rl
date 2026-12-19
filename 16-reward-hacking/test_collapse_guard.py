@@ -12,6 +12,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 from sim_collapse_guard import (
+    benchmark_kl_estimators,
     evaluate_guard_state_machine,
     kl_k1_vs_k3,
     simulate_collapse_modes,
@@ -63,19 +64,45 @@ class TestCollapseGuard(unittest.TestCase):
             by_ctrl["No KL Penalty (beta=0)"].proxy_gap,
         )
 
-    def test_k3_has_lower_error_than_k1(self) -> None:
-        rows = simulate_kl_controllers()
-        k1_bias = rows[0].kl_est_bias
-        k3_bias = rows[3].kl_est_bias
-        self.assertLess(k3_bias, k1_bias)
+    def test_k1_and_k3_both_unbiased_while_k3_has_much_lower_rmse_and_zero_negatives(self) -> None:
+        mc = benchmark_kl_estimators(sigma=0.30, batch_tokens=256, n_trials=400, seed=16)
+        # Both k1 and k3 are unbiased estimators of true_kl = 0.045
+        self.assertAlmostEqual(mc["k1_mean"], mc["true_kl"], delta=0.004)
+        self.assertAlmostEqual(mc["k3_mean"], mc["true_kl"], delta=0.002)
+        # k3 cuts Monte Carlo RMSE by >3x and eliminates negative single-token estimates
+        self.assertLess(mc["k3_rmse"], mc["k1_rmse"] / 3.0)
+        self.assertGreater(mc["k1_neg_pct"], 35.0)
+        self.assertEqual(mc["k3_neg_pct"], 0.0)
 
-    def test_clip_higher_extends_entropy_half_life(self) -> None:
-        rows = simulate_entropy_and_length()
-        std = rows[0]
-        clip_soft = rows[-1]
-        self.assertGreater(clip_soft.entropy_half_life_steps, std.entropy_half_life_steps * 2)
-        self.assertLess(clip_soft.trunc_ratio_pct, std.trunc_ratio_pct)
+    def test_kl_pid_tracks_target_kl_dynamically(self) -> None:
+        low_target = simulate_kl_controllers(steps=200, target_kl=0.025, seed=16)
+        high_target = simulate_kl_controllers(steps=200, target_kl=0.060, seed=16)
+        pid_low = next(r for r in low_target if "PID" in r.controller)
+        pid_high = next(r for r in high_target if "PID" in r.controller)
+        self.assertLess(pid_low.mean_kl, pid_high.mean_kl)
+        # Fixed beta monotonically suppresses KL as beta increases: beta=0 > 0.005 > 0.10
+        by_ctrl = {r.controller: r for r in low_target}
+        self.assertGreater(
+            by_ctrl["No KL Penalty (beta=0)"].mean_kl,
+            by_ctrl["Fixed Low Beta (beta=0.005)"].mean_kl,
+        )
+        self.assertGreater(
+            by_ctrl["Fixed Low Beta (beta=0.005)"].mean_kl,
+            by_ctrl["Fixed High Beta (beta=0.10)"].mean_kl,
+        )
+
+    def test_clip_higher_extends_entropy_half_life_and_soft_buffer_cuts_truncation(self) -> None:
+        rows = simulate_entropy_and_length(steps=300, seed=29)
+        std, hard, ch, clip_soft = rows
+        self.assertGreater(ch.entropy_half_life_steps, std.entropy_half_life_steps * 2)
+        self.assertGreater(clip_soft.entropy_half_life_steps, ch.entropy_half_life_steps)
+        self.assertGreater(hard.trunc_ratio_pct, std.trunc_ratio_pct)
+        self.assertLess(clip_soft.trunc_ratio_pct, std.trunc_ratio_pct * 0.25)
+        self.assertGreater(clip_soft.pass1_pct, std.pass1_pct)
         self.assertGreater(clip_soft.pass8_pct, std.pass8_pct)
+        # Longer horizon causes further entropy decay
+        short_run = simulate_entropy_and_length(steps=120, seed=29)
+        self.assertGreater(short_run[0].entropy_at_s300, std.entropy_at_s300)
 
     def test_guard_composite_zero_false_alarms(self) -> None:
         rows = evaluate_guard_state_machine()

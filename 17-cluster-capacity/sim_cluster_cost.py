@@ -35,6 +35,105 @@ from common.rl_specs import (
 )
 
 
+def _estimate_step_breakdown(
+    model: ModelSpec,
+    gpu: GpuSpec,
+    total_gpus: int,
+    prompts_per_step: int,
+    group_size: int,
+    prompt_len: int,
+    resp_len: int,
+    rollout_ratio: float = 1.0,
+    colocated: bool = True,
+    train_mfu: float = 0.38,
+    bw_eff: float = 0.65,
+    ppo_epochs: int = 1,
+    pcie_eff_gb_s: float = 42.0,
+) -> tuple[float, float, float, float, float]:
+    """Return (rollout_s, train_s, sync_s, step_wall_s, tail_idle_s) for one GRPO RL step.
+
+    Colocated HybridEngine pays:
+      1. Global synchronous rollout tail barrier across all replicas before train switch
+         (tail_mult = 1.28, vs 1.10 under continuous disaggregated rollout streaming).
+      2. Sleep L2 / FSDP offload-reload over PCIe Gen5 (aligned with Ch09:
+         2 * FSDP_shard + 0.5 * rollout_weight_shard) plus NVLink weight reshard.
+    Cross-node TP (> 8 GPUs on 8-GPU NVLink nodes) pays a 1.45x IB collective penalty.
+    """
+    trajs = prompts_per_step * group_size
+    total_tokens = trajs * (prompt_len + resp_len)
+
+    if colocated:
+        rollout_gpus = total_gpus
+        train_gpus = total_gpus
+        tail_mult = 1.28
+    else:
+        rollout_gpus = max(1, round(total_gpus * rollout_ratio))
+        train_gpus = max(1, total_gpus - rollout_gpus)
+        tail_mult = 1.10
+
+    # Search feasible TP degrees (1, 2, 4, 8, 16) and pick the one minimizing rollout_s
+    weight_gib = model.weight_gib(2.0)
+    kv_per_seq_gib = (prompt_len + resp_len) * model.kv_bytes_per_token(2.0) / GIB
+    active_w_gb = model.active_weight_gb(2.0)
+    best_rollout_s = float("inf")
+    best_useful_rollout_s = float("inf")
+    best_tp = 1
+
+    for tp in (1, 2, 4, 8, 16):
+        if tp > rollout_gpus:
+            continue
+        if weight_gib / tp > gpu.hbm_gib * 0.65:
+            continue
+        replicas = max(1, rollout_gpus // tp)
+        trajs_per_replica = math.ceil(trajs / replicas)
+        avail_kv_gib = max(2.0, tp * gpu.hbm_gib * 0.72 - weight_gib)
+        max_conc = max(1, min(trajs_per_replica, int(avail_kv_gib / max(1e-6, kv_per_seq_gib))))
+        waves = math.ceil(trajs_per_replica / max_conc)
+
+        mean_kv_gb = max_conc * (prompt_len + 0.5 * resp_len) * model.kv_bytes_per_token(2.0) / 1e9
+        cross_node_penalty = 1.45 if tp > 8 else 1.0
+        tp_comm_factor = (1.0 + 0.08 * math.log2(tp)) * cross_node_penalty
+        replica_bw_gb_s = tp * gpu.hbm_bw_tb_s * 1e3 * bw_eff
+        decode_step_s = (active_w_gb + mean_kv_gb) / replica_bw_gb_s * tp_comm_factor
+        prefill_s = (
+            (trajs_per_replica * prompt_len * model.prefill_flops_per_token())
+            / (tp * gpu.bf16_tflops * 0.45 * 1e12)
+        )
+        useful_s = prefill_s + waves * resp_len * decode_step_s
+        cand_rollout_s = prefill_s + waves * resp_len * decode_step_s * tail_mult
+        if cand_rollout_s < best_rollout_s:
+            best_rollout_s = cand_rollout_s
+            best_useful_rollout_s = useful_s
+            best_tp = tp
+
+    rollout_s = best_rollout_s
+    tail_idle_s = rollout_s - best_useful_rollout_s
+
+    # Training phase: Ref forward (2*N) + Actor forward/backward with recompute (8*N)
+    ref_flops = total_tokens * model.prefill_flops_per_token()
+    actor_flops = total_tokens * model.training_flops_per_token(checkpointing=True) * ppo_epochs
+    cluster_tflops = train_gpus * gpu.bf16_tflops * train_mfu
+    train_s = (ref_flops + actor_flops) / (cluster_tflops * 1e12)
+
+    # Weight sync & mode switch
+    if colocated:
+        reshard_s = (model.params_b * 2.0) / max(1.0, gpu.nvlink_bw_gb_s * 0.45) + 0.6
+        fsdp_shard_gib = model.params_b * 1e9 * adamw_state_bytes_per_param(3, total_gpus) / GIB
+        rollout_shard_gib = weight_gib / best_tp
+        offload_xfer_gib = 2.0 * fsdp_shard_gib + 0.5 * rollout_shard_gib
+        eff_pcie = pcie_eff_gb_s if gpu.nvlink_bw_gb_s >= 400.0 else 28.0
+        offload_s = (offload_xfer_gib * 1.07374) / eff_pcie + 0.25
+        sync_s = reshard_s + offload_s
+        step_wall_s = rollout_s + train_s + sync_s
+    else:
+        sync_bw_gb_s = gpu.ib_bw_gb_s * 0.65
+        sync_s = (model.params_b * 2.0) / max(1.0, sync_bw_gb_s) + 1.8
+        # Disaggregated overlaps rollout and training with pipeline sync barrier
+        step_wall_s = max(rollout_s, train_s) + sync_s
+
+    return rollout_s, train_s, sync_s, step_wall_s, tail_idle_s
+
+
 def estimate_step_times(
     model: ModelSpec,
     gpu: GpuSpec,
@@ -50,65 +149,21 @@ def estimate_step_times(
     ppo_epochs: int = 1,
 ) -> tuple[float, float, float, float]:
     """Return (rollout_s, train_s, sync_s, step_wall_s) for one GRPO RL step."""
-    trajs = prompts_per_step * group_size
-    total_tokens = trajs * (prompt_len + resp_len)
-
-    if colocated:
-        rollout_gpus = total_gpus
-        train_gpus = total_gpus
-    else:
-        rollout_gpus = max(1, round(total_gpus * rollout_ratio))
-        train_gpus = max(1, total_gpus - rollout_gpus)
-
-    # Search feasible TP degrees (1, 2, 4, 8) and pick the one that minimizes rollout_s
-    weight_gib = model.weight_gib(2.0)
-    kv_per_seq_gib = (prompt_len + resp_len) * model.kv_bytes_per_token(2.0) / GIB
-    active_w_gb = model.active_weight_gb(2.0)
-    best_rollout_s = float("inf")
-
-    for tp in (1, 2, 4, 8, 16):
-        if tp > rollout_gpus:
-            continue
-        if weight_gib / tp > gpu.hbm_gib * 0.65:
-            continue
-        replicas = max(1, rollout_gpus // tp)
-        trajs_per_replica = math.ceil(trajs / replicas)
-        avail_kv_gib = max(2.0, tp * gpu.hbm_gib * 0.72 - weight_gib)
-        max_conc = max(1, min(trajs_per_replica, int(avail_kv_gib / max(1e-6, kv_per_seq_gib))))
-        waves = math.ceil(trajs_per_replica / max_conc)
-
-        mean_kv_gb = max_conc * (prompt_len + 0.5 * resp_len) * model.kv_bytes_per_token(2.0) / 1e9
-        tp_comm_factor = 1.0 + 0.08 * math.log2(tp)
-        replica_bw_gb_s = tp * gpu.hbm_bw_tb_s * 1e3 * bw_eff
-        decode_step_s = (active_w_gb + mean_kv_gb) / replica_bw_gb_s * tp_comm_factor
-        # Prefill compute time + decode waves with 18% long-tail straggler overhead
-        prefill_s = (
-            (trajs_per_replica * prompt_len * model.prefill_flops_per_token())
-            / (tp * gpu.bf16_tflops * 0.45 * 1e12)
-        )
-        cand_rollout_s = prefill_s + waves * resp_len * decode_step_s * 1.18
-        best_rollout_s = min(best_rollout_s, cand_rollout_s)
-
-    rollout_s = best_rollout_s
-
-    # Training phase: Ref forward (2*N) + Actor forward/backward with recompute (8*N)
-    ref_flops = total_tokens * model.prefill_flops_per_token()
-    actor_flops = total_tokens * model.training_flops_per_token(checkpointing=True) * ppo_epochs
-    cluster_tflops = train_gpus * gpu.bf16_tflops * train_mfu
-    train_s = (ref_flops + actor_flops) / (cluster_tflops * 1e12)
-
-    # Weight sync: broadcast BF16 weights from trainer to rollout engines
-    # Colocated uses NVLink/local IPC (~0.5x NVLink); disaggregated crosses IB fabric
-    sync_bw_gb_s = (gpu.nvlink_bw_gb_s * 0.45) if colocated else (gpu.ib_bw_gb_s * 0.65)
-    sync_s = (model.params_b * 2.0) / max(1.0, sync_bw_gb_s) + (0.6 if colocated else 1.8)
-
-    if colocated:
-        step_wall_s = rollout_s + train_s + sync_s
-    else:
-        # Disaggregated overlaps rollout and training with pipeline sync barrier
-        step_wall_s = max(rollout_s, train_s) + sync_s
-
-    return rollout_s, train_s, sync_s, step_wall_s
+    r_s, t_s, s_s, wall_s, _ = _estimate_step_breakdown(
+        model,
+        gpu,
+        total_gpus,
+        prompts_per_step,
+        group_size,
+        prompt_len,
+        resp_len,
+        rollout_ratio=rollout_ratio,
+        colocated=colocated,
+        train_mfu=train_mfu,
+        bw_eff=bw_eff,
+        ppo_epochs=ppo_epochs,
+    )
+    return r_s, t_s, s_s, wall_s
 
 
 @dataclass(frozen=True)
@@ -189,9 +244,12 @@ def simulate_gpu_split_sweep(
     g = GPUS[gpu_key]
     rows: list[SplitSweepRow] = []
 
-    # Colocated baseline
-    r_c, t_c, s_c, w_c = estimate_step_times(m, g, total_gpus, 128, 8, 1024, 4096, colocated=True)
-    # Colocated has sleep/wake + weight sync bubble (~sync_s / w_c)
+    # Colocated baseline: bubble includes both FSDP offload/sleep-wake switch AND
+    # synchronous rollout wave tail barrier across all replicas.
+    r_c, t_c, s_c, w_c, tail_c = _estimate_step_breakdown(
+        m, g, total_gpus, 128, 8, 1024, 4096, colocated=True
+    )
+    coloc_bubble = (tail_c + s_c) / w_c * 100.0
     rows.append(
         SplitSweepRow(
             mode="Colocated HybridEngine",
@@ -201,19 +259,19 @@ def simulate_gpu_split_sweep(
             train_s=round(t_c, 1),
             sync_s=round(s_c, 1),
             step_s=round(w_c, 1),
-            bubble_pct=round(s_c / w_c * 100.0, 2),
+            bubble_pct=round(coloc_bubble, 2),
             steps_per_hr=round(3600.0 / w_c, 2),
         )
     )
 
-    for ratio in (0.375, 0.50, 0.625, 0.75, 0.875):
+    for ratio in (0.25, 0.375, 0.50, 0.625, 0.875):
         r_g = round(total_gpus * ratio)
         t_g = total_gpus - r_g
-        r_s, t_s, s_s, w_s = estimate_step_times(
+        r_s, t_s, s_s, w_s, tail_s = _estimate_step_breakdown(
             m, g, total_gpus, 128, 8, 1024, 4096, rollout_ratio=ratio, colocated=False
         )
-        # Disaggregated idle bubble = unused GPU-seconds across the faster side + sync
-        used_gpu_s = r_g * r_s + t_g * t_s
+        # Disaggregated idle bubble = unused GPU-seconds across faster side + rollout tail + sync
+        used_gpu_s = r_g * (r_s - tail_s) + t_g * t_s
         total_gpu_s = total_gpus * w_s
         bubble = max(0.0, (1.0 - used_gpu_s / total_gpu_s) * 100.0)
         rows.append(
@@ -320,7 +378,8 @@ def simulate_production_tco(
     # 512 GPUs running for 250 hours: 16 CPU sandbox nodes ($4.2/hr) + storage/ckpt + 32-GPU eval
     wall_hrs = base_gpu_hours / 512.0
     cpu_usd = 16 * 4.20 * wall_hrs
-    # 200 checkpoints x 1.3 TB (671B BF16) with retention rotation + object store IO
+    # Sliding window of 5 full training checkpoints with FP32 AdamW states (~9.4-10.7 TB each)
+    # plus 200 BF16 weight-only eval snapshots (~1.34 TB each) rotated to cold object store
     storage_usd = 14_500.0
     eval_usd = 32 * g.hourly_usd * (wall_hrs * 0.65)
 

@@ -34,10 +34,10 @@
 <text x="1016.3" y="239.9" font-size="14" fill="#1F2329">OK ($0.253)</text>
 <text x="58" y="281.9" font-size="14" fill="#1F2329">Qwen3.5-35B-A3B QLoRA</text>
 <text x="409.8" y="281.9" font-size="14" fill="#1F2329" text-anchor="middle">21.99 GiB</text>
-<text x="505.7" y="281.9" font-size="14" fill="#1F2329">OK ($0.039)</text>
-<text x="692.9" y="281.9" font-size="14" fill="#1F2329">OK ($0.039)</text>
-<text x="854.6" y="281.9" font-size="14" fill="#1F2329">OK ($0.049)</text>
-<text x="1016.3" y="281.9" font-size="14" fill="#2EA121" font-weight="bold">OK ($0.032)</text>
+<text x="505.7" y="281.9" font-size="14" fill="#1F2329">OK ($0.035)</text>
+<text x="692.9" y="281.9" font-size="14" fill="#1F2329">OK ($0.035)</text>
+<text x="854.6" y="281.9" font-size="14" fill="#1F2329">OK ($0.045)</text>
+<text x="1016.3" y="281.9" font-size="14" fill="#2EA121" font-weight="bold">OK ($0.029)</text>
 <text x="58" y="323.9" font-size="14" fill="#2EA121" font-weight="bold">Llama-3-70B BF16</text>
 <text x="409.8" y="323.9" font-size="14" fill="#2EA121" font-weight="bold" text-anchor="middle">147.23 GiB</text>
 <text x="505.7" y="323.9" font-size="14" fill="#D83931" font-weight="bold">OOM</text>
@@ -46,9 +46,9 @@
 <text x="1016.3" y="323.9" font-size="14" fill="#2EA121" font-weight="bold">OK ($0.658)</text>
 <text x="58" y="365.9" font-size="14" fill="#1F2329">Llama-3-70B QLoRA</text>
 <text x="409.8" y="365.9" font-size="14" fill="#1F2329" text-anchor="middle">49.64 GiB</text>
-<text x="505.7" y="365.9" font-size="14" fill="#1F2329">OK ($0.903)</text>
-<text x="692.9" y="365.9" font-size="14" fill="#1F2329">OK ($0.919)</text>
-<text x="854.6" y="365.9" font-size="14" fill="#1F2329">OK ($1.138)</text>
-<text x="1016.3" y="365.9" font-size="14" fill="#1F2329">OK ($0.746)</text>
+<text x="505.7" y="365.9" font-size="14" fill="#1F2329">OK ($0.810)</text>
+<text x="692.9" y="365.9" font-size="14" fill="#1F2329">OK ($0.819)</text>
+<text x="854.6" y="365.9" font-size="14" fill="#1F2329">OK ($1.048)</text>
+<text x="1016.3" y="365.9" font-size="14" fill="#1F2329">OK ($0.668)</text>
 <text x="40" y="422" font-size="12" fill="#646A73" data-role="source">来源：sim_lora.py --scenario fit_matrix</text>
 </svg>
